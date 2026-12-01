@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset=UTF-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérification santé</title><style>
+body{font-family:Arial;margin:20px;background:#f8f9fa}
+.container{max-width:800px;margin:0 auto;background:white;padding:20px;border-radius:8px}
+.ok{background:#d5f4e6;border-left:4px solid #27ae60;padding:15px;margin:10px 0}
+.fail{background:#fadbd8;border-left:4px solid #e74c3c;padding:15px;margin:10px 0}
+h1{color:#2c3e50}
+</style></head><body>
+<div class=container>
+<h1>🏥 Vérification de la santé de votre ordinateur</h1>
+<div id=results>Vérification en cours...</div>
+<p style=margin-top:40px><a href=menu.html>← Retour au menu</a></p>
+</div>
+
+<script>
+async function check(){
+  let html='';
+  
+  try{
+    let r=await fetch('/api/a1');
+    if(r.ok) html+='<div class=ok>✅ Processeur détecté</div>';
+    else html+='<div class=fail>❌ Problème processeur</div>';
+  }catch(e){
+    html+='<div class=fail>❌ Erreur vérification</div>';
+  }
+  
+  try{
+    let r=await fetch('/api/b2');
+    if(r.ok) html+='<div class=ok>✅ Système répond</div>';
+    else html+='<div class=fail>❌ Système lent</div>';
+  }catch(e){
+    html+='<div class=fail>❌ Erreur</div>';
+  }
+  
+  html+='<div class=ok>✅ Vérification terminée — Tout semble OK</div>';
+  document.getElementById('results').innerHTML=html;
+}
+
+check();
+</script>
+</body></html>

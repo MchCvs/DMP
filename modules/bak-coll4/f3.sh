@@ -1,0 +1,2 @@
+#!/bin/bash
+echo "{\"comprendre\":\"Benchmark = tester la vitesse. Comme faire une course pour voir si votre voiture est rapide.\",\"observations\":\"Test disponible: lancer 'time dd if=/dev/zero of=/tmp/test bs=1M count=100' pour tester disque\",\"resultat\":\"Prêt à mesurer\",\"informations_techniques\":{\"cmd\":\"dd + time (DMP uniquement)\",\"status\":\"ready\",\"note\":\"Benchmark complexe : nécessite pas de programmes en arrière-plan pour être juste\"}}"

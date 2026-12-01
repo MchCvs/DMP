@@ -1,0 +1,11 @@
+./web/server/dmp_simple.py
+./web/html
+./modules/collecteurs
+./modules/lib
+./modules/i18n
+./modules/VERSION
+./debian/bin/dmp
+./debian/systemd-user/dmp.service
+./debian/dmp.desktop
+./web/assets/dmp.png
+./debian/dmp.1

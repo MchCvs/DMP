@@ -1,0 +1,764 @@
+#!/usr/bin/env python3
+
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+import subprocess
+import time
+from pathlib import Path
+
+WEB_ROOT = Path(__file__).resolve().parent
+DMP_ROOT = Path.home() / "DMP" / "developpement" / "dmp"
+A1_COLLECTOR = DMP_ROOT / "a1_data.sh"
+A2_COLLECTOR = DMP_ROOT / "memory_collect.sh"
+A3_COLLECTOR = DMP_ROOT / "a3_data.sh"
+A4_COLLECTOR = DMP_ROOT / "a4_data.sh"
+A6_COLLECTOR = DMP_ROOT / "a6_data.sh"
+A7_COLLECTOR = DMP_ROOT / "a7_data.sh"
+A8_COLLECTOR = DMP_ROOT / "a8_data.sh"
+A9_COLLECTOR = DMP_ROOT / "a9_data.sh"
+
+COLLECTORS = {
+    "b1": DMP_ROOT / "b1_data.sh",
+    "b2": DMP_ROOT / "b2_data.sh",
+    "b3": DMP_ROOT / "b3_data.sh",
+    "b4": DMP_ROOT / "b4_data.sh",
+    "b5": DMP_ROOT / "b5_data.sh",
+    "b6": DMP_ROOT / "b6_data.sh",
+    "b7": DMP_ROOT / "b7_data.sh",
+    "b8": DMP_ROOT / "b8_data.sh",
+    "b9": DMP_ROOT / "b9_data.sh",
+    "c1": DMP_ROOT / "c1_data.sh",
+    "c1_2": DMP_ROOT / "c1_2_data.sh",
+    "c2_1": DMP_ROOT / "c2_1_data.sh",
+    "c3": DMP_ROOT / "c3_data.sh",
+    "c4": DMP_ROOT / "c4_data.sh",
+    "d1": DMP_ROOT / "d1_data.sh",
+    "d1_2": DMP_ROOT / "d1_2_data.sh",
+    "d1_3": DMP_ROOT / "d1_3_data.sh",
+    "d1_4": DMP_ROOT / "d1_4_data.sh",
+    "d2_1": DMP_ROOT / "d2_1_data.sh",
+    "d2_3": DMP_ROOT / "d2_3_data.sh",
+    "e1": DMP_ROOT / "e1_data.sh",
+    "e1_2": DMP_ROOT / "e1_2_data.sh",
+    "e1_3": DMP_ROOT / "e1_3_data.sh",
+    "e1_4": DMP_ROOT / "e1_4_data.sh",
+    "e2": DMP_ROOT / "e2_data.sh",
+}
+
+E1_2_SNAPSHOT = None
+E1_2_SNAPSHOT_TIME = 0.0
+E1_2_SNAPSHOT_TTL = 30
+
+
+class DMPHandler(SimpleHTTPRequestHandler):
+
+    def do_GET(self):
+        if self.path.startswith("/api/"):
+            module = self.path.rsplit("/", 1)[-1]
+            if module in COLLECTORS:
+                self.send_collector(module)
+                return
+
+        if self.path == "/api/a1":
+            self.send_a1()
+            return
+
+        if self.path == "/api/a2":
+            self.send_a2()
+            return
+
+        if self.path == "/api/a3":
+            self.send_a3()
+            return
+
+        if self.path == "/api/a4":
+            self.send_a4()
+            return
+
+        if self.path == "/api/a6":
+            self.send_a6()
+            return
+
+        if self.path == "/api/a7":
+            self.send_a7()
+            return
+
+        if self.path == "/api/a8":
+            self.send_a8()
+            return
+
+        if self.path == "/api/a9":
+            self.send_a9()
+            return
+
+        super().do_GET()
+
+    def send_collector(self, module):
+        collector = COLLECTORS.get(module)
+
+        if collector is None:
+            self.send_error(404, "Collecteur inconnu")
+            return
+
+        try:
+            # E1.2 constitue l'observation de référence pour E1.3.
+            # Le serveur conserve cette observation pendant 30 secondes
+            # afin que les deux pages puissent utiliser exactement le même résultat.
+            global E1_2_SNAPSHOT, E1_2_SNAPSHOT_TIME
+
+            if module == "e1_2":
+                result = subprocess.run(
+                    [str(collector)],
+                    cwd=DMP_ROOT,
+                    capture_output=True,
+                    text=True,
+                    timeout=30
+                )
+
+                if result.returncode != 0:
+                    self.send_response(500)
+                    self.send_header(
+                        "Content-Type",
+                        "application/json; charset=utf-8"
+                    )
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+
+                    error = {
+                        "module": module.upper(),
+                        "collected": False,
+                        "error": result.stderr.strip()
+                            or "Erreur inconnue du collecteur"
+                    }
+
+                    self.wfile.write(
+                        json.dumps(
+                            error,
+                            ensure_ascii=False,
+                            indent=2
+                        ).encode("utf-8")
+                    )
+                    return
+
+                data = json.loads(result.stdout)
+                E1_2_SNAPSHOT = data
+                E1_2_SNAPSHOT_TIME = time.monotonic()
+
+            elif module == "e1_3":
+                now = time.monotonic()
+
+                if (
+                    E1_2_SNAPSHOT is None
+                    or now - E1_2_SNAPSHOT_TIME > E1_2_SNAPSHOT_TTL
+                ):
+                    e1_2_collector = COLLECTORS.get("e1_2")
+
+                    if e1_2_collector is None:
+                        raise RuntimeError(
+                            "Collecteur E1.2 introuvable pour E1.3"
+                        )
+
+                    e1_2_result = subprocess.run(
+                        [str(e1_2_collector)],
+                        cwd=DMP_ROOT,
+                        capture_output=True,
+                        text=True,
+                        timeout=30
+                    )
+
+                    if e1_2_result.returncode != 0:
+                        raise RuntimeError(
+                            e1_2_result.stderr.strip()
+                            or "Erreur lors de la collecte E1.2"
+                        )
+
+                    E1_2_SNAPSHOT = json.loads(e1_2_result.stdout)
+                    E1_2_SNAPSHOT_TIME = now
+
+                e1_3_env = dict(__import__("os").environ)
+                e1_3_env["DMP_E1_2_SNAPSHOT"] = json.dumps(
+                    E1_2_SNAPSHOT,
+                    ensure_ascii=False
+                )
+
+                e1_3_result = subprocess.run(
+                    [str(collector)],
+                    cwd=DMP_ROOT,
+                    env=e1_3_env,
+                    capture_output=True,
+                    text=True,
+                    timeout=30
+                )
+
+                if e1_3_result.returncode != 0:
+                    raise RuntimeError(
+                        e1_3_result.stderr.strip()
+                        or "Erreur lors de la collecte E1.3"
+                    )
+
+                data = json.loads(e1_3_result.stdout)
+
+            else:
+                result = subprocess.run(
+                    [str(collector)],
+                    cwd=DMP_ROOT,
+                    capture_output=True,
+                    text=True,
+                    timeout=30
+                )
+
+                if result.returncode != 0:
+                    self.send_response(500)
+                    self.send_header(
+                        "Content-Type",
+                        "application/json; charset=utf-8"
+                    )
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+
+                    error = {
+                        "module": module.upper(),
+                        "collected": False,
+                        "error": result.stderr.strip()
+                            or "Erreur inconnue du collecteur"
+                    }
+
+                    self.wfile.write(
+                        json.dumps(
+                            error,
+                            ensure_ascii=False,
+                            indent=2
+                        ).encode("utf-8")
+                    )
+                    return
+
+                data = json.loads(result.stdout)
+
+            payload = json.dumps(
+                data,
+                ensure_ascii=False,
+                indent=2
+            ).encode("utf-8")
+
+            self.send_response(200)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+
+            self.wfile.write(payload)
+
+        except subprocess.TimeoutExpired:
+            self.send_response(504)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+
+            error = {
+                "module": module.upper(),
+                "collected": False,
+                "error": "Délai dépassé lors de la collecte"
+            }
+
+            self.wfile.write(
+                json.dumps(
+                    error,
+                    ensure_ascii=False,
+                    indent=2
+                ).encode("utf-8")
+            )
+
+        except Exception as exc:
+            self.send_response(500)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+
+            error = {
+                "module": module.upper(),
+                "collected": False,
+                "error": str(exc)
+            }
+
+            self.wfile.write(
+                json.dumps(
+                    error,
+                    ensure_ascii=False,
+                    indent=2
+                ).encode("utf-8")
+            )
+
+    def send_a1(self):
+        try:
+            result = subprocess.run(
+                [str(A1_COLLECTOR)],
+                cwd=DMP_ROOT,
+                capture_output=True,
+                text=True,
+                check=True
+            )
+
+            data = json.loads(result.stdout)
+
+
+            payload = json.dumps(
+                data,
+                ensure_ascii=False
+            ).encode("utf-8")
+
+            self.send_response(200)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header(
+                "Content-Length",
+                str(len(payload))
+            )
+            self.send_header(
+                "Cache-Control",
+                "no-store"
+            )
+            self.end_headers()
+            self.wfile.write(payload)
+
+        except Exception as exc:
+            payload = json.dumps(
+                {
+                    "module": "A1",
+                    "element": "processeur",
+                    "collected": False,
+                    "error": str(exc)
+                },
+                ensure_ascii=False
+            ).encode("utf-8")
+
+            self.send_response(500)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header(
+                "Content-Length",
+                str(len(payload))
+            )
+            self.end_headers()
+            self.wfile.write(payload)
+
+
+    def send_a2(self):
+        try:
+            result = subprocess.run(
+                [str(A2_COLLECTOR)],
+                cwd=DMP_ROOT,
+                capture_output=True,
+                text=True,
+                check=True
+            )
+
+            values = {}
+
+            for line in result.stdout.splitlines():
+                if "=" in line:
+                    key, value = line.split("=", 1)
+                    values[key.strip()] = value.strip()
+
+            required = (
+                "mem_total_kb",
+                "mem_available_kb",
+                "swap_total_kb",
+                "swap_used_kb"
+            )
+
+            if any(key not in values for key in required):
+                raise RuntimeError("Données mémoire incomplètes")
+
+            mem_total_kb = int(values["mem_total_kb"])
+            mem_available_kb = int(values["mem_available_kb"])
+            swap_total_kb = int(values["swap_total_kb"])
+            swap_used_kb = int(values["swap_used_kb"])
+
+            mem_used_kb = mem_total_kb - mem_available_kb
+
+            data = {
+                "module": "A2",
+                "element": "mémoire",
+                "collected": True,
+                "memory_total_kb": mem_total_kb,
+                "memory_available_kb": mem_available_kb,
+                "memory_used_kb": mem_used_kb,
+                "swap_total_kb": swap_total_kb,
+                "swap_used_kb": swap_used_kb
+            }
+
+            payload = json.dumps(
+                data,
+                ensure_ascii=False
+            ).encode("utf-8")
+
+            self.send_response(200)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header(
+                "Content-Length",
+                str(len(payload))
+            )
+            self.send_header(
+                "Cache-Control",
+                "no-store"
+            )
+            self.end_headers()
+            self.wfile.write(payload)
+
+        except Exception as exc:
+            payload = json.dumps(
+                {
+                    "module": "A2",
+                    "element": "mémoire",
+                    "collected": False,
+                    "error": str(exc)
+                },
+                ensure_ascii=False
+            ).encode("utf-8")
+
+            self.send_response(500)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header(
+                "Content-Length",
+                str(len(payload))
+            )
+            self.send_header(
+                "Cache-Control",
+                "no-store"
+            )
+            self.end_headers()
+            self.wfile.write(payload)
+
+
+    def send_a3(self):
+        try:
+            result = subprocess.run(
+                [str(A3_COLLECTOR)],
+                cwd=DMP_ROOT,
+                capture_output=True,
+                text=True,
+                check=True
+            )
+
+            data = json.loads(result.stdout)
+
+            payload = json.dumps(
+                data,
+                ensure_ascii=False
+            ).encode("utf-8")
+
+            self.send_response(200)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header(
+                "Content-Length",
+                str(len(payload))
+            )
+            self.send_header(
+                "Cache-Control",
+                "no-store"
+            )
+            self.end_headers()
+            self.wfile.write(payload)
+
+        except Exception as exc:
+            payload = json.dumps(
+                {
+                    "module": "A3",
+                    "element": "disques",
+                    "collected": False,
+                    "error": str(exc)
+                },
+                ensure_ascii=False
+            ).encode("utf-8")
+
+            self.send_response(500)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header(
+                "Content-Length",
+                str(len(payload))
+            )
+            self.end_headers()
+            self.wfile.write(payload)
+
+
+    def send_a4(self):
+        try:
+            result = subprocess.run(
+                [str(A4_COLLECTOR)],
+                cwd=DMP_ROOT,
+                capture_output=True,
+                text=True,
+                check=True
+            )
+
+            data = json.loads(result.stdout)
+
+            payload = json.dumps(
+                data,
+                ensure_ascii=False
+            ).encode("utf-8")
+
+            self.send_response(200)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header(
+                "Content-Length",
+                str(len(payload))
+            )
+            self.send_header(
+                "Cache-Control",
+                "no-store"
+            )
+            self.end_headers()
+            self.wfile.write(payload)
+
+        except Exception as exc:
+            payload = json.dumps(
+                {
+                    "module": "A4",
+                    "element": "réseau",
+                    "collected": False,
+                    "error": str(exc)
+                },
+                ensure_ascii=False
+            ).encode("utf-8")
+
+            self.send_response(500)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header(
+                "Content-Length",
+                str(len(payload))
+            )
+            self.end_headers()
+            self.wfile.write(payload)
+
+    def send_a6(self):
+        try:
+            result = subprocess.run(
+                [str(A6_COLLECTOR)],
+                cwd=DMP_ROOT,
+                capture_output=True,
+                text=True,
+                check=True
+            )
+
+            data = json.loads(result.stdout)
+
+            payload = json.dumps(
+                data,
+                ensure_ascii=False
+            ).encode("utf-8")
+
+            self.send_response(200)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header(
+                "Content-Length",
+                str(len(payload))
+            )
+            self.send_header(
+                "Cache-Control",
+                "no-store"
+            )
+            self.end_headers()
+            self.wfile.write(payload)
+
+        except Exception as exc:
+            payload = json.dumps(
+                {
+                    "module": "A6",
+                    "element": "carte_mere",
+                    "collected": False,
+                    "error": str(exc)
+                },
+                ensure_ascii=False
+            ).encode("utf-8")
+
+            self.send_response(500)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header(
+                "Content-Length",
+                str(len(payload))
+            )
+            self.end_headers()
+            self.wfile.write(payload)
+
+    def send_a7(self):
+        try:
+            result = subprocess.run(
+                [str(A7_COLLECTOR)],
+                cwd=DMP_ROOT,
+                capture_output=True,
+                text=True,
+                check=True
+            )
+
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(result.stdout.encode("utf-8"))))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(result.stdout.encode("utf-8"))
+
+        except subprocess.CalledProcessError as error:
+            self.send_error(
+                500,
+                "Erreur du collecteur A7 : " +
+                error.stderr.strip()
+            )
+
+        except Exception as error:
+            self.send_error(500, "Erreur API A7 : " + str(error))
+
+    def send_a8(self):
+        try:
+            result = subprocess.run(
+                [str(A8_COLLECTOR)],
+                cwd=DMP_ROOT,
+                capture_output=True,
+                text=True,
+                timeout=10
+            )
+
+            if result.returncode != 0:
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    "module": "A8",
+                    "element": "peripheriques",
+                    "collected": False,
+                    "error": result.stderr.strip() or "Erreur du collecteur A8"
+                }, ensure_ascii=False).encode("utf-8"))
+                return
+
+            data = json.loads(result.stdout)
+
+            body = json.dumps(
+                data,
+                ensure_ascii=False,
+                indent=2
+            ).encode("utf-8")
+
+            self.send_response(200)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header(
+                "Content-Length",
+                str(len(body))
+            )
+            self.send_header(
+                "Cache-Control",
+                "no-store"
+            )
+            self.end_headers()
+            self.wfile.write(body)
+
+        except Exception as e:
+            body = json.dumps({
+                "module": "A8",
+                "element": "peripheriques",
+                "collected": False,
+                "error": str(e)
+            }, ensure_ascii=False).encode("utf-8")
+
+            self.send_response(500)
+            self.send_header(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+            self.send_header(
+                "Content-Length",
+                str(len(body))
+            )
+            self.end_headers()
+            self.wfile.write(body)
+
+    def send_a9(self):
+        try:
+            result = subprocess.run(
+                [str(A9_COLLECTOR)],
+                cwd=DMP_ROOT,
+                capture_output=True,
+                text=True,
+                timeout=10
+            )
+
+            if result.returncode != 0:
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    "module": "A9",
+                    "element": "alimentation",
+                    "collected": False,
+                    "error": result.stderr.strip() or "Erreur du collecteur A9"
+                }, ensure_ascii=False).encode("utf-8"))
+                return
+
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(result.stdout.encode("utf-8"))
+
+        except Exception as e:
+            self.send_response(500)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps({
+                "module": "A9",
+                "element": "alimentation",
+                "collected": False,
+                "error": str(e)
+            }, ensure_ascii=False).encode("utf-8"))
+
+
+if __name__ == "__main__":
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", 8765),
+        lambda *args, **kwargs:
+            DMPHandler(*args, directory=str(WEB_ROOT), **kwargs)
+    )
+
+    print("DMP Web : http://127.0.0.1:8765/")
+    print("Arrêt : Ctrl+C")
+
+    server.serve_forever()

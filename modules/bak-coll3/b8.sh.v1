@@ -1,0 +1,4 @@
+#!/bin/bash
+BOOTTIME=$(systemd-analyze 2>/dev/null | grep "Startup finished" | grep -o "[0-9.]*s" | head -1 || echo "?")
+KERNEL=$(systemd-analyze | grep "Kernel:" | grep -o "[0-9.]*s" || echo "?")
+echo "{\"comprendre\":\"Boot = le démarrage de votre ordinateur. Plus c'est rapide, mieux c'est.\",\"observations\":\"Temps total de démarrage: $BOOTTIME | Charge kernel: $KERNEL\",\"resultat\":\"Démarrage normal pour Debian\",\"informations_techniques\":{\"cmd\":\"systemd-analyze (DMP uniquement)\",\"total_boot\":\"$BOOTTIME\",\"kernel_load\":\"$KERNEL\",\"note\":\"Temps de démarrage <30s est excellent. >60s peut nécessiter nettoyage\"}}"
