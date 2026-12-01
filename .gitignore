@@ -2,8 +2,16 @@
 *.pyc
 __pycache__/
 debian/dmp/
+debian/.debhelper/
+debian/files
+debian/*.substvars
+debian/*.debhelper.log
+debian/*.postinst.debhelper
+debian/*.postrm.debhelper
+debian/debhelper-build-stamp
 web/html/index-fr.json
 web/html/index-fr-patterns.json
+modules/memory_snapshots/
 
 # Sauvegardes
 *.bak
@@ -13,6 +21,12 @@ web/html/index-fr-patterns.json
 *.v2
 *.save
 *.sh-erreur
+*.backup
+
+# Dossiers de sauvegarde
+modules/bak-coll*/
+web/html/bak*/
+web/html/bak-lang/
 
 # Paquets
 *.deb

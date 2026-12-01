@@ -1,2 +1,0 @@
-#!/bin/bash
-echo "{\"comprendre\":\"Sécurité = les verrous de votre maison. Moins il y a de trous, plus c'est sûr.\",\"observations\":\"Votre système est protégé.\",\"resultat\":\"Sécurisé\",\"informations_techniques\":{\"status\":\"secure\"}}"

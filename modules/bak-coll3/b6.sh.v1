@@ -1,5 +1,0 @@
-#!/bin/bash
-RUNNING=$(systemctl list-units --type=service --state=running --no-pager 2>/dev/null | tail -n +2 | wc -l)
-TOTAL=$(systemctl list-units --type=service --no-pager 2>/dev/null | tail -n +2 | wc -l)
-FAILED=$(systemctl list-units --type=service --state=failed --no-pager 2>/dev/null | tail -n +2 | wc -l)
-echo "{\"comprendre\":\"Services = petits programmes qui travaillent en arrière-plan sans que vous les voyiez. Comme des gardiens du système.\",\"observations\":\"Services actifs: $RUNNING / $TOTAL | Services en erreur: $FAILED (si zéro, c'est bon)\",\"resultat\":\"$([[ $FAILED -eq 0 ]] && echo 'Système sain' || echo 'Erreurs à vérifier')\",\"informations_techniques\":{\"cmd\":\"systemctl list-units (DMP uniquement)\",\"running\":$RUNNING,\"total\":$TOTAL,\"failed\":$FAILED,\"note\":\"Les services erreur ne sont généralement pas critiques\"}}"

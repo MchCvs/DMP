@@ -1,4 +1,0 @@
-#!/bin/bash
-TOTAL=$(ps aux --no-headers | wc -l)
-PROCS=$(ps aux --sort=-%cpu | tail -n +2 | awk '{print $11}' | head -50 | paste -sd '|')
-echo "{\"comprendre\":\"Processus = programmes actifs. Chacun consomme des ressources (CPU, RAM).\",\"observations\":\"$TOTAL programmes tournent maintenant. Les 50 plus actifs affichés dans le menu.\",\"resultat\":\"Activité normale pour Debian\",\"informations_techniques\":{\"cmd\":\"ps aux (DMP uniquement)\",\"total\":$TOTAL,\"top50\":\"$PROCS\",\"note\":\"Tous les programmes sont listés - DMP met à jour toutes les 5 secondes\"}}"
