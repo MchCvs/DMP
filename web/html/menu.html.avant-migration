@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMP Menu</title>
+<style>
+body{font-family:Arial;margin:0;background:#2c3e50;color:#ecf0f1;padding-bottom:44px}
+header{background:#1a252f;padding:20px;text-align:center;border-bottom:3px solid #3498db}
+h1{margin:0;color:#3498db}
+.lang-bar{margin-top:10px}
+.lang-bar a{display:inline-block;padding:5px 10px;margin:0 5px;background:#34495e;color:#ecf0f1;border-radius:3px;text-decoration:none}
+.lang-bar a:hover,.lang-bar a.actif{background:#2980b9}
+.container{max-width:1000px;margin:20px auto}
+.section{margin:20px 0;padding:20px;background:white;color:#2c3e50;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.section h2{margin-top:0;color:#3498db;border-bottom:2px solid #ecf0f1;padding-bottom:10px}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.links-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+a{display:block;padding:10px 15px;background:#3498db;color:white;text-decoration:none;border-radius:3px;text-align:center;transition:0.3s}
+a:hover{background:#2980b9}
+#dmp-sign{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#2c3e50;color:#fff;text-align:center;padding:7px 10px;font-size:14px}
+</style>
+<script src="i18n.js"></script>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>📊 DMP — Debian Maintenance Professionnel</h1>
+  <div class="lang-bar">
+    <a href="menu.html?lang=fr" data-lang="fr">🇫🇷 Français</a>
+    <a href="menu.html?lang=en" data-lang="en">🇬🇧 English</a>
+    <a href="menu.html?lang=de" data-lang="de">🇩🇪 Deutsch</a>
+  </div>
+</header>
+<div class="container">
+
+<div class="section" style="text-align:center">
+<h2>🚀 Démarrage rapide</h2>
+<a href="tableau-bord.html" style="font-weight:bold;font-size:18px">📈 Tableau de bord</a>
+<a href="verification-sante.html">🏥 Vérification santé</a>
+<a href="aide.html">📚 API Docs</a>
+</div>
+
+<div class="section">
+<h2>🔍 Section A — Découverte</h2>
+<div class="links">
+<a href="a1.html">A1 Processeur</a><a href="a2.html">A2 Mémoire</a><a href="a3.html">A3 Disque</a>
+<a href="a4.html">A4 Réseau</a><a href="a5.html">A5 Carte graphique</a><a href="a6.html">A6 Carte-mère</a>
+<a href="a7.html">A7 Debian</a><a href="a8.html">A8 USB</a><a href="a9.html">A9 Alimentation</a>
+</div>
+</div>
+
+<div class="section">
+<h2>⚙️ Section B — Activité</h2>
+<div class="links">
+<a href="b1.html">B1 Disponibilité</a><a href="b2.html">B2 Processeur %</a><a href="b3.html">B3 Mémoire %</a>
+<a href="b4.html">B4 Disque %</a><a href="b5.html">B5 Réseau</a><a href="b6.html">B6 Services</a>
+<a href="b7.html">B7 Processus</a><a href="b8.html">B8 Démarrage</a><a href="b9.html">B9 Sécurité</a>
+</div>
+</div>
+
+<div class="section">
+<h2>🛠️ Section C — Maintenance</h2>
+<div class="links-4">
+<a href="c1.html">C1 Mises à jour</a><a href="c2.html">C2 Paquets</a>
+<a href="c3.html">C3 Entretien</a><a href="c4.html">C4 Technique</a>
+</div>
+</div>
+
+<div class="section">
+<h2>🎯 Section D — Décision</h2>
+<div class="links">
+<a href="d1.html">D1 Recherche</a><a href="d2.html">D2 Suppression</a><a href="d3.html">D3 Bénéfices</a>
+</div>
+</div>
+
+<div class="section" style="background:#d6eaf8">
+<h2 style="color:#2980b9">📊 Section E — Rapports &amp; Analyses</h2>
+<div class="links">
+<a href="e1-analyse.html" style="background:#3498db">E1 Analyse</a><a href="e2-resume.html" style="background:#3498db">E2 Résumé</a>
+<a href="e3-score.html" style="background:#16a085">E3 Score</a><a href="e4-rapport.html" style="background:#16a085">E4 Rapport</a><a href="e5-graphiques.html" style="background:#16a085">E5 Graphiques</a>
+</div>
+</div>
+
+<div class="section" style="background:#fadbd8">
+<h2 style="color:#c0392b">🔍 Section F — Contrôle &amp; Extensions</h2>
+<div class="links">
+<a href="f1-1.html" style="background:#e74c3c">F1-1 Contrôle</a><a href="f1-2.html" style="background:#e74c3c">F1-2 Résultats</a>
+<a href="f1-3.html" style="background:#e74c3c">F1-3 Anomalies</a>
+<a href="f2-extensions.html" style="background:#c0392b">F2 Monitoring et sauvegarde</a>
+<a href="f3-f4.html" style="background:#c0392b">F3-F4 Vitesse et historique</a>
+</div>
+</div>
+
+</div>
+
+<div id="dmp-sign"><span id=menu-credit>Créé par Thierry CHEVASSUS, Piton Sainte Rose, île de la Réunion, France</span></div>
+
+<script>
+(function(){
+  // Langue active : d'après l'URL, sinon la dernière choisie, sinon fr
+  const params = new URLSearchParams(window.location.search);
+  const lang = params.get('lang') || localStorage.getItem('dmp_lang') || 'fr';
+  localStorage.setItem('dmp_lang', lang);
+
+  // Surligne le drapeau actif
+  document.querySelectorAll('.lang-bar a').forEach(a => {
+    if (a.dataset.lang === lang) a.classList.add('actif');
+  });
+})();
+</script>
+<script>
+(function(){var L=localStorage.getItem('dmp_lang')||'fr';var M={'📚 API Docs':'menu.api','A1 Processeur':'page.nom.a1','A2 Mémoire':'page.nom.0','A3 Disque':'page.nom.1','A4 Réseau':'page.nom.2','A5 Carte graphique':'page.nom.3','A6 Carte-mère':'page.nom.4','A7 Debian':'page.nom.5','A8 USB':'page.nom.6','A9 Alimentation':'page.nom.7','B1 Disponibilité':'page.nom.8','B2 Processeur %':'page.nom.9','B3 Mémoire %':'page.nom.10','B4 Disque %':'page.nom.11','B5 Réseau':'page.nom.12','B6 Services':'page.nom.13','B7 Processus':'page.nom.14','B8 Démarrage':'page.nom.15','B9 Sécurité':'page.nom.16','C1 Mises à jour':'page.nom.17','C2 Paquets':'page.nom.18','C3 Entretien':'page.nom.19','C4 Technique':'page.nom.20','D1 Recherche':'page.nom.21','D2 Suppression':'page.nom.22','D3 Bénéfices':'page.nom.23','E1 Analyse':'page.nom.24','E2 Résumé':'page.nom.25','E3 Score':'page.nom.26','E4 Rapport':'page.nom.27','E5 Graphiques':'page.nom.28','F1-1 Contrôle':'page.nom.29','F1-2 Résultats':'page.nom.30','F1-3 Anomalies':'page.nom.31','F2 Monitoring et sauvegarde':'page.nom.32','F3-F4 Vitesse et historique':'page.nom.33','Vérification santé':'page.nom.34','🚀 Démarrage rapide':'menu.demarrage','🔍 Section A — Découverte':'menu.sec_a','⚙️ Section B — Activité':'menu.sec_b','🛠️ Section C — Maintenance':'menu.sec_c','🎯 Section D — Décision':'menu.sec_d','📊 Section E — Rapports &amp; Analyses':'menu.sec_e','🔍 Section F — Contrôle &amp; Extensions':'menu.sec_f','🔍 Section F — Contrôle & Extensions':'menu.sec_f','📈 Tableau de bord':'menu.tableau','🏥 Vérification santé':'menu.sante'};fetch('/i18n/'+L+'.json').then(function(r){return r.json()}).then(function(T){document.querySelectorAll('h1').forEach(function(e){if(e.textContent.indexOf('DEBIAN')<0&&e.textContent.indexOf('Debian')>=0&&T['page.titre.menu'])e.textContent=T['page.titre.menu'];});document.querySelectorAll('h2,a').forEach(function(e){var k=M[e.textContent.trim()];if(k&&T[k])e.textContent=T[k]})}).catch(function(){});})();
+</script>
+<script src="page-i18n.js"></script>
+<script>(function(){var L=localStorage.getItem('dmp_lang')||'fr';if(L==='fr')return;fetch('/i18n/'+L+'.json').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('menu-credit');if(e&&d['menu.credit'])e.textContent=d['menu.credit'];}).catch(function(){});})();</script>
+</body>
+</html>

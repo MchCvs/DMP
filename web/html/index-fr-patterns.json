@@ -1,0 +1,214 @@
+[
+  {
+    "key": "b5.surveiller.texte",
+    "regex": "^Chaque maillon répond, mais (.+?) paquet\\(s\\) sur (.+?) ont été perdus en route \\(soit (.+?) % du trafic\\)\\. Pourquoi surveiller : des paquets perdus doivent être redemandés, ce qui ralentit les pages et saccade les vidéos\\. Détail dans « Qualité de la liaison »\\.$"
+  },
+  {
+    "key": "b5.mauvaise.texte",
+    "regex": "^(.+?) paquet\\(s\\) abandonné\\(s\\) \\((.+?) %\\) et (.+?) erreur\\(s\\) : des données utiles se perdent\\.$"
+  },
+  {
+    "key": "b5.qualite.erreurs",
+    "regex": "^Erreurs matérielles : (.+?)$"
+  },
+  {
+    "key": "b5.qualite.trames",
+    "regex": "^Trames non destinées à votre ordinateur : (.+?) sur (.+?) trames, soit (.+?) % du trafic$"
+  },
+  {
+    "key": "b5.qualite.reelles",
+    "regex": "^Pertes réelles mesurées vers la box et Internet : box (.+?) %, Internet (.+?) %\\.$"
+  },
+  {
+    "key": "b5.qualite.verdict",
+    "regex": "^Verdict : (.+?)$"
+  },
+  {
+    "key": "b6.un.titre_t",
+    "regex": "^(.+?) service\\(s\\) en erreur : à regarder, sans urgence$"
+  },
+  {
+    "key": "b6.plusieurs.titre_t",
+    "regex": "^(.+?) services en erreur : à traiter$"
+  },
+  {
+    "key": "f2_1.ancienne.titre",
+    "regex": "^Dernière sauvegarde ancienne \\((.+?)\\) : à surveiller$"
+  },
+  {
+    "key": "f2_1.ancienne.texte",
+    "regex": "^La dernière copie date de (.+?) jours\\. Plus elle est ancienne, plus vous perdez de travail en cas de panne\\. Lancez une sauvegarde Pika et programmez-la \\(au minimum une par semaine\\)\\.$"
+  },
+  {
+    "key": "f2_1.recente.titre",
+    "regex": "^Sauvegarde récente trouvée \\((.+?)\\)$"
+  },
+  {
+    "key": "f2_1.recente.texte",
+    "regex": "^Une copie Pika Backup date de (.+?) jour\\(s\\) : vos fichiers sont protégés\\. Branchez le support de temps en temps pour que DMP puisse la vérifier\\.$"
+  },
+  {
+    "key": "a8.reconnus.titre",
+    "regex": "^(.+?) appareil\\(s\\) reconnu\\(s\\)$"
+  },
+  {
+    "key": "b6.cause.code",
+    "regex": "^le programme s'est arrêté en signalant une erreur \\(code (.+?)\\)$"
+  },
+  {
+    "key": "b6.intro",
+    "regex": "^Un service est un petit programme invisible qui travaille en arrière-plan, comme le personnel d'un hôtel : on ne le voit pas, mais le réseau, l'impression, l'heure ou le son en dépendent\\. Pourquoi cette page : si un employé tombe malade, une fonction peut s'arrêter sans que vous compreniez pourquoi\\.\n\n📊 En ce moment\n   • Services en marche : (.+?)\n   • Services lancés à chaque démarrage : (.+?)\n   • Services en erreur : (.+?)\n      Pourquoi : zéro est le résultat attendu, cela veut dire que personne ne manque à l'appel\\.\n\n🔧 Services importants\n(.+?)$"
+  },
+  {
+    "key": "verdict.vx.rapide",
+    "regex": "^Moins de 30 secondes est un bon résultat : rien à améliorer\\. Le plus long est (.+?)\\.$"
+  },
+  {
+    "key": "verdict.vx.correct",
+    "regex": "^Entre 30 et 60 secondes est acceptable\\. L'étape la plus longue est (.+?)\\.$"
+  },
+  {
+    "key": "verdict.vx.lent",
+    "regex": "^Au-delà d'une minute, quelque chose retarde le démarrage\\. L'étape la plus longue est (.+?)\\. Regardez les 8 services les plus lents, et vérifiez la santé du disque \\(page Disque B4\\) : un disque fatigué est une cause fréquente\\.$"
+  },
+  {
+    "key": "a1.observations",
+    "regex": "^Votre processeur est un « (.+?) »\\. Il possède (.+?) cœurs\\. Un cœur est comme un ouvrier : plus il y en a, plus le travail se partage et va vite\\. Avec (.+?) cœurs, c'est (.+?)\\. Charge actuelle : (.+?)\\. Cette valeur mesure combien de tâches attendent leur tour : si elle reste sous (.+?), le processeur travaille sans être débordé, car chaque cœur a sa tâche\\. Au-dessus de (.+?), des tâches font la queue et l'ordinateur ralentit\\.$"
+  },
+  {
+    "key": "a2.observations",
+    "regex": "^Votre ordinateur a (.+?) Go de mémoire, (.+?)\\. En ce moment (.+?) % est occupé et il reste (.+?) Go libres\\. Pourquoi c'est important : quand le bureau est plein, l'ordinateur doit ranger des choses sur le disque, qui est bien plus lent, et tout ralentit\\. Tant qu'il reste de la place libre, tout reste fluide\\.$"
+  },
+  {
+    "key": "a3.observations",
+    "regex": "^Un disque est l'armoire où sont rangés pour de bon vos documents, photos, programmes et le système\\. Contrairement à la mémoire, il garde tout quand on éteint\\.\n\nPourquoi cette page : connaître les armoires de votre ordinateur, leur taille et leur type, c'est savoir où ranger et quoi sauvegarder\\.\n\n🔎 (.+?) disque\\(s\\) détecté\\(s\\) sur cet ordinateur :(.+?)\n\n🏠 Disque principal \\(celui du système\\) : capacité (.+?), occupé à (.+?) \\((.+?) utilisés, (.+?) libres\\)\n   Pourquoi : un disque trop plein ralentit l'ordinateur, empêche les mises à jour et l'enregistrement de nouveaux fichiers\\. En dessous de 75 %, on est tranquille\\.$"
+  },
+  {
+    "key": "a4.observations",
+    "regex": "^Votre ordinateur est connecté (.+?), via l'interface « (.+?) »\\. Son adresse sur le réseau est (.+?) : c'est comme son numéro de maison, qui permet aux autres appareils de le trouver\\. Pourquoi c'est important : sans cette adresse, aucune page web ni mise à jour ne pourrait arriver jusqu'à vous\\.$"
+  },
+  {
+    "key": "a5.observations",
+    "regex": "^Votre ordinateur utilise : « (.+?) »\\. (.+?) Pourquoi c'est utile de le savoir : cela vous dit si l'ordinateur peut gérer des jeux ou du montage, ou s'il est plutôt fait pour un usage courant\\.$"
+  },
+  {
+    "key": "a6.observations",
+    "regex": "^Votre carte mère est une « (.+?) » du fabricant (.+?)\\. Son programme de démarrage \\(BIOS\\) est en version (.+?), datée du (.+?)\\. Pourquoi c'est utile : le BIOS est le premier programme lancé quand vous allumez l'ordinateur\\. Une version très ancienne peut manquer de corrections, mais on ne la modifie que si nécessaire\\.$"
+  },
+  {
+    "key": "a7.observations",
+    "regex": "^Vous utilisez (.+?)\\. Son noyau \\(le cœur du système, qui parle directement au matériel\\) est en version (.+?), pour une architecture (.+?)\\. Pourquoi c'est important : connaître sa version permet de savoir si elle est encore suivie et mise à jour\\. Debian est réputé pour sa stabilité\\.$"
+  },
+  {
+    "key": "a8.observations",
+    "regex": "^Votre ordinateur reconnaît (.+?) appareil\\(s\\) USB :(.+?)$"
+  },
+  {
+    "key": "a9.observations",
+    "regex": "^Votre batterie est chargée à (.+?) % \\(état : (.+?)\\)\\. Pourquoi c'est utile : cela indique combien de temps vous pouvez travailler sans prise\\. Une batterie qui ne tient plus longtemps est usée avec les années\\.$"
+  },
+  {
+    "key": "b4.observations",
+    "regex": "^Un disque est l'objet physique\\. Il est découpé en parties appelées partitions, comme une armoire séparée en tiroirs : chaque partition a son rôle, et l'ordinateur les utilise séparément\\. Pourquoi ce découpage : séparer le système de vos fichiers rend l'ensemble plus sûr et plus facile à réparer\\.\n\n══ (.+?) disque\\(s\\) physique\\(s\\) ══(.+?)\n══ État de santé des disques ══(.+?)\n══ Partitions utilisées en ce moment ══(.+?)$"
+  },
+  {
+    "key": "b1.observations",
+    "regex": "^⏱️ Allumé depuis : (.+?) \\(démarrage le (.+?)\\)\n\n⚙️ Charge du processeur : (.+?) pour (.+?) cœurs\nPourquoi : tant que ce nombre reste sous (.+?), chaque cœur a sa tâche et l'ordinateur reste fluide\\.$"
+  },
+  {
+    "key": "b2.observations",
+    "regex": "^📊 Le processeur travaille à (.+?) % en ce moment\\.\n\nLes 3 programmes qui le sollicitent le plus :\n(.+?)\n\nPourquoi : un processeur à 100 % pendant longtemps rend l'ordinateur lent, car il n'a plus de temps libre pour de nouvelles demandes\\.$"
+  },
+  {
+    "key": "b3.observations",
+    "regex": "^🧠 Mémoire utilisée : (.+?) % sur (.+?) Go \\(il reste (.+?) Go disponibles\\)\n\nLes 3 plus gros consommateurs :\n(.+?)\n\n🔁 Mémoire de secours \\(swap, sur le disque\\) : (.+?) Go utilisés sur (.+?) Go\nPourquoi : quand le bureau est plein, le système range des choses sur le disque, bien plus lent\\. Beaucoup de swap utilisé veut dire que la mémoire a manqué\\.$"
+  },
+  {
+    "key": "b5.connexion",
+    "regex": "^🔗 Votre connexion\n   • Nom technique : (.+?) \\((.+?)\\)\n   • Type : (.+?)\n   • Adresse de votre ordinateur : (.+?)\n      Pourquoi : c'est son numéro de maison sur votre réseau, il permet aux autres appareils de le trouver\\.\n   • Box \\(passerelle\\) : (.+?)\n      Pourquoi : c'est la porte de sortie vers internet\\. Tout ce qui sort ou entre passe par elle\\.\n   • Annuaire des sites \\(DNS\\) : (.+?)\n      Pourquoi : il traduit un nom comme debian\\.org en adresse chiffrée, comme un annuaire téléphonique\\.\n   • Vitesse du lien : (.+?)\n      Pourquoi : c'est le débit maximal du câble ou du Wi-Fi entre votre ordinateur et la box \\(ce n'est pas le débit de votre abonnement internet\\)\\.$"
+  },
+  {
+    "key": "b5.trafic",
+    "regex": "^📦 Ce qui a circulé depuis l'allumage \\((.+?)\\)\n   • ⬇️ Reçu : (.+?) \\(environ (.+?) photos de 1 Mo\\), en (.+?) paquets\n   • ⬆️ Envoyé : (.+?), en (.+?) paquets\n   • Moyenne reçue : environ (.+?) par heure\n      Pourquoi : un paquet est un petit colis de données ; une page ou une vidéo arrive en milliers de colis\\. (.+?)$"
+  },
+  {
+    "key": "b5.tests",
+    "regex": "^🏓 Tests en direct\n   • Votre box : (.+?)\n   • Internet : (.+?)\n   • Annuaire \\(noms de sites\\) : (.+?)\n      Pourquoi : on teste chaque maillon dans l'ordre \\(box, puis internet, puis annuaire\\) pour savoir exactement où se situe un éventuel problème\\.$"
+  },
+  {
+    "key": "e3_1.observations",
+    "regex": "^Date : (.+?) \\| Rapport prêt à générer$"
+  },
+  {
+    "key": "e5.observations",
+    "regex": "^Système actif depuis : (.+?) \\| Charge moyenne \\(dernière minute\\) : (.+?) \\(0 à 4 sur 4 cœurs, c'est normal\\)$"
+  },
+  {
+    "key": "f1_1.observations",
+    "regex": "^Erreurs système détectées : (.+?) \\(si zéro : excellent\\)$"
+  },
+  {
+    "key": "f4.observations",
+    "regex": "^Dernière modification système : (.+?) \\| Nombre de changements : (.+?) \\(installations/suppressions\\)$"
+  },
+  {
+    "key": "e1.observations",
+    "regex": "^Hostname: (.+?) \\| CPU: (.+?) cœurs \\| RAM: (.+?) \\| Disque: (.+?)$"
+  },
+  {
+    "key": "e2.observations",
+    "regex": "^CPU : (.+?) % \\| RAM : (.+?) % \\| Disque : (.+?) % \\| Score final : (.+?)/100$"
+  },
+  {
+    "key": "e5.compteur",
+    "regex": "^(.+?) sujet\\(s\\)$"
+  },
+  {
+    "key": "e5.bilan.faible",
+    "regex": "^le domaine le plus faible est « (.+?) » \\((.+?) / 100\\), le plus solide « (.+?) » \\((.+?) / 100\\)\\. $"
+  },
+  {
+    "key": "e5.bilan.urgence",
+    "regex": "^aucun point urgent, (.+?) à surveiller\\. $"
+  },
+  {
+    "key": "e5.bilan.sous85",
+    "regex": "^(.+?) est à (.+?) / 100 : à surveiller\\. $"
+  },
+  {
+    "key": "f2_1.memo.titre",
+    "regex": "^Dernière sauvegarde externe vue le (.+?)$"
+  },
+  {
+    "key": "a1.usage.3",
+    "regex": "^Pour un usage courant \\(internet, bureautique, vidéos, photos\\), il est largement suffisant\\. Il convient aussi aux usages exigeants comme le montage vidéo ou les jeux, car avec (.+?) cœurs le travail se partage bien\\.$"
+  },
+  {
+    "key": "a1.age",
+    "regex": "^Âge : c'est un processeur (.+?), sorti vers (.+?)\\. Pourquoi cela compte : un processeur récent est plus rapide et consomme moins d'énergie ; un ancien reste utilisable tant que vos usages sont simples, mais il finit par ralentir avec des logiciels de plus en plus exigeants\\.$"
+  },
+  {
+    "key": "a1.cpu.intel",
+    "regex": "^Qu'est-ce qu'un Core i5, i7\\.\\.\\. \\? Intel est l'un des deux grands fabricants de processeurs \\(l'autre est AMD\\)\\. « Core » est sa gamme grand public, classée par niveau, comme les tailles d'une même marque : i3 \\(entrée de gamme\\), i5 \\(milieu de gamme\\), i7 \\(haut de gamme\\), i9 \\(très haut de gamme\\)\\. Le vôtre est (.+?) : (.+?)\\. Le nombre qui suit la lettre i \\(par exemple 12400\\) indique la génération et la puissance : plus il est grand, plus le processeur est récent et efficace\\. Pourquoi c'est utile de le savoir : cela vous dit ce que votre ordinateur peut faire confortablement, et quand il sera peut-être temps de le changer\\.$"
+  },
+  {
+    "key": "a2.marge",
+    "regex": "^En ce moment vous n'en utilisez qu'une partie \\((.+?) %\\) : vous avez de la marge\\.$"
+  },
+  {
+    "key": "a3.partition",
+    "regex": "^Partition (.+?) \\((.+?), (.+?)\\) montée sur (.+?) : (.+?) utilisé$"
+  },
+  {
+    "key": "a3.disque",
+    "regex": "^💽 Disque (.+?) : « (.+?) » — (.+?)$"
+  },
+  {
+    "key": "a3.capacite",
+    "regex": "^Capacité : (.+?) Go$"
+  },
+  {
+    "key": "a3.type_disque",
+    "regex": "^Type : (.+?)$"
+  }
+]

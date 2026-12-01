@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset=UTF-8><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DMP — Vérification santé</title><style>
+<title data-i18n="page.titre.verification-sante"></title><style>
 body{font-family:Arial;margin:0;background:#f8f9fa}
 header{background:#2c3e50;color:white;padding:15px 20px}
 nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-decoration:none}
@@ -8,33 +8,37 @@ nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-de
 .block{margin:20px 0;padding:15px;background:#ecf0f1;border-radius:5px}
 .nav-section{margin-top:30px;padding-top:20px;border-top:2px solid #ecf0f1;display:flex;justify-content:space-between}
 .btn{padding:10px 20px;background:#3498db;color:white;text-decoration:none;border-radius:3px}.btn:hover{background:#2980b9}
-</style><style>#obs{white-space:pre-line;line-height:1.7}</style><script src=i18n.js></script><link rel="icon" href="data:,">
+#obs,#res{white-space:pre-line;line-height:1.7}
+</style><script src=i18n.js></script><link rel="icon" href="data:,">
 </head><body>
-<header><h1>📊 DMP — Maintenance Debian</h1></header>
-<nav><a href=menu.html>Menu</a> | <a href=aide.html>Aide</a></nav>
+<header><h1>📊 <span data-i18n="page.titre_site"></span></h1></header>
+<nav><a href=menu.html data-i18n="nav.menu"></a> | <a href=aide.html data-i18n="nav.aide"></a></nav>
 <div class=container>
-<div class=breadcrumb><a href=menu.html>Accueil</a> › <strong>Vérification santé</strong></div><h1>Vérification santé</h1>
-<div class=block><h2>Comprendre</h2><p id=vs-comp>La vérification santé est le bilan complet de votre ordinateur, comme une visite chez le médecin : chaque composant et chaque périphérique branché est examiné, avec un verdict clair et l'explication. Pourquoi cette page : un périphérique en mauvais état (disque fatigué, câble réseau abîmé, port USB muet) passe souvent inaperçu jusqu'à la panne.</p></div>
-<div class=block><h2>Ce qu'on voit</h2><div id=obs>Chargement…</div></div>
-<div class=block><h2>Ce que ça veut dire</h2><p id=res>Chargement…</p></div>
-<div class=nav-section><a href=tableau-bord.html class=btn>← Tableau de bord</a><a href=aide.html class=btn><span id=vs-aide>Aide et API →</span></a></div></div><script>
-const LN=window.DMP_LANG||'fr',DL={};const TXT={en:{mean:"What it means: ",det:"Show details",full:"Full page →",none:"No answer",title:"DMP — Health check",g1:"🧩 Main components",g2:"🔌 Devices and connections (all detailed)",g3:"🛡️ Operation and security",nt:{"a1": "Processor", "a2": "Memory", "a3": "Disk (capacity)", "a4": "Network", "a5": "Graphics card", "a6": "Motherboard", "a7": "Debian system", "a8": "USB devices", "a9": "Power / battery", "b1": "Availability", "b2": "Processor %", "b3": "Memory %", "b4": "Disk % and health", "b5": "Live network", "b6": "Services", "b7": "Programs", "b8": "Startup", "b9": "Security"},res:m=>m[2]?"🔴 "+m[2]+" item(s) to fix first, "+m[1]+" to watch, "+m[0]+" in good shape. Why: a red light signals a real risk (imminent failure, severe slowdown or security flaw). Start with the red cards, then the yellow ones.":m[1]?"🟡 "+m[1]+" item(s) to watch, "+m[0]+" in good shape. Why: a yellow light is not a failure, it is an invitation to take a look without urgency. Open the card concerned: it explains what to do.":"✅ All is in good shape ("+m[0]+" items checked, "+m[3]+" not applicable). Why: no component reports a problem. The ➖ are items your computer does not have (for example a battery on a desktop computer), which is normal."},de:{mean:"Was das bedeutet: ",det:"Details anzeigen",full:"Vollständige Seite →",none:"Keine Antwort",title:"DMP — Gesundheitscheck",g1:"🧩 Hauptkomponenten",g2:"🔌 Geräte und Verbindungen (alle im Detail)",g3:"🛡️ Betrieb und Sicherheit",nt:{"a1": "Prozessor", "a2": "Arbeitsspeicher", "a3": "Festplatte (Kapazität)", "a4": "Netzwerk", "a5": "Grafikkarte", "a6": "Hauptplatine", "a7": "Debian-System", "a8": "USB-Geräte", "a9": "Stromversorgung / Akku", "b1": "Verfügbarkeit", "b2": "Prozessor %", "b3": "Arbeitsspeicher %", "b4": "Festplatte % und Zustand", "b5": "Netzwerk live", "b6": "Dienste", "b7": "Programme", "b8": "Systemstart", "b9": "Sicherheit"},res:m=>m[2]?"🔴 "+m[2]+" Punkt(e) zuerst beheben, "+m[1]+" beobachten, "+m[0]+" in gutem Zustand. Warum: Eine rote Kontrollleuchte zeigt ein reales Risiko an (drohender Ausfall, starke Verlangsamung oder Sicherheitslücke). Beginnen Sie mit den roten Karten, dann den gelben.":m[1]?"🟡 "+m[1]+" Punkt(e) beobachten, "+m[0]+" in gutem Zustand. Warum: Eine gelbe Kontrollleuchte ist kein Defekt, sondern eine Einladung, ohne Eile nachzusehen. Öffnen Sie die betroffene Karte: Sie erklärt, was zu tun ist.":"✅ Alles in gutem Zustand ("+m[0]+" Punkte geprüft, "+m[3]+" nicht zutreffend). Warum: Keine Komponente meldet ein Problem. Die ➖ sind Elemente, die Ihr Computer nicht hat (zum Beispiel ein Akku bei einem Desktop-Rechner), was normal ist."}};const T=TXT[LN]||{};if(T.title)document.title=T.title;const N={a1:'Processeur',a2:'Mémoire',a3:'Disque (capacité)',a4:'Réseau',a5:'Carte graphique',a6:'Carte mère',a7:'Système Debian',a8:'Périphériques USB',a9:'Alimentation / batterie',b1:'Disponibilité',b2:'Processeur %',b3:'Mémoire %',b4:'Disque % et santé',b5:'Réseau en direct',b6:'Services',b7:'Programmes',b8:'Démarrage',b9:'Sécurité'};const NT=T.nt||N;
+<div class=breadcrumb><a href=menu.html data-i18n="page.accueil"></a> › <strong data-i18n="vs.titre"></strong></div>
+<h1 data-i18n="vs.titre"></h1>
+<div class=block><h2 data-i18n="page.comprendre"></h2><p data-i18n="vs.comp"></p></div>
+<div class=block><h2 data-i18n="page.voit"></h2><div id=obs data-i18n="e1.chargement"></div></div>
+<div class=block><h2 data-i18n="page.veut"></h2><div id=res data-i18n="e1.chargement"></div></div>
+<div class=nav-section><a href=tableau-bord.html class=btn data-i18n="page.precedent_tb"></a><a href=aide.html class=btn data-i18n="vs.aide"></a></div></div>
+<script>
+const KS=['a1','a2','a3','a4','a5','a6','a7','a8','a9','b1','b2','b3','b4','b5','b6','b7','b8','b9'];
+const GROUPES=[['vs.g1',['a1','a2','a3','a6','a7']],['vs.g2',['a8','b4','a5','a4','b5','a9']],['vs.g3',['b1','b2','b3','b6','b7','b8','b9']]];
+const T=k=>(window.DMP_I18N&&window.DMP_I18N[k])||k;
+const fill=(s,o)=>{for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s};
 const IC=['✅','🟡','🔴','➖'],CO=['#27ae60','#e67e22','#c0392b','#7f8c8d'];
-const get=async k=>{try{return await (await fetch('/api/'+k)).json()}catch(e){return {}}};
-const getf=async k=>{try{return await (await fetch('/api/'+k+'?lang=fr')).json()}catch(e){return {}}};const all=async ks=>{const r=await Promise.all(ks.map(get)),f=LN==='fr'?r:await Promise.all(ks.map(getf)),o={};ks.forEach((k,i)=>{o[k]=r[i];DL[k]=f[i]});return o};
-const niv=t=>/Non disponible|non identifiée|Ordinateur fixe|Aucun appareil/i.test(t)?3:/défaillance|Surchargé|presque plein|Failles|mauvaise qualité|Non connecté|ne répond pas|à traiter|pas d'internet|à libérer/i.test(t)?2:/surveiller|regarder|conseillé|instable|lent|améliorer|beaucoup de mémoire|sollicite|zombies|indisponible|longtemps|se remplit/i.test(t)?1:0;
-const sp=r=>{r=r||T.none||'Pas de réponse';const i=r.indexOf('. ');return i<0?[r,'']:[r.slice(0,i),r.slice(i+2)]};
-const E=(t,s,x)=>{const e=document.createElement(t);if(s)e.style.cssText=s;if(x!==undefined)e.textContent=x;return e};
-const card=(k,d,m)=>{const[v,x]=sp(d.resultat),n=d.resultat?niv(sp((DL[k]||{}).resultat)[0]):3,c=E('div','border:1px solid #ddd;border-left:6px solid '+CO[n]+';border-radius:5px;padding:12px;margin:10px 0;background:#fff');
-c.appendChild(E('div','font-size:17px;font-weight:bold',IC[n]+' '+NT[k]+' : '+v));
-if(x&&m)c.appendChild(E('div','margin-top:6px;line-height:1.6',(T.mean||'Ce que ça veut dire : ')+x));
-if(m&&d.observations){const t=E('details','margin-top:8px');t.open=false;t.appendChild(E('summary','cursor:pointer;color:#3498db',(T.det||'Voir le détail')));t.appendChild(E('div','margin-top:8px;padding:10px;background:#f4f6f7;border-radius:4px;line-height:1.6;white-space:pre-line',d.observations));c.appendChild(t)}
-const a=E('a','display:inline-block;margin-top:8px;color:#3498db',(T.full||'Page complète →'));a.href=k+'.html';c.appendChild(a);return{c,n}};
-const res=ns=>{const m=[0,0,0,0];ns.forEach(n=>m[n]++);const r=document.getElementById('res');
-r.textContent=T.res?T.res(m):m[2]?'🔴 '+m[2]+' point(s) à corriger en priorité, '+m[1]+' à surveiller, '+m[0]+' en bon état. Pourquoi : un voyant rouge signale un risque réel (panne proche, ralentissement fort ou faille de sécurité). Commencez par les cartes rouges, puis passez aux jaunes.':m[1]?'🟡 '+m[1]+' point(s) à surveiller, '+m[0]+' en bon état. Pourquoi : un voyant jaune n\'est pas une panne, c\'est une invitation à regarder sans urgence. Ouvrez la carte concernée : elle explique quoi faire.':'✅ Tout est en bon état ('+m[0]+' points vérifiés, '+m[3]+' sans objet). Pourquoi : aucun composant ne signale de problème. Les ➖ sont des éléments que votre ordinateur n\'a pas (par exemple une batterie sur un ordinateur fixe), ce qui est normal.'};
-(async()=>{const G=[[T.g1||'🧩 Composants principaux',['a1','a2','a3','a6','a7'],1],[T.g2||'🔌 Périphériques et connexions (tous détaillés)',['a8','b4','a5','a4','b5','a9'],2],[T.g3||'🛡️ Fonctionnement et sécurité',['b1','b2','b3','b6','b7','b8','b9'],1]];
-const D=await all([...new Set(G.flatMap(g=>g[1]))]),o=document.getElementById('obs'),ns=[];o.textContent='';
-G.forEach(([t,l,m])=>{o.appendChild(E('h3','margin:20px 0 4px',t));l.forEach(k=>{const r=card(k,D[k]||{},m);ns.push(r.n);o.appendChild(r.c)})});res(ns)})();
+const get=async k=>{try{return await (await fetch('/api/'+k+'?lang='+(window.DMP_LANG||'fr'))).json()}catch(e){return {}}};
+const lv=d=>d&&Number.isInteger(d.niveau)&&d.niveau>=0&&d.niveau<=3?d.niveau:3;
+const sp=r=>{r=r||'';const i=r.indexOf('. ');return i<0?[r,'']:[r.slice(0,i),r.slice(i+2)]};
+const run=async()=>{const D={};D.b2=await get('b2');D.b7=await get('b7');D.a1=await get('a1');const r=await Promise.all(KS.filter(k=>k!=='b2'&&k!=='a1'&&k!=='b7').map(get));KS.filter(k=>k!=='b2'&&k!=='a1'&&k!=='b7').forEach((k,i)=>D[k]=r[i]);
+const o=document.getElementById('obs'),res=document.getElementById('res');o.textContent='';const m=[0,0,0,0];
+GROUPES.forEach(([cle,ks])=>{const h=document.createElement('h3');h.style.cssText='margin:20px 0 4px';h.textContent=T(cle);o.appendChild(h);
+ks.forEach(k=>{const d=D[k]||{},n=lv(d),p=sp(d.resultat),c=document.createElement('div');c.style.cssText='border:1px solid #ddd;border-left:6px solid '+CO[n]+';border-radius:5px;padding:12px;margin:10px 0;background:#fff';
+const t=document.createElement('div');t.style.cssText='font-size:17px;font-weight:bold';t.textContent=IC[n]+' '+T('d1.nom.'+k)+' : '+p[0];c.appendChild(t);
+if(p[1]){const x=document.createElement('div');x.style.cssText='margin-top:6px;line-height:1.6';x.textContent=p[1];c.appendChild(x)}
+if(d.observations){const det=document.createElement('details');det.style.cssText='margin-top:8px';det.open=n===2;const s=document.createElement('summary');s.style.cssText='cursor:pointer;color:#3498db';s.textContent=T('page.voir_detail');det.appendChild(s);const dv=document.createElement('div');dv.style.cssText='margin-top:8px;padding:10px;background:#f4f6f7;border-radius:4px;line-height:1.6;white-space:pre-line';dv.textContent=d.observations;det.appendChild(dv);c.appendChild(det)}
+const l=document.createElement('a');l.style.cssText='display:inline-block;margin-top:8px;color:#3498db';l.href=k+'.html';l.textContent=T('page.lien.complet');c.appendChild(l);o.appendChild(c);m[n]++})});
+res.textContent=m[2]?fill(T('vs.res.rouge'),{r:m[2],j:m[1],v:m[0]}):m[1]?fill(T('vs.res.jaune'),{j:m[1],v:m[0]}):fill(T('vs.res.vert'),{v:m[0],s:m[3]})};
+const demarre=()=>{if(window.DMP_I18N&&Object.keys(window.DMP_I18N).length)run();else document.addEventListener('dmp-i18n-prete',run,{once:true});};
+demarre();
 </script><script src="page-i18n.js"></script>
-<script>(function(){var L=localStorage.getItem('dmp_lang')||'fr';if(L==='fr')return;fetch('/i18n/'+L+'.json').then(function(r){return r.json()}).then(function(d){var p=document.getElementById('vs-comp');if(p&&d['vs.comp'])p.textContent=d['vs.comp'];var a=document.getElementById('vs-aide');if(a&&d['vs.aide'])a.textContent=d['vs.aide'];}).catch(function(){});})();</script>
 </body></html>

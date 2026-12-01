@@ -12,9 +12,9 @@ T_PART() { PT="$PT${NL}   • $(tr_cle a3.partition pn="$pn" ps="$ps" pf="$pf" p
 T_DISK() { D="$D${NL}${NL}$(tr_cle a3.disque n="$N" nom="$n" modele="${m:-modèle inconnu}")${NL}   • $(tr_cle a3.capacite g="$G")${NL}   • $(tr_cle a3.type_disque k="$K")$PT"; }
 T_O() {
 case $SL in
-3) SU="Cette capacité est largement suffisante pour documents, photos et de nombreux films. Seuls les jeux lourds ou la vidéo 4K en grande quantité pourraient la remplir, car ces fichiers sont très volumineux.";;
-2) SU="Cette capacité est suffisante pour un usage courant, mais photos et vidéos la remplissent vite : surveillez l'espace restant.";;
-*) SU="Cette capacité est limitée : photos et vidéos la rempliront vite, pensez à un disque externe.";;
+3) SU="$(tr_cle a3.capacite.3)";;
+2) SU="$(tr_cle a3.capacite.2)";;
+*) SU="$(tr_cle a3.capacite.0)";;
 esac
 O="$(tr_cle a3.observations n="$N" d="$D" s="$(fmt_taille "$S")" p="$P" u="$(fmt_taille "$U")" a="$(fmt_taille "$A")")"
 R="$(tr_cle a3.verdict.0)"; [ $NP -ge 75 ] && R="$(tr_cle a3.verdict.1)"; [ $NP -ge 90 ] && R="$(tr_cle a3.verdict.2)"

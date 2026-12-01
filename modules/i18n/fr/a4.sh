@@ -1,7 +1,7 @@
 # Textes français du collecteur a4. Ne modifier que le texte.
-T_COMP="Le réseau est la porte de votre ordinateur vers le reste du monde : internet, imprimante, autres appareils."
-T_NO_O="Aucune connexion active n'est détectée : l'ordinateur n'a pas de chemin vers internet. Pourquoi : le câble est peut-être débranché ou le Wi-Fi désactivé. Sans connexion, impossible de naviguer ou de faire les mises à jour."
-T_NO_R="Non connecté"
+T_COMP="$(tr_cle a4.comprendre)"
+T_NO_O="$(tr_cle a4.no_obs)"
+T_NO_R="$(tr_cle a4.no_verdict)"
 T_NO_CMD="ip route"
 T_CMD="ip route, ip addr"
 T_O() {

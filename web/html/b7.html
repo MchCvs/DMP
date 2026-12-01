@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset=UTF-8><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DMP — B7 Programmes en cours</title><style>
+<title data-i18n="page.titre.b7"></title><style>
 body{font-family:Arial;margin:0;background:#f8f9fa}
 header{background:#2c3e50;color:white;padding:15px 20px}
 nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-decoration:none}
@@ -8,31 +8,32 @@ nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-de
 .block{margin:20px 0;padding:15px;background:#ecf0f1;border-radius:5px}
 .nav-section{margin-top:30px;padding-top:20px;border-top:2px solid #ecf0f1;display:flex;justify-content:space-between}
 .btn{padding:10px 20px;background:#3498db;color:white;text-decoration:none;border-radius:3px}.btn:hover{background:#2980b9}
-</style><style>#obs{white-space:pre-line;line-height:1.7}</style><script src=i18n.js></script><link rel="icon" href="data:,">
+#obs{white-space:pre-line;line-height:1.7}
+</style><script src=i18n.js></script><link rel="icon" href="data:,">
 </head><body>
-<header><h1>📊 DMP — Maintenance Debian</h1></header>
-<nav><a href=menu.html>Menu</a> | <a href=aide.html>Aide</a></nav>
+<header><h1>📊 <span data-i18n="page.titre_site"></span></h1></header>
+<nav><a href=menu.html data-i18n="nav.menu"></a> | <a href=aide.html data-i18n="nav.aide"></a></nav>
 <div class=container>
-<div class=breadcrumb><a href=menu.html>Accueil</a> › <strong>B7 Programmes en cours</strong></div>
-<h1>📌 B7 Programmes en cours</h1>
+<div class=breadcrumb><a href=menu.html data-i18n="page.accueil"></a> › <strong data-i18n="page.sec_b"></strong> › <strong data-i18n="page.nom.b7"></strong></div>
+<h1>📌 <span data-i18n="page.nom.b7"></span></h1>
 
-<div class=block><h2>Comprendre</h2><p id=comp>Chargement...</p></div>
-<div class=block><h2>Ce qu'on voit</h2><p id=obs>Chargement...</p></div>
-<div class=block><h2>Ce que ça veut dire</h2><p id=res>Chargement...</p></div>
-<div class=block><h2>Infos techniques</h2><pre id=tech>Chargement...</pre></div>
+<div class=block><h2 data-i18n="page.comprendre"></h2><p id=comp data-i18n="page.chargement"></p></div>
+<div class=block><h2 data-i18n="page.voit"></h2><p id=obs data-i18n="page.chargement" style="white-space:pre-line;line-height:1.7"></p></div>
+<div class=block><h2 data-i18n="page.veut"></h2><p id=res data-i18n="page.chargement"></p></div>
+<div class=block><h2 data-i18n="page.infos"></h2><pre id=tech data-i18n="page.chargement"></pre></div>
 
-<div class=nav-section><a href=b6.html class=btn>← B6 Services</a><a href=menu.html class=btn>🏠</a><a href=b8.html class=btn>Suivant : B8 Démarrage →</a></div></div>
+<div class=nav-section><a href=b6.html class=btn data-i18n="page.precedent_b6"></a><a href=menu.html class=btn>🏠</a><a href=b8.html class=btn data-i18n="page.suivant_b8"></a></div></div>
 
 <script>
 async function load(){
-  let r=await fetch('/api/b7');
+  let r=await fetch('/api/b7?lang='+(window.DMP_LANG||'fr'));
   let d=await r.json();
-  document.getElementById('comp').textContent=d.comprendre||'N/A';
-  document.getElementById('obs').textContent=d.observations||'N/A';
-  document.getElementById('res').textContent=d.resultat||'N/A';
+  document.getElementById('comp').textContent=d.comprendre||'—';
+  document.getElementById('obs').textContent=d.observations||'—';
+  document.getElementById('res').textContent=d.resultat||'—';
   document.getElementById('tech').textContent=JSON.stringify(d.informations_techniques,null,2);
 }
-load();
+if (window.DMP_I18N && Object.keys(window.DMP_I18N).length) load(); else document.addEventListener('dmp-i18n-prete', load, { once: true });
 </script>
 <script src="page-i18n.js"></script>
 </body></html>

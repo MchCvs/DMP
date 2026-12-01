@@ -1,0 +1,56 @@
+<!DOCTYPE html><html><head><meta charset=UTF-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="page.titre.e3"></title><style>
+body{font-family:Arial;margin:0;background:#f8f9fa}
+header{background:#2c3e50;color:white;padding:15px 20px}
+nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-decoration:none}
+.container{max-width:900px;margin:20px auto;background:white;padding:20px;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.breadcrumb{color:#7f8c8d;font-size:14px;margin-bottom:20px}.breadcrumb a{color:#3498db;text-decoration:none}
+.block{margin:20px 0;padding:15px;background:#ecf0f1;border-radius:5px}
+.nav-section{margin-top:30px;padding-top:20px;border-top:2px solid #ecf0f1;display:flex;justify-content:space-between}
+.btn{padding:10px 20px;background:#3498db;color:white;text-decoration:none;border-radius:3px}.btn:hover{background:#2980b9}
+#res{white-space:pre-line;line-height:1.7}
+</style><script src=i18n.js></script><link rel="icon" href="data:,">
+</head><body>
+<header><h1>📊 <span data-i18n="page.titre_site"></span></h1></header>
+<nav><a href=menu.html data-i18n="nav.menu"></a> | <a href=aide.html data-i18n="nav.aide"></a></nav>
+<div class=container>
+<div class=breadcrumb><a href=menu.html data-i18n="page.accueil"></a> › <strong data-i18n="page.sec_e"></strong> › <strong data-i18n="page.nom.e3"></strong></div>
+<h1 data-i18n="page.nom.e3"></h1>
+<div class=block><h2 data-i18n="page.comprendre"></h2><p data-i18n="e3.explication"></p></div>
+<div class=block><h2 data-i18n="page.voit"></h2><div id=obs data-i18n="e1.chargement"></div></div>
+<div class=block><h2 data-i18n="page.veut"></h2><div id=res data-i18n="e1.chargement"></div></div>
+<div class=nav-section><a href=e2-resume.html class=btn data-i18n="page.precedent_e2"></a><a href=menu.html class=btn>🏠</a><a href=e4-rapport.html class=btn data-i18n="page.suivant_e4"></a></div></div>
+<script>
+const KS=['a1','a2','a3','a4','a5','a6','a7','a8','a9','b1','b2','b3','b4','b5','b6','b7','b8','b9','c1','c2','c3','c4'];
+const T=k=>(window.DMP_I18N&&window.DMP_I18N[k])||k;
+const fill=(s,o)=>{for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s};
+const CO=['#27ae60','#e67e22','#c0392b','#7f8c8d'],IC=['✅','🟡','🔴','➖'];
+const SEUIL_VERT=85,SEUIL_ORANGE=60,SC=[100,60,20];
+const DOM=[['matériel',['a1','a2','a5','a6','a9']],['performance',['b1','b2','b3','b7','b8']],['stockage',['a3','b4']],['reseau',['a4','b5']],['securite',['b9','b6','c1','c2','c3']]];
+const E=(t,s,x)=>{const e=document.createElement(t);if(s)e.style.cssText=s;if(x!==undefined)e.textContent=x;return e};
+const get=async k=>{try{return await (await fetch('/api/'+k+'?lang='+(window.DMP_LANG||'fr'))).json()}catch(e){return {}}};
+const lv=d=>d&&Number.isInteger(d.niveau)&&d.niveau>=0&&d.niveau<=3?d.niveau:3;
+const sp=r=>{r=r||'';const i=r.indexOf('. ');return i<0?[r,'']:[r.slice(0,i),r.slice(i+2)]};
+const gl=s=>s>=SEUIL_VERT?0:s>=SEUIL_ORANGE?1:2;
+const dscore=(D,ks)=>{const v=ks.map(k=>lv(D[k])).filter(n=>n<3);return v.length?Math.round(v.reduce((s,n)=>s+SC[n],0)/v.length):null};
+const lettre=g=>g>=90?['a','e3.lettre.a']:g>=75?['b','e3.lettre.b']:g>=60?['c','e3.lettre.c']:['d','e3.lettre.d'];
+const run=async()=>{const D={};D.b2=await get('b2');const r=await Promise.all(KS.filter(k=>k!=='b2').map(get));KS.filter(k=>k!=='b2').forEach((k,i)=>D[k]=r[i]);
+const o=document.getElementById('obs'),res=document.getElementById('res');o.textContent='';
+const S=DOM.map(([nom,ks])=>[nom,ks,dscore(D,ks)]).filter(x=>x[2]!==null);
+const G=Math.round(S.reduce((s,x)=>s+x[2],0)/S.length),L=lettre(G);
+const b=E('div','text-align:center;margin:10px 0');
+b.appendChild(E('div','font-size:56px;font-weight:bold;color:'+CO[gl(G)],fill(T('e3.titre.note'),{g:G})));
+b.appendChild(E('div','font-size:20px',fill(T('e3.titre.bilan'),{l:L[0].toUpperCase(),t:T(L[1])})));o.appendChild(b);
+S.forEach(([nom,ks,s])=>{const c=E('div','margin:14px 0;padding:12px;background:#fff;border:1px solid #ddd;border-radius:5px');
+c.appendChild(E('div','font-weight:bold',fill(T('e3.domaine.ligne'),{n:T('e3.domaine.'+nom),s:s})));
+const bar=E('div','background:#ecf0f1;border-radius:4px;height:16px;margin:8px 0');bar.appendChild(E('div','height:16px;border-radius:4px;width:'+s+'%;background:'+CO[gl(s)]));c.appendChild(bar);
+c.appendChild(E('div','line-height:1.6',fill(T('e3.domaine.pourquoi'),{w:T('e3.domaine.'+nom+'.w')})));
+c.appendChild(E('div','margin-top:6px;line-height:1.7',ks.map(k=>IC[lv(D[k])]+' '+T('d1.nom.'+k)).join('    ')));o.appendChild(c)});
+o.appendChild(E('div','margin-top:10px;font-size:14px;color:#555',T('e3.legende')));
+const bas=S.filter(x=>x[2]<SEUIL_VERT).map(x=>fill(T('e3.resultat.alerte'),{n:T('e3.domaine.'+x[0]),s:x[2]})).join(' ');
+res.textContent=T('e3.calcul')+'\n\n'+fill(T('e3.resultat'),{g:G,t:T(L[1])})+' '+(bas||T('e3.resultat.ok'))+'\n\n'+T('e3.pourquoi')};
+const demarre=()=>{if(window.DMP_I18N&&Object.keys(window.DMP_I18N).length)run();else document.addEventListener('dmp-i18n-prete',run,{once:true});};
+demarre();
+</script>
+<script src="page-i18n.js"></script>
+</body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset=UTF-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="page.titre.aide"></title><style>
+body{font-family:Arial;margin:0;background:#f8f9fa}
+header{background:#2c3e50;color:white;padding:15px 20px}
+nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-decoration:none}
+.container{max-width:900px;margin:20px auto;background:white;padding:20px;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.breadcrumb{color:#7f8c8d;font-size:14px;margin-bottom:20px}.breadcrumb a{color:#3498db;text-decoration:none}
+.block{margin:20px 0;padding:15px;background:#ecf0f1;border-radius:5px}
+.nav-section{margin-top:30px;padding-top:20px;border-top:2px solid #ecf0f1;display:flex;justify-content:space-between}
+.btn{padding:10px 20px;background:#3498db;color:white;text-decoration:none;border-radius:3px}
+#res{white-space:pre-line;line-height:1.7}
+</style><script src=i18n.js></script><link rel="icon" href="data:,">
+</head><body>
+<header><h1>📊 <span data-i18n="page.titre_site"></span></h1></header>
+<nav><a href=menu.html data-i18n="nav.menu"></a> | <a href=aide.html data-i18n="nav.aide"></a></nav>
+<div class=container>
+<div class=breadcrumb><a href=menu.html data-i18n="page.accueil"></a> › <strong data-i18n="aide.titre"></strong></div>
+<h1 data-i18n="aide.titre"></h1>
+<div class=block><h2 data-i18n="page.comprendre"></h2><p data-i18n="aide.comp"></p></div>
+<div class=block><h2 data-i18n="page.voit"></h2><div id=tab></div></div>
+<div class=block><h2 data-i18n="page.veut"></h2><div id=res data-i18n="e1.chargement"></div></div>
+<div class=nav-section><a href=menu.html class=btn data-i18n="page.retour"></a></div></div>
+<script>
+const T=k=>(window.DMP_I18N&&window.DMP_I18N[k])||k;
+const KS=['a1','a2','a3','a4','a5','a6','a7','a8','a9','b1','b2','b3','b4','b5','b6','b7','b8','b9','c1','c2','c3','c4'];
+const run=()=>{const t=document.createElement('table');t.style.cssText='width:100%;border-collapse:collapse';
+const row=(cells,th)=>{const tr=document.createElement('tr');cells.forEach(x=>{const c=document.createElement(th?'th':'td');c.style.cssText='text-align:left;padding:8px;border-bottom:1px solid #ccc';if(x instanceof Node)c.appendChild(x);else c.textContent=x;tr.appendChild(c)});t.appendChild(tr)};
+row([T('aide.th_page'),T('aide.th_sujet'),T('aide.th_api')],true);
+KS.forEach(k=>{const p=document.createElement('a');p.style.color='#3498db';p.href=k+'.html';p.textContent=k.toUpperCase();const a=document.createElement('a');a.style.color='#3498db';a.href='/api/'+k;a.textContent='/api/'+k;row([p,T('d1.nom.'+k),a])});
+document.getElementById('tab').appendChild(t);
+document.getElementById('res').textContent=T('aide.res')};
+const demarre=()=>{if(window.DMP_I18N&&Object.keys(window.DMP_I18N).length)run();else document.addEventListener('dmp-i18n-prete',run,{once:true});};
+demarre();
+</script><script src="page-i18n.js"></script>
+</body></html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html><html><head><meta charset=UTF-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="page.titre.f3-f4"></title><style>
+body{font-family:Arial;margin:0;background:#f8f9fa}
+header{background:#2c3e50;color:white;padding:15px 20px}
+nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-decoration:none}
+.container{max-width:900px;margin:20px auto;background:white;padding:20px;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.breadcrumb{color:#7f8c8d;font-size:14px;margin-bottom:20px}.breadcrumb a{color:#3498db;text-decoration:none}
+.block{margin:20px 0;padding:15px;background:#ecf0f1;border-radius:5px}
+.nav-section{margin-top:30px;padding-top:20px;border-top:2px solid #ecf0f1;display:flex;justify-content:space-between}
+.btn{padding:10px 20px;background:#3498db;color:white;text-decoration:none;border-radius:3px}.btn:hover{background:#2980b9}
+#obs,#res{white-space:pre-line;line-height:1.7}
+</style><script src=i18n.js></script><link rel="icon" href="data:,">
+</head><body>
+<header><h1>📊 <span data-i18n="page.titre_site"></span></h1></header>
+<nav><a href=menu.html data-i18n="nav.menu"></a> | <a href=aide.html data-i18n="nav.aide"></a></nav>
+<div class=container>
+<div class=breadcrumb><a href=menu.html data-i18n="page.accueil"></a> › <strong data-i18n="page.sec_f"></strong> › <strong data-i18n="page.nom.f3-f4"></strong></div>
+<h1 data-i18n="page.nom.f3-f4"></h1>
+<div class=block><h2 data-i18n="page.comprendre"></h2><p data-i18n="f34.explication"></p></div>
+<div class=block><h2 data-i18n="page.voit"></h2><div id=obs data-i18n="e1.chargement"></div></div>
+<div class=block><h2 data-i18n="page.veut"></h2><div id=res data-i18n="e1.chargement"></div></div>
+<div class=nav-section><a href=f2-extensions.html class=btn data-i18n="page.precedent_f2"></a><a href=menu.html class=btn>🏠</a></div></div>
+<script>
+const T=k=>(window.DMP_I18N&&window.DMP_I18N[k])||k;
+const fill=(s,o)=>{for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s};
+const CO=['#27ae60','#e67e22','#c0392b','#7f8c8d'],IC=['✅','🟡','🔴','➖'];
+const get=async k=>{try{return await (await fetch('/api/'+k+'?lang='+(window.DMP_LANG||'fr'))).json()}catch(e){return {}}};
+const lv=d=>d&&Number.isInteger(d.niveau)&&d.niveau>=0&&d.niveau<=3?d.niveau:3;
+const sp=r=>{r=r||'';const i=r.indexOf('. ');return i<0?[r,'']:[r.slice(0,i),r.slice(i+2)]};
+const run=async()=>{const D={};D.b2=await get('b2');D.a1=await get('a1');D.f3=await get('f3');D.f4=await get('f4');
+const r=await Promise.all(['b1','b3','b4','b5','b6','b7','b8','b9','a2','a3','a4','a5','a6','a7','a8','a9','c1','c2','c3','c4'].map(get));['b1','b3','b4','b5','b6','b7','b8','b9','a2','a3','a4','a5','a6','a7','a8','a9','c1','c2','c3','c4'].forEach((k,i)=>D[k]=r[i]);
+const o=document.getElementById('obs'),res=document.getElementById('res');o.textContent='';
+const card=(titre,d,ouvert)=>{const n=lv(d),[v,x]=sp(d.resultat),c=document.createElement('div');c.style.cssText='border:1px solid #ddd;border-left:6px solid '+CO[n]+';border-radius:5px;padding:12px;margin:10px 0;background:#fff';
+const t=document.createElement('div');t.style.cssText='font-size:17px;font-weight:bold';t.textContent=IC[n]+' '+titre+' : '+v;c.appendChild(t);
+if(x){const y=document.createElement('div');y.style.cssText='margin-top:6px;line-height:1.6';y.textContent=x;c.appendChild(y)}
+if(d.observations){const det=document.createElement('details');det.style.cssText='margin-top:8px;max-width:100%';det.open=ouvert;const s=document.createElement('summary');s.style.cssText='cursor:pointer;color:#3498db';s.textContent=T('page.voir_detail');det.appendChild(s);const dv=document.createElement('div');dv.style.cssText='margin-top:8px;padding:10px;background:#f4f6f7;border-radius:4px;line-height:1.6;white-space:pre-line;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere';dv.textContent=d.observations;det.appendChild(dv);c.appendChild(det)}
+return c};
+const h=document.createElement('h3');h.style.cssText='margin:6px 0';h.textContent=T('f34.titre.test');o.appendChild(h);
+o.appendChild(card(T('f34.titre.test.nom'),D.f3||{},true));
+const h2=document.createElement('h3');h2.style.cssText='margin:20px 0 4px';h2.textContent=T('f34.titre.hist');o.appendChild(h2);
+o.appendChild(card(T('f34.titre.hist.nom'),D.f4||{},false));
+const H=JSON.parse(localStorage.getItem('dmp-hist')||'[]');
+const note=(D2)=>{const S=[['a1','a2','a5','a6','a9'],['b1','b2','b3','b7','b8'],['a3','b4'],['a4','b5'],['b9','b6','c1','c2','c3']];const v=[];S.forEach(ks=>{const x=ks.map(k=>lv(D2[k])).filter(n=>n<3);if(x.length)v.push(Math.round(x.reduce((s,n)=>s+[100,60,20][n],0)/x.length))});return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null};
+const G=note(D);if(G!==null){const l=H[H.length-1];if(!l||Date.now()-l.t>600000){const ct=parseFloat(((D.f3.observations||'').match(/: ([\d.]+) s pour/)||[])[1]);const mm=parseFloat(((D.f3.observations||'').match(/Mémoire : (\d+)/)||[])[1]);const dw=parseFloat(((D.f3.observations||'').match(/: (\d+) Mo\/s\n/)||[])[1]);const dk=((D.f3.observations||'').match(/Disque[^\n]*\n(?:[^\n]*\n){2}[^\n]*?(\d+) Mo\/s/)||[])[1]; H.push({t:Date.now(),g:G,c:ct,m:mm,d:dk?parseFloat(dk):null});while(H.length>40)H.shift();try{localStorage.setItem('dmp-hist',JSON.stringify(H))}catch(e){}}}
+const hh=document.createElement('h3');hh.style.cssText='margin:20px 0 6px';hh.textContent=fill(T('f34.titre.courbe'),{n:H.length});o.appendChild(hh);
+const n=H.length,pts=H.map((x,i)=>[n>1?40+i*(660/(n-1)):370,Math.round(170-Math.min(100,x.g)*1.5)]),w=document.createElement('div');w.style.cssText='background:#fff;border:1px solid #ddd;border-radius:6px;padding:8px';
+w.innerHTML='<svg viewBox="0 0 740 200" width="100%"><rect width="740" height="200" fill="#fff"/><line x1="40" y1="20" x2="700" y2="20" stroke="#ddd"/><line x1="40" y1="170" x2="700" y2="170" stroke="#ddd"/><text x="4" y="24" font-size="12">100</text><text x="14" y="174" font-size="12">0</text>'+(pts.length?'<polyline fill="none" stroke="#3498db" stroke-width="3" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#3498db"/>').join(''):'')+'</svg>';
+o.appendChild(w);o.appendChild(document.createTextNode(T('f34.courbe.legende')));
+H.slice(-10).reverse().forEach(x=>{const l=document.createElement('div');l.style.cssText='padding:6px;border-bottom:1px solid #eee;line-height:1.5';l.textContent=new Date(x.t).toLocaleString(window.DMP_LANG||'fr')+' — '+fill(T('f34.ligne'),{g:x.g,c:x.c??'?',m:x.m??'?',d:x.d??'?'});o.appendChild(l)});
+const prev=H[H.length-2];const tr=!prev?T('f34.tr.premier'):G>prev.g?fill(T('f34.tr.hausse'),{x:G-prev.g}):G<prev.g?fill(T('f34.tr.baisse'),{x:prev.g-G}):T('f34.tr.egal');
+res.textContent=fill(T('f34.bilan'),{tr:tr})+'\n\n'+T('f34.pourquoi')};
+const demarre=()=>{if(window.DMP_I18N&&Object.keys(window.DMP_I18N).length)run();else document.addEventListener('dmp-i18n-prete',run,{once:true});};
+demarre();
+</script><script src="page-i18n.js"></script>
+</body></html>

@@ -17,7 +17,7 @@ esac
 case $FA in
 intel) E="$(tr_cle a1.cpu.intel gn="$GN" gx="$GX")";;
 amd) E="$(tr_cle a1.cpu.amd)";;
-*) E="Le nom de votre processeur indique son fabricant et son niveau de puissance. Comparez-le à d'autres modèles du même fabricant pour savoir s'il est récent et puissant.";;
+*) E="$(tr_cle a1.cpu.inconnu)";;
 esac
 O="$O $E"
 case $LV in

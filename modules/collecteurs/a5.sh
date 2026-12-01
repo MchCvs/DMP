@@ -1,10 +1,8 @@
 #!/bin/bash
 source "$(dirname "$0")/lib.sh"
 . "$(dirname "$0")/../i18n/langues.sh"
-I18="$(dirname "$0")/../i18n"; LG=${DMP_LANG:-fr}; [ -f "$I18/$LG/a5.sh" ] || LG=fr
-. "$I18/$LG/a5.sh"
 G=$(LC_ALL=C lspci 2>/dev/null | grep -iE 'vga|3d|display' | cut -d: -f3- | xargs)
-if [ -z "$G" ]; then j "$T_COMP_NO" "$T_NO_O" "$T_NO_R" "$T_CMD"; exit; fi
+if [ -z "$G" ]; then j "$(tr_cle a5.comp)" "$(tr_cle a5.no_o)" "$(tr_cle a5.no_r)" "lspci"; exit; fi
 case "$G" in *NVIDIA*|*Radeon\ RX*|*Radeon\ Pro*) GK=ded;; *) GK=int;; esac
 PIL=$(LC_ALL=C lspci -k 2>/dev/null | grep -iA3 -E "vga|3d|display" | grep "Kernel driver in use" | head -1)
 Y=""
@@ -20,8 +18,15 @@ AC=""
 if [ -n "$Y" ]; then A=$(( $(date +%Y) - Y ))
  if [ $A -le 3 ]; then AC=new; elif [ $A -le 6 ]; then AC=mid; else AC=old; fi
 fi
-T_O
-export X
+if [ "$GK" = int ]; then K=$(tr_cle a5.type.int); XU=$(tr_cle a5.conseil.int); R=$(tr_cle a5.verdict.int)
+else K=$(tr_cle a5.type.ded); XU=$(tr_cle a5.conseil.ded); R=$(tr_cle a5.verdict.ded); fi
+AG=""
+if [ -n "$Y" ]; then
+ case $AC in new) D=$(tr_cle a5.age.neuf);; mid) D=$(tr_cle a5.age.mid);; *) D=$(tr_cle a5.age.ancien);; esac
+ AG=$(tr_cle a5.age d="$D" y="$Y" a="$A")
+fi
+X=$(tr_cle a5.suffit xu="$XU" ag="$AG")
+O=$(tr_cle a5.observations g="$G" k="$K")
 if [ -n "$PIL" ]; then NV=0; else NV=2; fi
-export NV
-j "$T_COMP" "$O" "$R" "$T_CMD"
+export NV X
+j "$(tr_cle a5.comp)" "$O" "$R" "lspci"

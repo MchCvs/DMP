@@ -1,11 +1,9 @@
 #!/bin/bash
-I18="$(dirname "$0")/../i18n"; LG=${DMP_LANG:-fr}; [ -f "$I18/$LG/e1.sh" ] || LG=fr
+source "$(dirname "$0")/lib.sh"; NL=$'\n'
 . "$(dirname "$0")/../i18n/langues.sh"
-. "$I18/$LG/e1.sh"
 CORES=$(nproc)
 RAM=$(free -h | grep "^Mem:" | awk '{print $2}')
-DISK=$(df -h / | tail -1 | awk '{print $2}')
-DISK=${DISK:-"non lisible"}
-HOSTNAME=$(hostname)
-T_O
-echo "{\"comprendre\":\"$T_COMP\",\"observations\":\"$O\",\"resultat\":\"$T_R\",\"niveau\":3,\"informations_techniques\":{\"cmd\":\"nproc + free -h + df -h + hostname\",\"cores\":$CORES,\"ram\":\"$RAM\",\"disk\":\"$DISK\",\"hostname\":\"$HOSTNAME\"}}"
+DISK=$(df -h / | tail -1 | awk '{print $2}'); DISK=${DISK:-$(tr_cle e1.nd)}
+HOST=$(hostname)
+export NV=3
+j "$(tr_cle e1.comp)" "$(tr_cle e1.observations h="$HOST" c="$CORES" r="$RAM" d="$DISK")" "$(tr_cle e1.res)" "nproc, free -h, df -h, hostname"

@@ -35,14 +35,14 @@ a:hover{background:#2980b9}
 <div class="container">
 
 <div class="section" style="text-align:center">
-<h2>🚀 Démarrage rapide</h2>
-<a href="tableau-bord.html" style="font-weight:bold;font-size:18px">📈 Tableau de bord</a>
-<a href="verification-sante.html">🏥 Vérification santé</a>
-<a href="aide.html">📚 API Docs</a>
+<h2 data-i18n="menu.demarrage">🚀 Démarrage rapide</h2>
+<a data-i18n="menu.tableau" href="tableau-bord.html" style="font-weight:bold;font-size:18px">📈 Tableau de bord</a>
+<a data-i18n="menu.sante" href="verification-sante.html">🏥 Vérification santé</a>
+<a data-i18n="menu.api" href="aide.html">📚 API Docs</a>
 </div>
 
 <div class="section">
-<h2>🔍 Section A — Découverte</h2>
+<h2 data-i18n="menu.sec_a">🔍 Section A — Découverte</h2>
 <div class="links">
 <a href="a1.html">A1 Processeur</a><a href="a2.html">A2 Mémoire</a><a href="a3.html">A3 Disque</a>
 <a href="a4.html">A4 Réseau</a><a href="a5.html">A5 Carte graphique</a><a href="a6.html">A6 Carte-mère</a>
@@ -51,7 +51,7 @@ a:hover{background:#2980b9}
 </div>
 
 <div class="section">
-<h2>⚙️ Section B — Activité</h2>
+<h2 data-i18n="menu.sec_b">⚙️ Section B — Activité</h2>
 <div class="links">
 <a href="b1.html">B1 Disponibilité</a><a href="b2.html">B2 Processeur %</a><a href="b3.html">B3 Mémoire %</a>
 <a href="b4.html">B4 Disque %</a><a href="b5.html">B5 Réseau</a><a href="b6.html">B6 Services</a>
@@ -60,7 +60,7 @@ a:hover{background:#2980b9}
 </div>
 
 <div class="section">
-<h2>🛠️ Section C — Maintenance</h2>
+<h2 data-i18n="menu.sec_c">🛠️ Section C — Maintenance</h2>
 <div class="links-4">
 <a href="c1.html">C1 Mises à jour</a><a href="c2.html">C2 Paquets</a>
 <a href="c3.html">C3 Entretien</a><a href="c4.html">C4 Technique</a>
@@ -68,7 +68,7 @@ a:hover{background:#2980b9}
 </div>
 
 <div class="section">
-<h2>🎯 Section D — Décision</h2>
+<h2 data-i18n="menu.sec_d">🎯 Section D — Décision</h2>
 <div class="links">
 <a href="d1.html">D1 Recherche</a><a href="d2.html">D2 Suppression</a><a href="d3.html">D3 Bénéfices</a>
 </div>
@@ -94,7 +94,7 @@ a:hover{background:#2980b9}
 
 </div>
 
-<div id="dmp-sign"><span id=menu-credit>Créé par Thierry CHEVASSUS, Piton Sainte Rose, île de la Réunion, France</span></div>
+<div id="dmp-sign"><span id=menu-credit><span id="menu-credit" data-i18n="menu.credit">Créé par Thierry CHEVASSUS, Piton Sainte Rose, île de la Réunion, France</span></span></div>
 
 <script>
 (function(){
@@ -113,6 +113,5 @@ a:hover{background:#2980b9}
 (function(){var L=localStorage.getItem('dmp_lang')||'fr';var M={'📚 API Docs':'menu.api','A1 Processeur':'page.nom.a1','A2 Mémoire':'page.nom.0','A3 Disque':'page.nom.1','A4 Réseau':'page.nom.2','A5 Carte graphique':'page.nom.3','A6 Carte-mère':'page.nom.4','A7 Debian':'page.nom.5','A8 USB':'page.nom.6','A9 Alimentation':'page.nom.7','B1 Disponibilité':'page.nom.8','B2 Processeur %':'page.nom.9','B3 Mémoire %':'page.nom.10','B4 Disque %':'page.nom.11','B5 Réseau':'page.nom.12','B6 Services':'page.nom.13','B7 Processus':'page.nom.14','B8 Démarrage':'page.nom.15','B9 Sécurité':'page.nom.16','C1 Mises à jour':'page.nom.17','C2 Paquets':'page.nom.18','C3 Entretien':'page.nom.19','C4 Technique':'page.nom.20','D1 Recherche':'page.nom.21','D2 Suppression':'page.nom.22','D3 Bénéfices':'page.nom.23','E1 Analyse':'page.nom.24','E2 Résumé':'page.nom.25','E3 Score':'page.nom.26','E4 Rapport':'page.nom.27','E5 Graphiques':'page.nom.28','F1-1 Contrôle':'page.nom.29','F1-2 Résultats':'page.nom.30','F1-3 Anomalies':'page.nom.31','F2 Monitoring et sauvegarde':'page.nom.32','F3-F4 Vitesse et historique':'page.nom.33','Vérification santé':'page.nom.34','🚀 Démarrage rapide':'menu.demarrage','🔍 Section A — Découverte':'menu.sec_a','⚙️ Section B — Activité':'menu.sec_b','🛠️ Section C — Maintenance':'menu.sec_c','🎯 Section D — Décision':'menu.sec_d','📊 Section E — Rapports &amp; Analyses':'menu.sec_e','🔍 Section F — Contrôle &amp; Extensions':'menu.sec_f','🔍 Section F — Contrôle & Extensions':'menu.sec_f','📈 Tableau de bord':'menu.tableau','🏥 Vérification santé':'menu.sante'};fetch('/i18n/'+L+'.json').then(function(r){return r.json()}).then(function(T){document.querySelectorAll('h1').forEach(function(e){if(e.textContent.indexOf('DEBIAN')<0&&e.textContent.indexOf('Debian')>=0&&T['page.titre.menu'])e.textContent=T['page.titre.menu'];});document.querySelectorAll('h2,a').forEach(function(e){var k=M[e.textContent.trim()];if(k&&T[k])e.textContent=T[k]})}).catch(function(){});})();
 </script>
 <script src="page-i18n.js"></script>
-<script>(function(){var L=localStorage.getItem('dmp_lang')||'fr';if(L==='fr')return;fetch('/i18n/'+L+'.json').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('menu-credit');if(e&&d['menu.credit'])e.textContent=d['menu.credit'];}).catch(function(){});})();</script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+{
+  "langues": [
+    {"code": "fr", "nom": "Français"},
+    {"code": "en", "nom": "English"},
+    {"code": "de", "nom": "Deutsch"}
+  ]
+}

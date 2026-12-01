@@ -1,0 +1,56 @@
+<!DOCTYPE html><html><head><meta charset=UTF-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="page.titre.e1"></title><style>
+body{font-family:Arial;margin:0;background:#f8f9fa}
+header{background:#2c3e50;color:white;padding:15px 20px}
+nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-decoration:none}
+.container{max-width:900px;margin:20px auto;background:white;padding:20px;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.breadcrumb{color:#7f8c8d;font-size:14px;margin-bottom:20px}.breadcrumb a{color:#3498db;text-decoration:none}
+.block{margin:20px 0;padding:15px;background:#ecf0f1;border-radius:5px}
+.nav-section{margin-top:30px;padding-top:20px;border-top:2px solid #ecf0f1;display:flex;justify-content:space-between}
+.btn{padding:10px 20px;background:#3498db;color:white;text-decoration:none;border-radius:3px}.btn:hover{background:#2980b9}
+#res{white-space:pre-line;line-height:1.7}
+</style><script src=i18n.js></script><link rel="icon" href="data:,">
+</head><body>
+<header><h1>📊 <span data-i18n="page.titre_site"></span></h1></header>
+<nav><a href=menu.html data-i18n="nav.menu"></a> | <a href=aide.html data-i18n="nav.aide"></a></nav>
+<div class=container>
+<div class=breadcrumb><a href=menu.html data-i18n="page.accueil"></a> › <strong data-i18n="page.sec_e"></strong> › <strong data-i18n="page.nom.e1"></strong></div>
+<h1 data-i18n="page.nom.e1"></h1>
+<div class=block><h2 data-i18n="page.comprendre"></h2><p data-i18n="e1.explication"></p></div>
+<div class=block><h2 data-i18n="page.voit"></h2><div id=obs data-i18n="e1.chargement"></div></div>
+<div class=block><h2 data-i18n="page.veut"></h2><div id=res data-i18n="e1.chargement"></div></div>
+<div class=nav-section><a href=d3.html class=btn data-i18n="page.precedent_d3"></a><a href=menu.html class=btn>🏠</a><a href=e2-resume.html class=btn data-i18n="page.suivant_e2"></a></div></div>
+<script>
+const KS=['a1','a2','a3','a4','a5','a6','a7','a8','a9','b1','b2','b3','b4','b5','b6','b7','b8','b9','c1','c2','c3','c4'];
+const T=k=>(window.DMP_I18N&&window.DMP_I18N[k])||k;
+const SC=[100,60,20];
+const GROUPES=[['e1.groupe.materiel',['a1','a2','a5','a6','a9']],['e1.groupe.performance',['b1','b2','b3','b7','b8']],['e1.groupe.stockage',['a3','b4']],['e1.groupe.reseau',['a4','b5']],['e1.groupe.securite',['b9','b6','c1','c2','c3']]];
+const LIENS=[[['a3','b4'],['c3'],'e1.lien.disque'],[['b9'],['c1'],'e1.lien.securite'],[['b2','b3','b7'],['b8'],'e1.lien.lenteur'],[['a4','b5'],['b6'],'e1.lien.reseau']];
+const E=(t,s,x)=>{const e=document.createElement(t);if(s)e.style.cssText=s;if(x!==undefined)e.textContent=x;return e};
+const CO=['#27ae60','#e67e22','#c0392b','#7f8c8d'],IC=['✅','🟡','🔴','➖'];
+const get=async k=>{try{return await (await fetch('/api/'+k+'?lang='+(window.DMP_LANG||'fr'))).json()}catch(e){return {}}};
+const lv=d=>d&&Number.isInteger(d.niveau)&&d.niveau>=0&&d.niveau<=3?d.niveau:3;
+const sp=r=>{r=r||'';const i=r.indexOf('. ');return i<0?[r,'']:[r.slice(0,i),r.slice(i+2)]};
+const bad=(D,k)=>lv(D[k])>0&&lv(D[k])<3;
+const ligne=(D,k,numero)=>{const d=D[k]||{},n=lv(d),p=sp(d.resultat),c=E('div','border-left:6px solid '+CO[n]+';padding:8px 12px;margin:8px 0;background:#fff;border-radius:4px;line-height:1.6');
+if(numero)c.appendChild(E('b','margin-right:6px',numero+'.'));
+c.appendChild(E('b','',IC[n]+' '+T('d1.nom.'+k)+' : '+p[0]));
+if(p[1]&&numero)c.appendChild(E('div','margin-top:4px','→ '+p[1]));
+const a=E('a','color:#3498db;display:block;margin-top:4px',T('page.lien.complet'));a.href=k+'.html';c.appendChild(a);return c};
+const run=async()=>{const D={};D.b2=await get('b2');const r=await Promise.all(KS.filter(k=>k!=='b2').map(get));KS.filter(k=>k!=='b2').forEach((k,i)=>D[k]=r[i]);
+const o=document.getElementById('obs'),res=document.getElementById('res');o.textContent='';
+const pr=KS.filter(k=>bad(D,k)).sort((a,b)=>lv(D[b])-lv(D[a]));
+o.appendChild(E('h3','margin:6px 0',T('e1.ordre.titre').replace('{n}',pr.length)));
+if(!pr.length)o.appendChild(E('div','',T('e1.ordre.rien')));
+pr.forEach((k,i)=>o.appendChild(ligne(D,k,i+1)));
+const liens=LIENS.filter(([a,b])=>a.some(k=>bad(D,k))&&b.some(k=>bad(D,k)));
+if(liens.length){o.appendChild(E('h3','margin:20px 0 6px',T('e1.liens.titre')));liens.forEach(([,,t])=>o.appendChild(E('div','padding:10px;margin:6px 0;background:#fef9e7;border-radius:4px;line-height:1.6','👉 '+T(t))))}
+o.appendChild(E('h3','margin:20px 0 6px',T('e1.groupes.titre')));
+GROUPES.forEach(([nom,ks])=>{const v=ks.map(k=>lv(D[k])).filter(n=>n<3);if(!v.length)return;const s=Math.round(v.reduce((x,n)=>x+SC[n],0)/v.length);o.appendChild(E('div','margin:6px 0','• '+T(nom)+' : '+s+' %'))});
+const forts=KS.filter(k=>lv(D[k])===0);o.appendChild(E('h3','margin:20px 0 6px',T('e1.forts.titre').replace('{n}',forts.length)));o.appendChild(E('div','line-height:1.8',forts.map(k=>T('d1.nom.'+k)).join(' · ')));
+res.textContent=T('e1.lecture')+'\n\n'+(pr.length?T('e1.bilan.attention').replace('{n}',pr.length).replace('{p}',pr.filter(k=>lv(D[k])===2).length):T('e1.bilan.rien'))+' '+T('e1.refaire')};
+const demarre=()=>{if(window.DMP_I18N&&Object.keys(window.DMP_I18N).length)run();else document.addEventListener('dmp-i18n-prete',run,{once:true});};
+demarre();
+</script>
+<script src="page-i18n.js"></script>
+</body></html>

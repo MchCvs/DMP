@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset=UTF-8><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DMP — E5 Graphiques</title><style>
+<title data-i18n="page.titre.e5"></title><style>
 body{font-family:Arial;margin:0;background:#f8f9fa}
 header{background:#2c3e50;color:white;padding:15px 20px}
 nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-decoration:none}
@@ -8,16 +8,16 @@ nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-de
 .block{margin:20px 0;padding:15px;background:#ecf0f1;border-radius:5px}
 .nav-section{margin-top:30px;padding-top:20px;border-top:2px solid #ecf0f1;display:flex;justify-content:space-between}
 .btn{padding:10px 20px;background:#3498db;color:white;text-decoration:none;border-radius:3px}.btn:hover{background:#2980b9}
-</style><style>#obs{white-space:pre-line;line-height:1.7}</style><link rel="icon" href="data:,">
+</style><style>#obs{white-space:pre-line;line-height:1.7}</style><script src=i18n.js></script><link rel="icon" href="data:,">
 </head><body>
-<header><h1>📊 DMP — Maintenance Debian</h1></header>
-<nav><a href=menu.html>Menu</a> | <a href=aide.html>Aide</a></nav>
+<header><h1>📊 <span data-i18n="page.titre_site"></span></h1></header>
+<nav><a href=menu.html data-i18n="nav.menu"></a> | <a href=aide.html data-i18n="nav.aide"></a></nav>
 <div class=container>
-<div class=breadcrumb><a href=menu.html>Accueil</a> › <strong>E5 Graphiques</strong></div><h1>E5 Graphiques</h1>
-<div class=block><h2>Comprendre</h2><p>Les graphiques transforment les résultats du rapport en images : une barre longue et verte est bonne, une barre courte ou rouge signale où agir. Pourquoi : l'œil repère un problème dans un dessin bien plus vite que dans un texte.</p></div>
-<div class=block><h2>Ce qu'on voit</h2><div id=obs>Chargement…</div></div>
-<div class=block><h2>Ce que ça veut dire</h2><div id=res style="white-space:pre-line;line-height:1.7">Chargement…</div></div>
-<div class=nav-section><a href=e4-rapport.html class=btn>← E4 Rapport</a><a href=menu.html class=btn>🏠</a><a href=f1-1.html class=btn>Suivant : F1-1 Contrôle →</a></div></div><script>
+<div class=breadcrumb><a href=menu.html data-i18n="page.accueil"></a> › <strong data-i18n="page.sec_e"></strong> › <strong data-i18n="page.nom.e5"></strong></div><h1 data-i18n="page.nom.e5"></h1>
+<div class=block><h2 data-i18n="page.comprendre"></h2><p>Les graphiques transforment les résultats du rapport en images : une barre longue et verte est bonne, une barre courte ou rouge signale où agir. Pourquoi : l'œil repère un problème dans un dessin bien plus vite que dans un texte.</p></div>
+<div class=block><h2 data-i18n="page.voit"></h2><div id=obs>Chargement…</div></div>
+<div class=block><h2 data-i18n="page.veut"></h2><div id=res style="white-space:pre-line;line-height:1.7">Chargement…</div></div>
+<div class=nav-section><a href=e4-rapport.html class=btn data-i18n="page.precedent_e4"></a><a href=menu.html class=btn>🏠</a><a href=f1-1.html class=btn data-i18n="page.suivant_f1"></a></div></div><script>
 (function(){var L=localStorage.getItem('dmp_lang')||'fr';if(L==='fr')return;var x=new XMLHttpRequest();x.open('GET','/i18n/'+L+'.json',false);x.send();if(x.status===200){window.DMP_T=JSON.parse(x.responseText);}})();
 </script>
 <script>
@@ -43,7 +43,7 @@ dom=D=>DOM.map(([n,ks,w])=>[n,ks,w,dscore(D,ks)]).filter(x=>x[3]!==null),
 gl=s=>s>=85?0:s>=60?1:2,
 lnk=k=>{const a=E('a','color:#3498db',(window.DMP_T&&window.DMP_T['page.complete'])||'Page complète →');a.href=k+'.html';return a},
 row=(k,D,wx)=>{const d=D[k]||{},n=lv(d),p=sp(d.resultat),c=E('div','border-left:6px solid '+CO[n]+';padding:8px 12px;margin:8px 0;background:#fff;border-radius:4px;line-height:1.6');c.appendChild(E('b','',IC[n]+' '+N[k]+' : '+p[0]));if(wx&&p[1])c.appendChild(E('div','margin-top:4px','→ '+p[1]));c.appendChild(lnk(k));return c};
-(async()=>{const D=await all(KS),o=document.getElementById('obs'),r=document.getElementById('res');o.textContent='';
+(async()=>{const D={};D.b2=await get('b2');const R2=await Promise.all(KS.filter(k=>k!=='b2').map(get));KS.filter(k=>k!=='b2').forEach((k,i)=>D[k]=R2[i]);const o=document.getElementById('obs'),r=document.getElementById('res');o.textContent='';
 const NS='http://www.w3.org/2000/svg',S=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e},FN='Arial';
 const dl=(s,name,png)=>{const k=s.cloneNode(true),h=s.viewBox.baseVal.height;k.setAttribute('width',760);k.setAttribute('height',h);const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(k)],{type:'image/svg+xml'}));
 if(!png){const a=E('a');a.href=u;a.download=name+'.svg';a.click();return}const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=1520;c.height=h*2;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1520,h*2);g.drawImage(i,0,0,1520,h*2);c.toBlob(b=>{const a=E('a');a.href=URL.createObjectURL(b);a.download=name+'.png';a.click()})};i.src=u};
@@ -56,7 +56,7 @@ chart('dmp-notes',(window.DMP_T&&window.DMP_T['e5.titre.notes'])||'1) Note de sa
 const t=[0,0,0,0];KS.forEach(k=>t[lv(D[k])]++);
 chart('dmp-repartition',(window.DMP_T&&window.DMP_T['e5.titre.repartition'])||'2) Répartition des '+KS.length+' sujets vérifiés',[[(window.DMP_T&&window.DMP_T['e5.etat.bon'])||'En bon état',100*t[0]/KS.length,((window.DMP_T&&window.DMP_T['e5.compteur'])||'{n} sujet(s)').replace('{n}',t[0]),CL[0]],[(window.DMP_T&&window.DMP_T['e5.etat.surveiller'])||'À surveiller',100*t[1]/KS.length,((window.DMP_T&&window.DMP_T['e5.compteur'])||'{n} sujet(s)').replace('{n}',t[1]),CL[1]],[(window.DMP_T&&window.DMP_T['e5.etat.corriger'])||'À corriger',100*t[2]/KS.length,((window.DMP_T&&window.DMP_T['e5.compteur'])||'{n} sujet(s)').replace('{n}',t[2]),CL[2]],[(window.DMP_T&&window.DMP_T['e5.etat.sans_objet'])||'Sans objet',100*t[3]/KS.length,((window.DMP_T&&window.DMP_T['e5.compteur'])||'{n} sujet(s)').replace('{n}',t[3]),CL[3]]],((window.DMP_T&&window.DMP_T['e5.leg.repartition'])||'chaque barre montre la part des sujets dans cet état. Une barre verte dominante est le signe d\'une machine saine. Le gris concerne ce que votre ordinateur n\'a pas (par exemple la batterie sur un ordinateur fixe ; le Bluetooth et le Wi-Fi absents sont détaillés en page B6) : ce n\'est pas un défaut.'));
 const m=[],g=(k,rx)=>{const x=((D[k]||{}).observations||'').match(rx);return x?parseFloat(x[1]):null},th=(v,a,b)=>v<a?CL[0]:v<b?CL[1]:CL[2];
-let v;if((v=g('b2',/travaille à (\d+) %/))!==null)m.push([(window.DMP_T&&window.DMP_T['e5.mes.processeur'])||'Processeur (charge)',v,v+' %',th(v,60,85)]);
+let v;if((v=((D.b2||{}).informations_techniques||{}).charge)!=null)m.push([(window.DMP_T&&window.DMP_T['e5.mes.processeur'])||'Processeur (charge)',v,v+' %',th(v,60,85)]);
 if((v=g('b3',/Mémoire utilisée : (\d+) %/))!==null)m.push([(window.DMP_T&&window.DMP_T['e5.mes.memoire'])||'Mémoire occupée',v,v+' %',th(v,60,85)]);
 if((v=g('a3',/occupé à (\d+)%/))!==null)m.push([(window.DMP_T&&window.DMP_T['e5.mes.disque'])||'Disque principal occupé',v,v+' %',th(v,75,90)]);
 if((v=g('b4',/Température : (\d+) °C/))!==null)m.push([(window.DMP_T&&window.DMP_T['e5.mes.temperature'])||'Température du disque',v,v+' °C',th(v,50,60)]);

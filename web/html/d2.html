@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset=UTF-8><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DMP — D2 Supprimer</title><style>
+<title data-i18n="page.titre.d2"></title><style>
 body{font-family:Arial;margin:0;background:#f8f9fa}
 header{background:#2c3e50;color:white;padding:15px 20px}
 nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-decoration:none}
@@ -8,34 +8,34 @@ nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-de
 .block{margin:20px 0;padding:15px;background:#ecf0f1;border-radius:5px}
 .nav-section{margin-top:30px;padding-top:20px;border-top:2px solid #ecf0f1;display:flex;justify-content:space-between}
 .btn{padding:10px 20px;background:#3498db;color:white;text-decoration:none;border-radius:3px}.btn:hover{background:#2980b9}
-</style><style>#obs{white-space:pre-line;line-height:1.7}</style><script src=i18n.js></script><link rel="icon" href="data:,">
+#obs{white-space:pre-line;line-height:1.7}
+</style><script src=i18n.js></script><link rel="icon" href="data:,">
 </head><body>
-<header><h1>📊 DMP — Maintenance Debian</h1></header>
-<nav><a href=menu.html>Menu</a> | <a href=aide.html>Aide</a></nav>
+<header><h1>📊 <span data-i18n="page.titre_site"></span></h1></header>
+<nav><a href=menu.html data-i18n="nav.menu"></a> | <a href=aide.html data-i18n="nav.aide"></a></nav>
 <div class=container>
-<div class=breadcrumb><a href=menu.html>Accueil</a> › <strong>D2 Supprimer</strong></div>
-<h1>📌 D2 Supprimer</h1>
+<div class=breadcrumb><a href=menu.html data-i18n="page.accueil"></a> › <strong data-i18n="page.sec_d"></strong> › <strong data-i18n="page.nom.d2"></strong></div>
+<h1>📌 <span data-i18n="page.nom.d2"></span></h1>
 
-<div id=dmp-danger style="border:4px solid #c0392b;background:#fdedec;border-radius:6px;padding:16px;margin:20px 0;display:flex;gap:14px;align-items:flex-start"><div style="font-size:44px;line-height:1">⛔</div><div style="color:#922b21;font-size:18px;line-height:1.6"><b id=dd1>DANGER — EN CAS DE DOUTE, NE SUPPRIMEZ PAS.</b><br><b id=dd2>Un logiciel peut sembler anodin et être vital :</b> <span id=dd3>le chargeur de démarrage (GRUB), les correctifs du processeur (microcode), les pilotes internes (firmware) ou les réglages de langue (locales). Les retirer peut empêcher l'ordinateur de démarrer, laisser des failles de sécurité ouvertes ou casser l'affichage. Avant toute suppression, lisez la liste que propose apt et cherchez le nom sur internet.</span></div></div>
-<div class=block><h2>Comprendre</h2><p id=comp>Chargement...</p></div>
-<div class=block><h2>Ce qu'on voit</h2><p id=obs>Chargement...</p></div>
-<div class=block><h2>Ce que ça veut dire</h2><p id=res>Chargement...</p></div>
-<div class=block><h2>Infos techniques</h2><pre id=tech>Chargement...</pre></div>
+<div style="border:4px solid #c0392b;background:#fdedec;border-radius:6px;padding:16px;margin:20px 0;display:flex;gap:14px;align-items:flex-start"><div style="font-size:44px;line-height:1">⛔</div><div style="color:#922b21;font-size:18px;line-height:1.6"><b data-i18n="d2.danger.titre"></b><br><b data-i18n="d2.danger.intro"></b> <span data-i18n="d2.danger.texte"></span></div></div>
 
-<div class=nav-section><a href=d1.html class=btn>← D1 Recherche</a><a href=menu.html class=btn>🏠</a><a href=d3.html class=btn>Suivant : D3 Bénéfices →</a></div></div>
+<div class=block><h2 data-i18n="page.comprendre"></h2><p id=comp data-i18n="page.chargement"></p></div>
+<div class=block><h2 data-i18n="page.voit"></h2><p id=obs data-i18n="page.chargement" style="white-space:pre-line;line-height:1.7"></p></div>
+<div class=block><h2 data-i18n="page.veut"></h2><p id=res data-i18n="page.chargement"></p></div>
+<div class=block><h2 data-i18n="page.infos"></h2><pre id=tech data-i18n="page.chargement"></pre></div>
+
+<div class=nav-section><a href=d1.html class=btn data-i18n="page.precedent_d1"></a><a href=menu.html class=btn>🏠</a><a href=d3.html class=btn data-i18n="page.suivant_d3"></a></div></div>
 
 <script>
-{const t={en:"DMP — D2 Delete",de:"DMP — D2 Löschen"}[window.DMP_LANG];if(t)document.title=t}
 async function load(){
-  let r=await fetch('/api/d2');
+  let r=await fetch('/api/d2?lang='+(window.DMP_LANG||'fr'));
   let d=await r.json();
-  document.getElementById('comp').textContent=d.comprendre||'N/A';
-  document.getElementById('obs').textContent=d.observations||'N/A';
-  document.getElementById('res').textContent=d.resultat||'N/A';
+  document.getElementById('comp').textContent=d.comprendre||'—';
+  document.getElementById('obs').textContent=d.observations||'—';
+  document.getElementById('res').textContent=d.resultat||'—';
   document.getElementById('tech').textContent=JSON.stringify(d.informations_techniques,null,2);
 }
-load();
+if (window.DMP_I18N && Object.keys(window.DMP_I18N).length) load(); else document.addEventListener('dmp-i18n-prete', load, { once: true });
 </script>
 <script src="page-i18n.js"></script>
-<script>(function(){var L=localStorage.getItem('dmp_lang')||'fr';if(L==='fr')return;fetch('/i18n/'+L+'.json').then(function(r){return r.json()}).then(function(d){document.getElementById('dd1').textContent=d['d2.danger.titre']||'';document.getElementById('dd2').textContent=d['d2.danger.intro']||'';document.getElementById('dd3').textContent=d['d2.danger.texte']||'';}).catch(function(){});})();</script>
 </body></html>
