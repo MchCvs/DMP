@@ -13,6 +13,34 @@ dpkg -s unattended-upgrades >/dev/null 2>&1 && AUC=1 || AUC=0
 if [ -f /var/run/reboot-required ]; then RBC=1; [ $SC -lt 1 ] && SC=1; else RBC=0; fi
 FW=""; for s in ufw nftables firewalld; do systemctl is-active --quiet $s 2>/dev/null && FW="$s"; done
 grep -qiE "^ENABLED=yes" /etc/ufw/ufw.conf 2>/dev/null && FW=ufw
+
+detect_sb() {
+  local sb_file="/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c"
+  local setup_file="/sys/firmware/efi/efivars/SetupMode-8be4df61-93ca-11d2-aa0d-00e098032b8c"
+  if [ ! -d "/sys/firmware/efi" ]; then echo "bios"; return; fi
+  if [ -r "$sb_file" ]; then
+    local sb_val setup_val="0"
+    sb_val=$(od -An -t u1 -j 4 -N 1 "$sb_file" 2>/dev/null | tr -d ' ')
+    [ -r "$setup_file" ] && setup_val=$(od -An -t u1 -j 4 -N 1 "$setup_file" 2>/dev/null | tr -d ' ')
+    if [ "$sb_val" = "1" ] && [ "$setup_val" = "0" ]; then echo "oui"; return
+    elif [ "$sb_val" = "0" ] || [ "$setup_val" = "1" ]; then echo "non"; return; fi
+  fi
+  if command -v mokutil >/dev/null 2>&1; then
+    local mok_out; mok_out=$(mokutil --sb-state 2>/dev/null)
+    echo "$mok_out" | grep -qi "SecureBoot enabled" && { echo "oui"; return; }
+    echo "$mok_out" | grep -qi "SecureBoot disabled" && { echo "non"; return; }
+  fi
+  echo "inc"
+}
+
+SB_CODE=$(detect_sb)
+SB_TXT=$(tr_cle "b9.sb.$SB_CODE")
+if [ -d /sys/kernel/iommu_groups ] && [ -n "$(ls -A /sys/kernel/iommu_groups 2>/dev/null)" ]; then
+  IOMMU_TXT=$(tr_cle b9.iommu.oui)
+else
+  IOMMU_TXT=$(tr_cle b9.iommu.non)
+fi
+
 pd(){ case $1 in
  3000) tr_cle b9.port.open_webui;;
  22) tr_cle b9.port.ssh;;
@@ -28,9 +56,24 @@ pd(){ case $1 in
 esac; }
 
 EXP=0; LOC=0; PT=""
-while read -r a; do p=${a##*:}; h=${a%:*}
- case "$h" in 127.*|"[::1]"|::1) LOC=$((LOC+1)); PT="$PT${NL}$(tr_cle b9.porte.interne p="$p" role="$(pd $p)")${NL}";; *) EXP=$((EXP+1)); PT="$PT${NL}$(tr_cle b9.porte.reseau p="$p" role="$(pd $p)")${NL}";; esac
-done < <(ss -tlnH 2>/dev/null | awk '{print $4}' | sort -u)
+while read -r scope p; do
+  [ -z "$p" ] && continue
+  if [ "$scope" = "ext" ]; then
+    EXP=$((EXP+1))
+    PT="$PT${NL}$(tr_cle b9.porte.reseau p="$p" role="$(pd $p)")${NL}"
+  else
+    LOC=$((LOC+1))
+    PT="$PT${NL}$(tr_cle b9.porte.interne p="$p" role="$(pd $p)")${NL}"
+  fi
+done < <(ss -tlnH 2>/dev/null | awk '{print $4}' | awk -F: '{
+  p=$NF; sub(":"p"$","",$0); h=$0;
+  scope=(h ~ /^127\./ || h == "[::1]" || h == "::1") ? "loc" : "ext";
+  if (scope == "ext") ext[p]=1; else loc[p]=1;
+  ports[p]=1;
+} END {
+  for (p in ports) print (p in ext ? "ext" : "loc"), p
+}' | sort -k2,2n)
+
 [ $EXP -gt 3 ] && SC=2; [ $EXP -gt 0 ] && [ $SC -lt 1 ] && SC=1
 SSHC=stopped; if systemctl is-active --quiet ssh 2>/dev/null || systemctl is-active --quiet sshd 2>/dev/null; then PR=$(grep -hiE '^\s*PermitRootLogin' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/* 2>/dev/null | tail -1 | awk '{print $2}'); case "$PR" in yes) SSHC=danger; SC=2;; *) SSHC=active;; esac; fi
 AA=$(cat /sys/module/apparmor/parameters/enabled 2>/dev/null); [ "$AA" = Y ] && AAC=1 || AAC=0
@@ -49,7 +92,8 @@ case $AC in
  old) MJ="$MJ${NL}$(tr_cle b9.maj.vieille ag="$AG")";;
  recent) MJ="$MJ${NL}$(tr_cle b9.maj.recente ag="$AG")";;
 esac
-MAT=$(tr_cle b9.materiel); O=$(tr_cle b9.intro mat="$MAT" ma="$MJ" auto="$AU" reboot="$RB" fw="$PF" exp="$EXP" loc="$LOC" ports="$PT" ssh="$SSH" app="$AP" hist="${LG:-$(tr_cle b9.nohist)}")
+MAT=$(tr_cle b9.materiel sb="$SB_TXT" iommu="$IOMMU_TXT")
+O=$(tr_cle b9.intro mat="$MAT" ma="$MJ" auto="$AU" reboot="$RB" fw="$PF" exp="$EXP" loc="$LOC" ports="$PT" ssh="$SSH" app="$AP" hist="${LG:-$(tr_cle b9.nohist)}")
 case $SC in
  0) R=$(tr_cle b9.verdict.0); X=$(tr_cle b9.xu.0);;
  1) R=$(tr_cle b9.verdict.1); X=$(tr_cle b9.xu.1);;

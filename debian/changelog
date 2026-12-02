@@ -1,3 +1,14 @@
+dmp (1.9.0-1) unstable; urgency=medium
+
+  * Détection dynamique du Secure Boot et d'IOMMU via /sys/firmware/efi/efivars.
+  * Dédoublonnage des ports en écoute par numéro dans B9 Sécurité.
+  * Correction de la détection mémoire dans a2.sh, noms complets des processus
+    dans B7 et filtrage des avertissements sur les applications utilisateur (C2).
+  * Cohérence globale des 22 sujets, titres, fils d'Ariane et typographie
+    française (virgules décimales, dates, espaces avant unités).
+
+ -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Wed, 02 Dec 2026 13:55:00 +0400
+
 dmp (1.8.8-1) unstable; urgency=medium
 
   * Allemand : corrections de Michel appliquées (six phrases :

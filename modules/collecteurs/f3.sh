@@ -3,7 +3,7 @@ source "$(dirname "$0")/lib.sh"; NL=$'\n'; export LC_ALL=C
 . "$(dirname "$0")/../i18n/langues.sh"
 mbs(){ awk '/copied/{v=$(NF-1);u=$NF;if(u=="GB/s")v*=1000;if(u=="kB/s")v/=1000;printf "%d",v}'; }
 S=$(date +%s.%N); python3 -c 'x=0
-for i in range(5000000): x+=i*i'; E=$(date +%s.%N); CT=$(awk -v a=$S -v b=$E 'BEGIN{printf "%.2f",b-a}'); CI=$(awk -v t=$CT 'BEGIN{printf "%d",t*100}')
+for i in range(5000000): x+=i*i'; E=$(date +%s.%N); CT=$(format_nombre "$(awk -v a=$S -v b=$E 'BEGIN{printf "%.2f",b-a}')"); CI=$(awk -v t=$CT 'BEGIN{printf "%d",t*100}')
 MM=$(dd if=/dev/zero of=/dev/null bs=1M count=3000 2>&1 | mbs); MM=${MM:-0}
 F=$HOME/.dmp-bench; DW=$(dd if=/dev/zero of=$F bs=1M count=64 conv=fdatasync 2>&1 | mbs); rm -f $F; DW=${DW:-0}
 dev=$(lsblk -no PKNAME "$(findmnt -no SOURCE /)" 2>/dev/null | head -1); DK=$(tr_cle f3.dku)

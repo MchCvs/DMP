@@ -1,6 +1,13 @@
 #!/bin/bash
-I18="$(dirname "$0")/../i18n"; LG=${DMP_LANG:-fr}; [ -f "$I18/$LG/e4_2.sh" ] || LG=fr
 . "$(dirname "$0")/../i18n/langues.sh"
-. "$I18/$LG/e4_2.sh"
-T_O
-echo "{\"comprendre\":\"$T_COMP\",\"observations\":\"$O\",\"resultat\":\"$T_R\",\"niveau\":3,\"informations_techniques\":{\"cmd\":\"$T_CMD\",\"status\":\"valid\"}}"
+T_COMP=$(tr_cle "e4_2.comp")
+T_CMD=$(tr_cle "e4_2.cmd")
+O=$(tr_cle "e4_2.observations")
+T_R=$(tr_cle "e4_2.resultat")
+
+T_COMP=$(printf '%s' "$T_COMP" | python3 -c "import json,sys; print(json.dumps(sys.stdin.read()))")
+O=$(printf '%s' "$O" | python3 -c "import json,sys; print(json.dumps(sys.stdin.read()))")
+T_R=$(printf '%s' "$T_R" | python3 -c "import json,sys; print(json.dumps(sys.stdin.read()))")
+T_CMD=$(printf '%s' "$T_CMD" | python3 -c "import json,sys; print(json.dumps(sys.stdin.read()))")
+
+printf '{"comprendre":%s,"observations":%s,"resultat":%s,"niveau":3,"informations_techniques":{"cmd":%s,"status":"valid"}}\n' "$T_COMP" "$O" "$T_R" "$T_CMD"

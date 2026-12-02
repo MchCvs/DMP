@@ -2,7 +2,7 @@
 
 DMP aide les utilisateurs de **Debian GNU/Linux**, même débutants, à comprendre, suivre et entretenir leur machine.
 
-Chaque page suit le même cycle : **observation → compréhension → explication → décision de l'utilisateur**. DMP observe et explique en langage simple. Il ne modifie jamais le système de lui-même.
+Chaque page suit le même cycle : **observation → compréhension → explication → décision de l'utilisateur**. DMP observe et explique en langage simple, en **3 langues (français, anglais, allemand)**. Il ne modifie jamais le système de lui-même.
 
 ## Aperçu
 
@@ -49,6 +49,8 @@ Chaque page affiche quatre blocs :
 
 ## Installation
 
+### Méthode A : depuis Git
+
 ```bash
 git clone https://github.com/MchCvs/DMP.git ~/DMP
 bash ~/DMP/install.sh
@@ -60,10 +62,10 @@ Ne supprimez pas le dossier `~/DMP`. Mise à jour : `cd ~/DMP && git pull && sys
 
 ### Méthode B : paquet Debian (.deb)
 
-Téléchargez `dmp_1.8.8-1_all.deb` depuis la [page des releases](https://github.com/MchCvs/DMP/releases/latest), puis :
+Téléchargez `dmp_1.9.0-1_all.deb` depuis la [page des releases](https://github.com/MchCvs/DMP/releases/latest), puis :
 
 ```
-sudo apt install ./dmp_1.8.8-1_all.deb
+sudo apt install ./dmp_1.9.0-1_all.deb
 systemctl --user enable --now dmp.service
 ```
 
@@ -106,8 +108,8 @@ Ce n'est pas une panne du disque, c'est un problème d'accès.
   - vider le cache des paquets (`sudo apt autoclean`) ;
   - réduire les journaux à 30 jours (`sudo journalctl --vacuum-time=30d`) ;
   - supprimer les miniatures du dossier `~/.cache/thumbnails`.
-  Les droits administrateur sont demandés par `sudo`, avec votre mot de passe.
-  La lecture de l'état des disques (SMART) ne modifie rien : elle demande seulement les droits administrateur, sans question supplémentaire.
+
+  Les droits administrateur sont demandés par `sudo`, avec votre mot de passe. La lecture de l'état des disques (SMART) ne modifie rien : elle demande seulement les droits administrateur, sans question supplémentaire.
 - Aucune donnée envoyée sur Internet : tout reste sur votre machine
 - Serveur accessible uniquement depuis votre ordinateur
 

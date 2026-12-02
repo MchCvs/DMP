@@ -41,22 +41,23 @@ esac; }
 
 BLT=""; i=0
 while read -r t n; do [ -z "$n" ] && continue; i=$((i+1))
- BLT="$BLT${NL}$(tr_cle b8.blitem i="$i" n="$n" t="$t" role="$(desc "$n")")${NL}"
+ tf=$(format_nombre "$(echo "$t" | sed -E 's/([0-9])(ms|s)$/\1 \2/')")
+ BLT="$BLT${NL}$(tr_cle b8.blitem i="$i" n="$n" t="$tf" role="$(desc "$n")")${NL}"
 done <<< "$BL"
 dev=$(lsblk -no PKNAME "$(findmnt -no SOURCE /)" 2>/dev/null | head -1); DKC=none
 if [ -n "$dev" ] && [ -r /sys/block/$dev/queue/rotational ]; then if [ "$(cat /sys/block/$dev/queue/rotational)" = 0 ]; then DKC=ssd; else DKC=hdd; fi; fi
 FWZ=0; [ "$firmware" = 0.0 ] && FWZ=1
-KP=$(awk -v k=$kernel -v i=$initrd 'BEGIN{printf "%.1f",k+i}'); TT=${total%.*}
+KP=$(format_nombre "$(awk -v k=$kernel -v i=$initrd 'BEGIN{printf "%.1f",k+i}')"); TT=${total%.*}
 BIGC=$(awk -v a=$firmware -v b=$loader -v c=$KP -v d=$userspace 'BEGIN{m=a;n="fw";if(b>m){m=b;n="loader"};if(c>m){m=c;n="kernel"};if(d>m){m=d;n="svc"};print n}')
-DB=$(uptime -s)
+DB=$(uptime -s); if [ "${DMP_LANG:-fr}" = "fr" ] || [ "${DMP_LANG:-fr}" = "de" ]; then DB=$(echo "$DB" | sed -E "s|^([0-9]{4})-([0-9]{2})-([0-9]{2})|\3/\2/\1|"); fi
 case "$DKC" in
  ssd) DK=$(tr_cle b8.dk.ssd);;
  hdd) DK=$(tr_cle b8.dk.hdd);;
  *) DK="";;
 esac
-if [ $FWZ = 1 ]; then FW=$(tr_cle b8.fw.nonmesure); else FW="${firmware} s"; fi
+if [ $FWZ = 1 ]; then FW=$(tr_cle b8.fw.nonmesure); else FW="$(format_nombre "$firmware") s"; fi
 case $BIGC in fw) BIG=$(tr_cle b8.big.fw);; loader) BIG=$(tr_cle b8.big.loader);; kernel) BIG=$(tr_cle b8.big.kernel);; *) BIG=$(tr_cle b8.big.svc);; esac
-O=$(tr_cle b8.intro db="$DB" total="$total" fw="$FW" loader="$loader" kp="$KP" kernel="$kernel" initrd="$initrd" userspace="$userspace" blt="$BLT" dk="$DK")
+O=$(tr_cle b8.intro db="$DB" total="$(format_nombre "$total")" fw="$FW" loader="$(format_nombre "$loader")" kp="$KP" kernel="$(format_nombre "$kernel")" initrd="$(format_nombre "$initrd")" userspace="$(format_nombre "$userspace")" blt="$BLT" dk="$DK")
 if [ "$TT" -lt 30 ]; then R=$(tr_cle b8.verdict.rapide); elif [ "$TT" -lt 60 ]; then R=$(tr_cle b8.verdict.correct); else R=$(tr_cle b8.verdict.lent); fi
 vx
 if [ "$TT" -le 60 ]; then NV=0; elif [ "$TT" -le 120 ]; then NV=1; else NV=2; fi

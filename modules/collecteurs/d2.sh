@@ -53,6 +53,7 @@ su_cle(){ case "$1" in
  libreoffice-help*) echo aide_libreoffice;; linux-image*) echo linux_image;;
  grub*) echo grub;; intel-microcode|amd64-microcode) echo microcode;;
  firmware-*) echo firmware;; locales-all) echo locales_all;;
+ gh) echo gh;;
  locales*) echo locales;;
  systemd*|libc6*|apt|dpkg|bash|coreutils|sudo|initramfs-tools*|xserver*|network-manager*|tzdata|ca-certificates|keyboard-configuration|console-setup*|ufw) echo essentiel;;
  *) case "$2" in required|important) echo essentiel;; *) echo inconnu;; esac;;

@@ -6,11 +6,13 @@ V_FW="$(tr_cle verdict.fw)"
 vsvc() { case "$1" in
   NetworkManager-wait-online*|plymouth*|apt*|udisks2*|fwupd*|ModemManager*|cups*|bluetooth*|systemd-udev-settle*) echo judge;;
   *) echo stop;; esac; }
+V_PKG_JUDGE="$(tr_cle verdict.pkg_judge)"
 vpkg() { case "$1" in
   linux-image*|linux-base*|libc6*|libc-bin|systemd*|libsystemd*|udev|dpkg|apt|apt-*|bash|coreutils|util-linux|grub*|initramfs-tools*|libssl*|openssl|libgl*|libegl*|libllvm*|mesa-*|libdrm*|xserver-xorg*|xorg*|libx11*|libgtk*|libqt*|libpython3*|python3|python3.*|perl|perl-base|perl-modules*|libstdc++*|libgcc*|network-manager|networkmanager*|gnome-shell*|plasma-desktop*|kde-plasma*) echo stop;;
+  code|code-*|claude-desktop|balena-etcher|firefox|firefox-*|chromium|chromium-*|brave-browser*|thunderbird|thunderbird-*|locales-all|gimp|gimp-*|vlc|gh|fonts-*|libreoffice-writer|libreoffice-calc|libreoffice-impress|libreoffice-help-*) echo user;;
   *) echo judge;; esac; }
 vline() { local k; if [ "$1" = svc ]; then k=$(vsvc "$2"); else k=$(vpkg "$2"); fi
-  if [ "$k" = stop ]; then echo "$V_STOP"; else echo "$V_JUDGE"; fi; }
+  if [ "$k" = stop ]; then echo "$V_STOP"; elif [ "$k" = user ]; then echo ""; elif [ "$1" = pkg ]; then echo "$V_PKG_JUDGE"; else echo "$V_JUDGE"; fi; }
 # Rôle d'un paquet : la description Debian est en anglais ; la traduction vient de verdict.role.<nom> (clé unique par paquet)
 vrole() {
   local p="$1" s="$2" r=""

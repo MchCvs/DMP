@@ -9,13 +9,14 @@ fi
 source "$(dirname "$0")/lib.sh"; NL=$'\n'; export LC_ALL=C; . /etc/os-release
 . "$(dirname "$0")/../i18n/langues.sh"
 NDV=$(tr_cle c4.nd)
-d=/sys/class/dmi/id; MOD="$(cat $d/sys_vendor 2>/dev/null) $(cat $d/product_name 2>/dev/null)"; MOD=${MOD## }; MOD=${MOD%% }
+d=/sys/class/dmi/id; _V=$(cat $d/sys_vendor 2>/dev/null); _P=$(cat $d/product_name 2>/dev/null)
+case "$_P" in "$_V"*) MOD="$_P";; *) MOD="$_V $_P";; esac; MOD=${MOD## }; MOD=${MOD%% }
 HOST=$(hostname); KERNEL=$(uname -r); PYV=$(python3 -V | cut -d' ' -f2); BASHV=${BASH_VERSION%%(*}
 DESK=${XDG_CURRENT_DESKTOP:-}; SESS=${XDG_SESSION_TYPE:-}
 ROOTDEV=$(findmnt -no SOURCE / 2>/dev/null); ROOTFS=$(findmnt -no FSTYPE / 2>/dev/null); ROOTSIZE=$(fmt_taille "$(df -h --output=size / | tail -1 | tr -d " ")"); ROOTUSE=$(df -h --output=pcent / | tail -1 | tr -d " ")
-MEMGO=$(awk '/MemTotal/{printf "%.1f",$2/1048576}' /proc/meminfo | tr . ,)
+MEMGO=$(format_nombre "$(awk '/MemTotal/{printf "%.1f",$2/1048576}' /proc/meminfo | tr . ,)")
 case $(uname -m) in x86_64) AR=$(tr_cle c4.ar64);; i?86) AR=$(tr_cle c4.ar32);; *) AR="$(uname -m)";; esac
 CPU=$(lscpu 2>/dev/null | sed -n "s/^Model name: *//p" | head -1); O=$(tr_cle c4.observations cpu="${CPU:-inconnu}" mod="${MOD:-$NDV}" host="$HOST" rootdev="$ROOTDEV" rootfs="$ROOTFS" rootsize="$ROOTSIZE" rootuse="$ROOTUSE" memgo="$MEMGO" systeme="$PRETTY_NAME" kernel="$KERNEL" ar="$AR" py="$PYV" bash="$BASHV" lang="${LANG:-$NDV}" desk="${DESK:-$NDV}" sess="${SESS:-?}")
 export X=$(tr_cle c4.x)
-export NV=3
+export NV=0
 j "$(tr_cle c4.comp)" "$O" "$(tr_cle c4.title)" "uname, /etc/os-release, /sys/class/dmi/id"

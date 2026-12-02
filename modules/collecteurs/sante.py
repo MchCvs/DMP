@@ -29,7 +29,8 @@ if t is not None:
     L.append(tr("sante.temp",t=t,s=s))
 h=j.get("power_on_time",{}).get("hours")
 if h is not None:
-    L.append(tr("sante.hours",h=h,days=h//24,years="%.1f"%(h/8760)))
+    yr_str = ("%.1f"%(h/8760)).replace(".", ",") if lg in ("fr", "de") else "%.1f"%(h/8760)
+    L.append(tr("sante.hours",h=h,days=h//24,years=yr_str))
 n=j.get("nvme_smart_health_information_log")
 if n:
     pu=n.get("percentage_used")

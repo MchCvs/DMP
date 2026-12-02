@@ -4,6 +4,12 @@ Toutes les évolutions importantes de Debian Maintenance Professional.
 
 ---
 
+## Version 1.9.0 - 2 décembre 2026
+
+- Sécurité (B9) : détection dynamique du Secure Boot et d'IOMMU, dédoublonnage des ports en écoute
+- Diagnostic et lisibilité : noms complets des processus (B7), description de `gh` (D2), suppression du doublon constructeur (C4), filtrage des avertissements sur les applications utilisateur (C2)
+- Cohérence et typographie française : alignement des 22 sujets, titres, fils d'Ariane, virgules décimales, dates au format français et espaces avant les unités
+
 ## Version 1.8.4 - 25 octobre 2026
 
 - Paquet Debian : le service n'est plus activé pour tous les utilisateurs (il démarrait aussi à l'écran de connexion et occupait le port 8765) ; chacun l'active avec `systemctl --user enable --now dmp.service`

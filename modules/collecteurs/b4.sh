@@ -4,7 +4,7 @@ LG=${DMP_LANG:-fr}
 . "$(dirname "$0")/../i18n/langues.sh"
 D=""; ND=0
 while read -r n s r ty m; do [ "$ty" = disk ] || continue; [[ "$n" == zram* ]] && continue
- G=$(awk -v b=$s 'BEGIN{printf "%.1f",b/1e9}'); RMV=$(cat /sys/block/$n/removable 2>/dev/null); TR=$(lsblk -dno TRAN /dev/$n 2>/dev/null)
+ G=$(format_nombre "$(awk -v b=$s 'BEGIN{printf "%.1f",b/1e9}')"); RMV=$(cat /sys/block/$n/removable 2>/dev/null); TR=$(lsblk -dno TRAN /dev/$n 2>/dev/null)
  if [[ "$m" =~ SSD|ssd ]]; then KT=ssd; elif [ "$r" = 0 ]; then KT=ssd; elif [ "$RMV" = 1 ] || [ "$TR" = usb ]; then KT=usb; else KT=hdd; fi
  case $KT in usb) K=$(tr_cle b4.type.usb);; ssd) K=$(tr_cle b4.type.ssd);; *) K=$(tr_cle b4.type.hdd);; esac
  ND=$((ND+1))

@@ -15,3 +15,13 @@ P
 }
 
 fmt_taille(){ echo "$1" | sed -E 's/^([0-9.,]+)([KMGT])$/\1 \2o/; s/\./,/; s/ Ko/ Ko/'; }
+
+# Formate un nombre selon la langue : virgule en fr/de, point en en.
+format_nombre() {
+  local n="$1"
+  if [ "${DMP_LANG:-fr}" = "fr" ] || [ "${DMP_LANG:-fr}" = "de" ]; then
+    echo "$n" | tr . ,
+  else
+    echo "$n"
+  fi
+}

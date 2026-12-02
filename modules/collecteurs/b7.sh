@@ -10,7 +10,57 @@ SKIP=$(grep -l 'dmp\.service' /proc/[0-9]*/cgroup 2>/dev/null | cut -d/ -f3 | tr
 DMPPID=$(grep -l 'dmp_simple\.py' /proc/[0-9]*/cmdline 2>/dev/null | cut -d/ -f3 | tr '\n' ' ')
 OWPID=$(grep -l 'open_webui' /proc/[0-9]*/cmdline 2>/dev/null | cut -d/ -f3 | tr '\n' ' ')
 UUPID=$(grep -l 'unattended-upgrade' /proc/[0-9]*/cmdline 2>/dev/null | cut -d/ -f3 | tr '\n' ' ')
-AGG=$(ps -eo user:20,pid,ppid,pcpu,rss,stat,comm --no-headers | awk -v skip=" $SKIP " -v dmp=" $DMPPID " -v ow=" $OWPID " -v uu=" $UUPID " '{u=$1;pid=$2;pp=$3;cpu=$4;rss=$5;c=$0;for(i=1;i<=6;i++)sub(/^[ \t]*[^ \t]+[ \t]+/,"",c);if(pid==2||pp==2)next;if(c~/^ps$/)next;if(index(skip," "pid" ") && !index(dmp," "pid" "))next;if(index(dmp," "pid" "))c="DMP (serveur)";else if(index(ow," "pid" "))c="Open WebUI";else if(index(uu," "pid" "))c="Mises à jour automatiques";n[c]++;cp[c]+=cpu;m[c]+=rss;us[c]=u}END{for(c in n)printf "%s|%d|%.1f|%d|%s\n",c,n[c],cp[c],m[c],us[c]}')
+AGG=$(ps -eo user:20,pid,ppid,pcpu,rss,stat,comm --no-headers | python3 -c '
+import os, sys
+
+skip = set(os.environ.get("SKIP", "").split())
+dmp = set(os.environ.get("DMPPID", "").split())
+ow = set(os.environ.get("OWPID", "").split())
+uu = set(os.environ.get("UUPID", "").split())
+
+def full_name(pid, comm):
+    if pid in dmp: return "DMP (serveur)"
+    if pid in ow: return "Open WebUI"
+    if pid in uu: return "Mises à jour automatiques"
+    if len(comm) < 15: return comm
+    known = {
+        "Isolated Web Co": "Isolated Web Content",
+        "Privileged Cont": "Privileged Content",
+    }
+    if comm in known: return known[comm]
+    try:
+        with open(f"/proc/{pid}/cmdline", "rb") as f:
+            args = [a.decode("utf-8", "ignore") for a in f.read().split(b"\0") if a]
+        if args:
+            exe = os.path.basename(args[0])
+            if exe in ("python3", "python", "node", "bash", "sh", "gjs", "gjs-console") and len(args) > 1 and not args[1].startswith("-"):
+                script = os.path.basename(args[1])
+                if len(script) > len(comm): return script
+            if len(exe) >= len(comm) and not exe.startswith("-"):
+                return exe
+    except Exception:
+        pass
+    return comm
+
+agg = {}
+for line in sys.stdin:
+    parts = line.split(None, 6)
+    if len(parts) < 7: continue
+    u, pid, pp, cpu, rss, stat, comm = parts
+    comm = comm.strip()
+    if pid == "2" or pp == "2" or comm in ("ps", "python3") and pid == str(os.getpid()): continue
+    if pid in skip and pid not in dmp: continue
+    c = full_name(pid, comm)
+    if c not in agg:
+        agg[c] = [0, 0.0, 0, u]
+    agg[c][0] += 1
+    agg[c][1] += float(cpu)
+    agg[c][2] += int(rss)
+    agg[c][3] = u
+
+for c, (cnt, cp, mem, u) in agg.items():
+    print(f"{c}|{cnt}|{cp:.1f}|{mem}|{u}")
+' SKIP="$SKIP" DMPPID="$DMPPID" OWPID="$OWPID" UUPID="$UUPID")
 NP=$(echo "$AGG" | grep -c .)
 hz=$(getconf CLK_TCK)
 snap(){ for d in /proc/[0-9]*; do p=${d#/proc/}; s=$(cat $d/stat 2>/dev/null) || continue; set -- $s; echo "$p $(( ${14}+${15} )) $2"; done; }
@@ -29,7 +79,7 @@ desc(){ case "$1" in
  Xorg|Xwayland|gnome-shell|plasmashell|kwin*|xfwm4|xfdesktop|mutter) tr_cle b7.desc.bureau;;
  gdm*|lightdm|sddm) tr_cle b7.desc.connexion;;
  firefox*|chrome*|chromium*|brave*) tr_cle b7.desc.navigateur;;
- "Web Content"|WebExtensions|"Isolated Web Co"|"Privileged Cont"|RDD*|"Socket Process") tr_cle b7.desc.onglets;;
+ "Web Content"|WebExtensions|"Isolated Web Co"*|"Privileged Cont"*|RDD*|"Socket Process") tr_cle b7.desc.onglets;;
  thunderbird*) tr_cle b7.desc.messagerie;;
  soffice*|libreoffice*) tr_cle b7.desc.bureautique;;
  vlc|mpv|totem) tr_cle b7.desc.video;;
@@ -57,8 +107,8 @@ desc(){ case "$1" in
 esac; }
 LIST=""; i=0
 while IFS='|' read -r c n cp m u; do [ -z "$c" ] && continue; i=$((i+1))
- MEM=$(awk -v k=$m -v g="$(tr_cle b7.unite.go)" -v mb="$(tr_cle b7.unite.mo)" 'BEGIN{if(k>=1048576)printf "%.1f %s",k/1048576,g;else printf "%d %s",k/1024,mb}')
- PC=$(awk -v k=$m -v t=$MT 'BEGIN{printf "%.1f",k*100/t}')
+ MEM=$(format_nombre "$(awk -v k=$m -v g="$(tr_cle b7.unite.go)" -v mb="$(tr_cle b7.unite.mo)" 'BEGIN{if(k>=1048576)printf "%.1f %s",k/1048576,g;else printf "%d %s",k/1024,mb}')")
+ PC=$(format_nombre "$(awk -v k=$m -v t=$MT 'BEGIN{printf "%.1f",k*100/t}')")
  PL=""; [ "$n" -gt 1 ] && PL=$(tr_cle b7.item.pluriel n="$n")
  LIST="$LIST${NL}$(tr_cle b7.item i="$i" nom="$c" mem="$MEM" pc="$PC" cpu="$cp" n="$n" u="$u" role="$(desc "$c" "$u")" pourquoi_pluriel="$PL")${NL}"
 done <<< "$TOP"
