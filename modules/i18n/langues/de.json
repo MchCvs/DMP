@@ -1302,5 +1302,10 @@
   "page.titre.e3": "E3 Punktzahl",
   "page.titre.e4": "E4 Bericht",
   "page.titre.e5": "E5 Grafiken",
-  "page.titre.f2": "F2 Überwachung und Sicherung"
+  "page.titre.f2": "F2 Überwachung und Sicherung",
+  "e4.anon.label": "🔒 Persönliche Daten ausblenden (Benutzer, Rechnername, IP, MAC)",
+  "e4.anon.user": "[Benutzer]",
+  "e4.anon.host": "[Debian-PC]",
+  "e4.anon.ip": "[IP ausgeblendet]",
+  "e4.anon.mac": "[MAC ausgeblendet]"
 }

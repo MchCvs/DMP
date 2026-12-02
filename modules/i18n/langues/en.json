@@ -1302,5 +1302,10 @@
   "page.titre.e3": "E3 Score",
   "page.titre.e4": "E4 Report",
   "page.titre.e5": "E5 Charts",
-  "page.titre.f2": "F2 Monitoring and backup"
+  "page.titre.f2": "F2 Monitoring and backup",
+  "e4.anon.label": "🔒 Hide personal information (user, hostname, IP, MAC)",
+  "e4.anon.user": "[user]",
+  "e4.anon.host": "[debian-pc]",
+  "e4.anon.ip": "[hidden IP]",
+  "e4.anon.mac": "[hidden MAC]"
 }
