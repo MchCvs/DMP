@@ -1,0 +1,30 @@
+name: Contrôles DMP (CI)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer les outils nécessaires (jq, curl)
+        run: sudo apt-get update && sudo apt-get install -y jq curl
+
+      - name: Vérifier la parité des traductions (i18n)
+        run: |
+          cd modules/i18n/langues
+          python3 ../../../check_i18n.py
+
+      - name: Démarrer le serveur DMP et exécuter test-integration.sh
+        run: |
+          python3 web/server/dmp_simple.py &
+          SERVER_PID=$!
+          sleep 2
+          bash test-integration.sh
+          kill $SERVER_PID || true
