@@ -14,9 +14,18 @@ Q=$(tr_cle "a2.quantite.$LV")
 O=$(tr_cle "a2.observations" t="$T" q="$Q" p="$P" d="$D")
 R=$(tr_cle "a2.verdict.$PL")
 M=$(tr_cle "a2.marge" p="$P")
+if grep -q "zram" /proc/swaps 2>/dev/null || [ -e /dev/zram0 ]; then
+  ZTXT=$(tr_cle "a2.zram.ok")
+elif [ "$I" -le 8 ]; then
+  ZTXT=$(tr_cle "a2.zram.conseil" t="$T")
+else
+  ZTXT=$(tr_cle "a2.zram.non_requis" t="$T")
+fi
 O="$O
 
-$M"
+$M
+
+$ZTXT"
 
 T_COMP=$(printf '%s' "$T_COMP" | python3 -c "import json,sys; print(json.dumps(sys.stdin.read()))")
 O=$(printf '%s' "$O" | python3 -c "import json,sys; print(json.dumps(sys.stdin.read()))")

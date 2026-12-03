@@ -17,6 +17,14 @@ ROOTDEV=$(findmnt -no SOURCE / 2>/dev/null); ROOTFS=$(findmnt -no FSTYPE / 2>/de
 MEMGO=$(format_nombre "$(awk '/MemTotal/{printf "%.1f",$2/1048576}' /proc/meminfo | tr . ,)")
 case $(uname -m) in x86_64) AR=$(tr_cle c4.ar64);; i?86) AR=$(tr_cle c4.ar32);; *) AR="$(uname -m)";; esac
 CPU=$(lscpu 2>/dev/null | sed -n "s/^Model name: *//p" | head -1); O=$(tr_cle c4.observations cpu="${CPU:-inconnu}" mod="${MOD:-$NDV}" host="$HOST" rootdev="$ROOTDEV" rootfs="$ROOTFS" rootsize="$ROOTSIZE" rootuse="$ROOTUSE" memgo="$MEMGO" systeme="$PRETTY_NAME" kernel="$KERNEL" ar="$AR" py="$PYV" bash="$BASHV" lang="${LANG:-$NDV}" desk="${DESK:-$NDV}" sess="${SESS:-?}")
-export X=$(tr_cle c4.x)
-export NV=0
+ME_USER=$(id -un)
+if [ "$(id -u)" -eq 0 ] || id -nG "$ME_USER" 2>/dev/null | grep -qw "sudo"; then
+  O="$O${NL}${NL}$(tr_cle c4.sudo.ok user="$ME_USER")"
+  export X=$(tr_cle c4.x)
+  export NV=0
+else
+  O="$O${NL}${NL}$(tr_cle c4.sudo.manquant user="$ME_USER")"
+  export X="$(tr_cle c4.x)${NL}${NL}$(tr_cle c4.sudo.xu user="$ME_USER")"
+  export NV=1
+fi
 j "$(tr_cle c4.comp)" "$O" "$(tr_cle c4.title)" "uname, /etc/os-release, /sys/class/dmi/id"

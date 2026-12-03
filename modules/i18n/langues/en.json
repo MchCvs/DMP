@@ -1362,5 +1362,11 @@
   "a5.xu.sw": "⚠️ Your screen is running in software fallback mode: check that the graphics driver and firmware (“firmware-amd-graphics”, “firmware-misc-nonfree” or NVIDIA driver) are installed.",
   "a5.verdict.fw": "Missing graphics firmware",
   "a5.fw.alerte": "🧩 Missing graphics firmware ({det})\n   Why this matters: without this internal file, the graphics card runs slowly or without video acceleration.",
-  "a5.fw.xu": "🛠️ How to fix this: install the matching package (“sudo apt install firmware-amd-graphics” for AMD or “sudo apt install firmware-misc-nonfree” for Intel/NVIDIA), then reboot."
+  "a5.fw.xu": "🛠️ How to fix this: install the matching package (“sudo apt install firmware-amd-graphics” for AMD or “sudo apt install firmware-misc-nonfree” for Intel/NVIDIA), then reboot.",
+  "c4.sudo.ok": "🔑 Administrator rights (sudo): your account “{user}” has the permissions required to install software and update Debian.",
+  "c4.sudo.manquant": "⚠️ Administrator rights (sudo) missing for account “{user}”\n   Why this happens: during Debian installation, if you set a root administrator password, Debian does not automatically grant “sudo” permission to your personal account.\n   Consequence: commands starting with “sudo” in guides will say “{user} is not in the sudoers file”.",
+  "c4.sudo.xu": "🛠️ How to enable sudo in 3 simple steps:\n   1) Open a terminal (Ctrl+Alt+T) and type “su -” (enter the administrator password set during installation).\n   2) Type “usermod -aG sudo {user}” then “exit”.\n   3) Log out of your Debian session and log back in: “sudo” will now work.",
+  "a2.zram.ok": "🗜️ Compressed memory (ZRAM): active — Debian automatically compresses idle data to free up space in RAM.",
+  "a2.zram.conseil": "🗜️ Compressed memory (ZRAM): not active (your computer has {t} GB of RAM).\n   Helpful tip: on a computer with 8 GB of RAM or less, enabling “ZRAM” lets Debian compress part of memory on the fly, preventing freezes when opening several browser tabs.\n   To enable it easily: open a terminal (Ctrl+Alt+T) and type “sudo apt update && sudo apt install zram-tools”, then restart.",
+  "a2.zram.non_requis": "🗜️ Compressed memory (ZRAM): not active — with {t} GB of RAM, your computer already has plenty of headroom without compression."
 }

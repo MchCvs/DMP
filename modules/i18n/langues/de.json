@@ -1362,5 +1362,11 @@
   "a5.xu.sw": "⚠️ Ihr Bildschirm läuft im Software-Notmodus: Prüfen Sie, ob Grafiktreiber und Firmware („firmware-amd-graphics“, „firmware-misc-nonfree“ oder NVIDIA-Treiber) installiert sind.",
   "a5.verdict.fw": "Fehlende Grafik-Firmware",
   "a5.fw.alerte": "🧩 Fehlende Grafik-Firmware ({det})\n   Warum das wichtig ist: Ohne diese interne Datei arbeitet die Grafikkarte langsam oder ohne Videobeschleunigung.",
-  "a5.fw.xu": "🛠️ So beheben Sie das: Installieren Sie das passende Paket („sudo apt install firmware-amd-graphics“ für AMD oder „sudo apt install firmware-misc-nonfree“ für Intel/NVIDIA) und starten Sie neu."
+  "a5.fw.xu": "🛠️ So beheben Sie das: Installieren Sie das passende Paket („sudo apt install firmware-amd-graphics“ für AMD oder „sudo apt install firmware-misc-nonfree“ für Intel/NVIDIA) und starten Sie neu.",
+  "c4.sudo.ok": "🔑 Administratorrechte (sudo): Ihr Konto „{user}“ besitzt die nötigen Rechte, um Programme zu installieren und Debian zu aktualisieren.",
+  "c4.sudo.manquant": "⚠️ Administratorrechte (sudo) fehlen für das Konto „{user}“\n   Warum das passiert: Wenn bei der Debian-Installation ein Root-Passwort festgelegt wurde, erhält Ihr persönliches Konto nicht automatisch die „sudo“-Berechtigung.\n   Folge: Befehle mit „sudo“ aus Anleitungen melden „{user} ist nicht in der Datei sudoers“.",
+  "c4.sudo.xu": "🛠️ So aktivieren Sie sudo in 3 einfachen Schritten:\n   1) Öffnen Sie ein Terminal (Strg+Alt+T) und geben Sie „su -“ ein (geben Sie das bei der Installation gewählte Administrator-Passwort ein).\n   2) Geben Sie „usermod -aG sudo {user}“ und danach „exit“ ein.\n   3) Melden Sie sich von Ihrer Debian-Sitzung ab und wieder an: Danach funktioniert „sudo“.",
+  "a2.zram.ok": "🗜️ Komprimierter Arbeitsspeicher (ZRAM): aktiv — Debian komprimiert selten genutzte Daten automatisch, um Platz im Arbeitsspeicher zu gewinnen.",
+  "a2.zram.conseil": "🗜️ Komprimierter Arbeitsspeicher (ZRAM): nicht aktiv (Ihr Computer verfügt über {t} GB Arbeitsspeicher).\n   Nützlicher Tipp: Auf einem Computer mit 8 GB RAM oder weniger verhindert „ZRAM“ durch laufende Speicherkomprimierung, dass der Bildschirm beim Öffnen vieler Browser-Tabs einfriert.\n   Einfach aktivieren: Öffnen Sie ein Terminal (Strg+Alt+T) und geben Sie „sudo apt update && sudo apt install zram-tools“ ein, danach starten Sie neu.",
+  "a2.zram.non_requis": "🗜️ Komprimierter Arbeitsspeicher (ZRAM): nicht aktiv — mit {t} GB Arbeitsspeicher hat Ihr Computer bereits genügend Reserve ohne Komprimierung."
 }
