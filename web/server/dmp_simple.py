@@ -50,7 +50,7 @@ class DMPHandler(SimpleHTTPRequestHandler):
 
         # 2b. Vérification manuelle de mise à jour DMP (uniquement sur clic)
         if self.path.startswith('/api/check-update'):
-            import json, re, urllib.request
+            import json, re, urllib.request, urllib.error
             local_v = "1.9.0"
             try:
                 p = subprocess.run(["dpkg-query", "-Wf", "${Version}", "dmp"], capture_output=True, text=True, timeout=2)
@@ -64,18 +64,27 @@ class DMPHandler(SimpleHTTPRequestHandler):
                 if m: local_v = m.group(1)
             except Exception:
                 pass
+            def tup(v): return tuple(int(x) for x in re.findall(r"\d+", v)[:3])
             try:
-                api_url = "https://" + "://github.com"
-                req = urllib.request.Request(api_url, headers={"User-Agent": "DMP-UpdateCheck"})
-                data = json.loads(urllib.request.urlopen(req, timeout=5).read().decode())
-                tag = data.get("tag_name", "").lstrip("v").split("-")[0]
-                html_url = data.get("html_url", "https://" + "://github.com")
-                deb_url = ""
-                for a in data.get("assets", []):
-                    if a.get("name", "").endswith(".deb"):
-                        deb_url = a.get("browser_download_url", "")
-                        break
-                def tup(v): return tuple(int(x) for x in re.findall(r"\d+", v)[:3])
+                base_api = "https://" + "://github.com"
+                rel_page = "https://" + "://github.com"
+                tag, html_url, deb_url = "", rel_page, ""
+                try:
+                    req = urllib.request.Request(base_api + "/releases/latest", headers={"User-Agent": "DMP-UpdateCheck"})
+                    data = json.loads(urllib.request.urlopen(req, timeout=5).read().decode())
+                    tag = data.get("tag_name", "").lstrip("v").split("-")[0]
+                    html_url = data.get("html_url", rel_page)
+                    for a in data.get("assets", []):
+                        if a.get("name", "").endswith(".deb"):
+                            deb_url = a.get("browser_download_url", ""); break
+                except urllib.error.HTTPError as he:
+                    if he.code == 404:
+                        req2 = urllib.request.Request(base_api + "/tags", headers={"User-Agent": "DMP-UpdateCheck"})
+                        tags = json.loads(urllib.request.urlopen(req2, timeout=5).read().decode())
+                        if tags:
+                            tag = tags[0].get("name", "").lstrip("v").split("-")[0]
+                    else:
+                        raise
                 avail = bool(tag) and tup(tag) > tup(local_v)
                 out = json.dumps({"ok": True, "local": local_v, "remote": tag or local_v, "update": avail, "url": html_url, "deb_url": deb_url})
             except Exception as e:
