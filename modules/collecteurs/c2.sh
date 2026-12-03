@@ -25,7 +25,7 @@ deb_pkgs = set(); ext_pkgs = {}
 for p in glob.glob("/var/lib/apt/lists/*_Packages"):
     bn = os.path.basename(p).lower()
     is_deb = ("debian.org" in bn or "debian-security" in bn or "deb.debian" in bn)
-    src = bn.split("_dists_")[0].replace("_", ".")
+    src = bn.split("_")[0]
     try:
         with open(p, encoding="utf-8", errors="replace") as f:
             for line in f:
@@ -43,14 +43,14 @@ for line in out.splitlines():
     if pkg in deb_pkgs: continue
     if pkg in ext_pkgs: ext_found.append(f"{pkg} ({ext_pkgs[pkg]})")
     else: loc_found.append(pkg)
-sep = ", "
+sep = ";;"
 print(f"EXT|{len(ext_found)}|{sep.join(sorted(ext_found)[:8])}")
 print(f"LOC|{len(loc_found)}|{sep.join(sorted(loc_found)[:8])}")
 ' 2>/dev/null)
 EXT_CNT=0; EXT_LST=""; LOC_CNT=0; LOC_LST=""
 while IFS='|' read -r tag cnt lst; do
-  [ "$tag" = "EXT" ] && EXT_CNT="$cnt" && EXT_LST="$lst"
-  [ "$tag" = "LOC" ] && LOC_CNT="$cnt" && LOC_LST="$lst"
+  [ "$tag" = "EXT" ] && EXT_CNT="$cnt" && EXT_LST="${lst//;;/${NL}      • }"
+  [ "$tag" = "LOC" ] && LOC_CNT="$cnt" && LOC_LST="${lst//;;/${NL}      • }"
 done <<< "$ORIG_OUT"
 
 if [ -n "$ORIG_OUT" ]; then
