@@ -58,8 +58,62 @@ esac
 if [ $FWZ = 1 ]; then FW=$(tr_cle b8.fw.nonmesure); else FW="$(format_nombre "$firmware") s"; fi
 case $BIGC in fw) BIG=$(tr_cle b8.big.fw);; loader) BIG=$(tr_cle b8.big.loader);; kernel) BIG=$(tr_cle b8.big.kernel);; *) BIG=$(tr_cle b8.big.svc);; esac
 O=$(tr_cle b8.intro db="$DB" total="$(format_nombre "$total")" fw="$FW" loader="$(format_nombre "$loader")" kp="$KP" kernel="$(format_nombre "$kernel")" initrd="$(format_nombre "$initrd")" userspace="$(format_nombre "$userspace")" blt="$BLT" dk="$DK")
+
+# Analyse pedagogique des erreurs critiques au demarrage (journalctl -p 3 -b)
+ERR_RAW=$(journalctl -p 3 -b --no-pager -o cat 2>/dev/null | grep -v '^-- ' | grep . | head -30)
+ERR_OUT=$(python3 -c '
+import sys, re
+lines = [l.strip() for l in sys.stdin.read().splitlines() if l.strip()]
+if not lines: sys.exit(0)
+rules = [
+    ("disk",  r"(i/o error|blk_update_request|ext4-fs error|btrfs.*error|nvme.*error|ata\d+\.\d+:.*(failed|error)|medium error)"),
+    ("acpi",  r"(acpi bios error|acpi error|ae_not_found|ae_already_exists|_osc|firmware bug)"),
+    ("gnome", r"(app-gnome-.*\.scope|gnome-session-binary|xdg-desktop-portal)"),
+    ("wifi",  r"(iwlwifi|bluetooth|btusb|rtw|ath\d+k|brcmfmac|mt79|wlan)"),
+    ("gpu",   r"(nouveau|amdgpu|i915|radeon|nvidia|drm:.*error|ring.*timeout)"),
+    ("usb",   r"(usb \d+-|xhci_hcd|device descriptor read|unable to enumerate usb)"),
+    ("tpm",   r"(tpm|ima:|apparmor)")
+]
+seen = set(); items = []
+for line in lines:
+    low = line.lower(); sig = re.sub(r"\b\d+\b", "N", low)[:70]
+    if sig in seen: continue
+    seen.add(sig); cat = "other"
+    for cname, pat in rules:
+        if re.search(pat, low): cat = cname; break
+    clean = line.replace("\\x2d", "-")
+    items.append((cat, clean if len(clean) <= 110 else clean[:107] + "..."))
+    if len(items) >= 6: break
+print(f"TOTAL|{len(lines)}")
+for cat, msg in items: print(f"ITEM|{cat}|{msg}")
+' <<< "$ERR_RAW" 2>/dev/null)
+ERR_CNT=0; ERR_DISK=0; ERR_NON_BENIGN=0
+if [ -n "$ERR_OUT" ]; then
+  ERR_LST=""
+  while IFS='|' read -r tag c1 c2; do
+    if [ "$tag" = "TOTAL" ]; then ERR_CNT="$c1"
+    elif [ "$tag" = "ITEM" ]; then
+      [ "$c1" = "disk" ] && ERR_DISK=1
+      [ "$c1" != "acpi" ] && [ "$c1" != "tpm" ] && [ "$c1" != "gnome" ] && ERR_NON_BENIGN=1
+      ERR_LST="${ERR_LST}${NL}$(tr_cle b8.err.item cat="$(tr_cle "b8.err.cat.$c1")" msg="$c2" exp="$(tr_cle "b8.err.exp.$c1")")${NL}"
+    fi
+  done <<< "$ERR_OUT"
+  O="$O${NL}${NL}$(tr_cle b8.err.alerte n="$ERR_CNT" liste="$ERR_LST")"
+else
+  O="$O${NL}${NL}$(tr_cle b8.err.ok)"
+fi
+
 if [ "$TT" -lt 30 ]; then R=$(tr_cle b8.verdict.rapide); elif [ "$TT" -lt 60 ]; then R=$(tr_cle b8.verdict.correct); else R=$(tr_cle b8.verdict.lent); fi
 vx
 if [ "$TT" -le 60 ]; then NV=0; elif [ "$TT" -le 120 ]; then NV=1; else NV=2; fi
+if [ "$ERR_DISK" -eq 1 ]; then
+  [ "$NV" -lt 2 ] && NV=2
+  R=$(tr_cle b8.verdict.err_disk); X="$X${NL}${NL}$(tr_cle b8.err.xu_disk)"
+elif [ "$ERR_NON_BENIGN" -eq 1 ]; then
+  [ "$NV" -lt 1 ] && NV=1
+  X="$X${NL}${NL}$(tr_cle b8.err.xu_warn n="$ERR_CNT")"
+elif [ "$ERR_CNT" -gt 0 ]; then
+  X="$X${NL}${NL}$(tr_cle b8.err.xu_benign n="$ERR_CNT")"
+fi
 export NV X
 j "$(tr_cle b8.comp)" "$O" "$R" "$(tr_cle b8.cmd)"
