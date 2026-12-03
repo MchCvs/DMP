@@ -1,5 +1,5 @@
 #!/bin/bash
-source "$(dirname "$0")/lib.sh"
+source "$(dirname "$0")/lib.sh"; NL=$'\n'
 . "$(dirname "$0")/../i18n/langues.sh"
 F=$(ip route | awk '/default/{print $5;exit}')
 if [ -z "$F" ]; then export NV=2; j "$(tr_cle a4.comprendre)" "$(tr_cle a4.no_obs)" "$(tr_cle a4.no_verdict)" "ip route"; exit; fi
@@ -13,6 +13,46 @@ R=$(tr_cle a4.verdict.ok)
 pg(){ o=$(ping -c3 -i0.2 -W1 "$1" 2>/dev/null); L=$(echo "$o" | sed -n 's/.* \([0-9]*\)% packet loss.*/\1/p'); }
 pg 1.1.1.1; NI=${L:-100}
 if [ "$NI" -ge 100 ]; then NV=2; elif [ "$NI" -gt 0 ]; then NV=1; else NV=0; fi
-export NV
-export X
-j "$(tr_cle a4.comprendre)" "$O" "$R" "ip route, ip addr"
+
+FW_OUT=$(journalctl -k -b --no-pager -o cat 2>/dev/null | python3 -c '
+import sys, re, glob
+txt = sys.stdin.read()
+pats = [
+    (r"(iwlwifi|intel/ibt)[^\s\x27\"]*", "firmware-iwlwifi"),
+    (r"(rtw\d+|rtl_nic|rtl_bt|rtlwifi)[^\s\x27\"]*", "firmware-realtek"),
+    (r"(ath\d+k|qca|ar3k)[^\s\x27\"]*", "firmware-atheros"),
+    (r"(brcm/brcmfmac)[^\s\x27\"]*", "firmware-brcm80211"),
+    (r"(mediatek|mt79|mt76)[^\s\x27\"]*", "firmware-mediatek"),
+]
+missing = []; pkgs = []
+for line in txt.splitlines():
+    if "firmware: failed to load" not in line and "Direct firmware load for" not in line:
+        continue
+    for pat, pkg in pats:
+        m = re.search(pat, line, re.I)
+        if m:
+            fw = m.group(0).rstrip(".,:)")
+            if fw not in missing: missing.append(fw)
+            if pkg not in pkgs: pkgs.append(pkg)
+has_nff = False
+for sf in glob.glob("/etc/apt/sources.list*") + glob.glob("/etc/apt/sources.list.d/*"):
+    try:
+        if "non-free-firmware" in open(sf, errors="ignore").read(): has_nff = True; break
+    except Exception: pass
+if missing:
+    print("MISS|" + ", ".join(missing[:4]) + "|" + " ".join(pkgs) + "|" + ("1" if has_nff else "0"))
+' 2>/dev/null)
+
+if [ -n "$FW_OUT" ]; then
+  IFS='|' read -r _ FW_FILES FW_PKGS FW_NFF <<< "$FW_OUT"
+  [ "$NV" -lt 1 ] && NV=1
+  R=$(tr_cle a4.fw.verdict)
+  NFF_NOTE=""; [ "$FW_NFF" = "0" ] && NFF_NOTE="${NL}$(tr_cle a4.fw.nff_warn)"
+  O="$O${NL}${NL}$(tr_cle a4.fw.alerte fichiers="$FW_FILES" paquets="$FW_PKGS" nff="$NFF_NOTE")"
+  X="$X${NL}${NL}$(tr_cle a4.fw.xu paquets="$FW_PKGS")"
+else
+  O="$O${NL}${NL}$(tr_cle a4.fw.ok)"
+fi
+
+export NV X
+j "$(tr_cle a4.comprendre)" "$O" "$R" "ip route, ip addr, journalctl -k"

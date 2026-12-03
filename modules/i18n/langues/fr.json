@@ -1345,5 +1345,22 @@
   "c2.orig.ext": "\n   📦 {n} paquet(s) issu(s) d'un catalogue externe :\n      • {liste}",
   "c2.orig.loc": "\n   📥 {n} paquet(s) installé(s) à la main ou ancien(s) (hors catalogue) :\n      • {liste}",
   "c2.orig.conseil": "\n   🛠️ Comment rattraper cela en douceur :\n   1) Tapez « apt list '?obsolete' » dans un terminal pour voir la liste complète des paquets hors catalogue (ne modifie rien).\n   2) Gardez vos logiciels connus (navigateur, éditeur, DMP…) ; supprimez seulement les vieux restes inutiles avec « sudo apt purge NOM_DU_PAQUET ».\n   3) Avant de changer de grande version de Debian (par exemple passer de Debian 12 à 13), sauvegardez vos fichiers personnels sur un disque externe et désinstallez temporairement ces logiciels externes.\n      Pourquoi : chaque logiciel externe est fabriqué pour une version précise de Debian ; le laisser pendant la mise à niveau peut bloquer le remplacement des pièces du système. Une fois la nouvelle version installée, il suffit de réinstaller le logiciel prévu pour elle.",
-  "c2.xu.orig": "ℹ️ {n} paquet(s) proviennent d'une source externe à Debian : c'est normal si vous avez installé un logiciel téléchargé sur Internet (navigateur, éditeur…). Suivez les conseils ci-dessus pour garder votre système propre."
+  "c2.xu.orig": "ℹ️ {n} paquet(s) proviennent d'une source externe à Debian : c'est normal si vous avez installé un logiciel téléchargé sur Internet (navigateur, éditeur…). Suivez les conseils ci-dessus pour garder votre système propre.",
+  "a4.fw.ok": "✅ Micro-logiciels réseau (firmware) : toutes vos cartes réseau et sans-fil ont démarré sans fichier manquant.",
+  "a4.fw.verdict": "Micro-logiciel réseau manquant (Wi-Fi / Bluetooth)",
+  "a4.fw.nff_warn": "   ⚠️ Le catalogue « non-free-firmware » n'est pas activé dans vos sources : il est indispensable sous Debian pour installer ces fichiers matériels.",
+  "a4.fw.alerte": "🧩 Micro-logiciel réseau manquant ({fichiers})\n   Pourquoi c'est important : un « firmware » est la petite notice interne dont une carte Wi-Fi ou Bluetooth a besoin pour fonctionner. Sans elle, la carte reste muette ou instable.{nff}",
+  "a4.fw.xu": "🛠️ Comment réparer cela : ouvrez un terminal (Ctrl+Alt+T) et tapez « sudo apt update && sudo apt install {paquets} », puis redémarrez l'ordinateur.",
+  "a5.pilote": "⚙️ Pilote graphique actif : {pil}",
+  "a5.pilote_aucun": "aucun pilote matériel détecté",
+  "a5.sess.wayland": "🪟 Mode d'affichage : Wayland (le mode moderne de Debian, fluide et sécurisé ; si un ancien logiciel de partage d'écran bloque, vous pouvez choisir « GNOME sur Xorg » via la roue dentée à l'écran de connexion).",
+  "a5.sess.x11": "🪟 Mode d'affichage : X11 / Xorg (le mode classique, très compatible avec tous les logiciels et anciens pilotes).",
+  "a5.sess.autre": "🪟 Mode d'affichage : session console ou non graphique.",
+  "a5.rend.ok": "🚀 Accélération matérielle : active ({rend}) — votre carte graphique dessine l'écran directement.",
+  "a5.rend.sw": "🐌 Accélération matérielle inactive : mode secours logiciel ({rend}) — c'est le processeur qui dessine l'écran, ce qui ralentit les vidéos et fait chauffer l'ordinateur.",
+  "a5.verdict.sw": "Accélération graphique désactivée (mode secours)",
+  "a5.xu.sw": "⚠️ Votre écran tourne en mode de secours logiciel : vérifiez que le pilote graphique et les micro-logiciels (« firmware-amd-graphics », « firmware-misc-nonfree » ou pilote NVIDIA) sont bien installés.",
+  "a5.verdict.fw": "Micro-logiciel graphique manquant",
+  "a5.fw.alerte": "🧩 Micro-logiciel graphique manquant ({det})\n   Pourquoi c'est important : sans ce fichier interne, la carte graphique fonctionne au ralenti ou sans accélération vidéo.",
+  "a5.fw.xu": "🛠️ Comment réparer cela : installez le paquet correspondant (« sudo apt install firmware-amd-graphics » pour AMD ou « sudo apt install firmware-misc-nonfree » pour Intel/NVIDIA), puis redémarrez."
 }

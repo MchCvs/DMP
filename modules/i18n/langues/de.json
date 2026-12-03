@@ -1345,5 +1345,22 @@
   "c2.orig.ext": "\n   📦 {n} Paket(e) aus einem externen Katalog:\n      • {liste}",
   "c2.orig.loc": "\n   📥 {n} Paket(e) manuell installiert oder veraltet (außerhalb des Katalogs):\n      • {liste}",
   "c2.orig.conseil": "\n   🛠️ So beheben Sie das behutsam:\n   1) Geben Sie „apt list '?obsolete'“ im Terminal ein, um die vollständige Liste der Pakete außerhalb des Katalogs zu sehen (ändert nichts).\n   2) Behalten Sie bekannte Programme (Browser, Editor, DMP…); entfernen Sie nur unnötige Reste mit „sudo apt purge PAKETNAME“.\n   3) Sichern Sie vor einem großen Debian-Versionssprung (z. B. von Debian 12 auf 13) Ihre persönlichen Dateien auf einer externen Festplatte und deinstallieren Sie diese externen Programme vorübergehend.\n      Warum: Jedes externe Programm ist für eine bestimmte Debian-Version gebaut; bleibt es beim Upgrade installiert, kann es den Austausch wichtiger Systemteile blockieren. Danach installieren Sie einfach die passende Version neu.",
-  "c2.xu.orig": "ℹ️ {n} Paket(e) stammen aus einer Quelle außerhalb von Debian: Das ist normal, wenn Sie ein Programm aus dem Internet installiert haben (Browser, Editor…). Folgen Sie den Tipps oben, um Ihr System sauber zu halten."
+  "c2.xu.orig": "ℹ️ {n} Paket(e) stammen aus einer Quelle außerhalb von Debian: Das ist normal, wenn Sie ein Programm aus dem Internet installiert haben (Browser, Editor…). Folgen Sie den Tipps oben, um Ihr System sauber zu halten.",
+  "a4.fw.ok": "✅ Netzwerk-Firmware: Alle Ihre Netzwerk- und Funkkarten sind ohne fehlende Dateien gestartet.",
+  "a4.fw.verdict": "Fehlende Netzwerk-Firmware (WLAN / Bluetooth)",
+  "a4.fw.nff_warn": "   ⚠️ Der Katalog „non-free-firmware“ ist in Ihren Quellen nicht aktiviert: Er wird unter Debian benötigt, um diese Hardware-Dateien zu installieren.",
+  "a4.fw.alerte": "🧩 Fehlende Netzwerk-Firmware ({fichiers})\n   Warum das wichtig ist: Eine „Firmware“ ist die kleine interne Anleitung, die ein WLAN- oder Bluetooth-Chip zum Arbeiten braucht. Ohne sie bleibt die Karte stumm oder instabil.{nff}",
+  "a4.fw.xu": "🛠️ So beheben Sie das: Öffnen Sie ein Terminal (Strg+Alt+T) und geben Sie „sudo apt update && sudo apt install {paquets}“ ein, danach starten Sie den Computer neu.",
+  "a5.pilote": "⚙️ Aktiver Grafiktreiber: {pil}",
+  "a5.pilote_aucun": "kein Hardware-Treiber erkannt",
+  "a5.sess.wayland": "🪟 Anzeigemodus: Wayland (Debians moderner Modus, flüssig und sicher; falls eine ältere Bildschirmfreigabe hakt, können Sie am Anmeldebildschirm über das Zahnrad „GNOME unter Xorg“ wählen).",
+  "a5.sess.x11": "🪟 Anzeigemodus: X11 / Xorg (klassischer Modus, sehr kompatibel mit allen Programmen und älteren Treibern).",
+  "a5.sess.autre": "🪟 Anzeigemodus: Konsolen- oder nicht-grafische Sitzung.",
+  "a5.rend.ok": "🚀 Hardware-Beschleunigung: aktiv ({rend}) — Ihre Grafikkarte zeichnet den Bildschirm direkt.",
+  "a5.rend.sw": "🐌 Hardware-Beschleunigung inaktiv: Software-Notmodus ({rend}) — der Prozessor berechnet das Bild, was Videos verlangsamt und den PC erwärmt.",
+  "a5.verdict.sw": "Grafikbeschleunigung deaktiviert (Notmodus)",
+  "a5.xu.sw": "⚠️ Ihr Bildschirm läuft im Software-Notmodus: Prüfen Sie, ob Grafiktreiber und Firmware („firmware-amd-graphics“, „firmware-misc-nonfree“ oder NVIDIA-Treiber) installiert sind.",
+  "a5.verdict.fw": "Fehlende Grafik-Firmware",
+  "a5.fw.alerte": "🧩 Fehlende Grafik-Firmware ({det})\n   Warum das wichtig ist: Ohne diese interne Datei arbeitet die Grafikkarte langsam oder ohne Videobeschleunigung.",
+  "a5.fw.xu": "🛠️ So beheben Sie das: Installieren Sie das passende Paket („sudo apt install firmware-amd-graphics“ für AMD oder „sudo apt install firmware-misc-nonfree“ für Intel/NVIDIA) und starten Sie neu."
 }

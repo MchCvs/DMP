@@ -1345,5 +1345,22 @@
   "c2.orig.ext": "\n   📦 {n} package(s) from an external catalog:\n      • {liste}",
   "c2.orig.loc": "\n   📥 {n} package(s) installed manually or old (outside catalog):\n      • {liste}",
   "c2.orig.conseil": "\n   🛠️ How to fix this gently:\n   1) Type “apt list '?obsolete'” in a terminal to see the full list of packages outside the catalog (changes nothing).\n   2) Keep your known apps (browser, editor, DMP…); only remove useless leftovers with “sudo apt purge PACKAGE_NAME”.\n   3) Before upgrading to a new major Debian release (for example from Debian 12 to 13), back up your personal files to an external drive and temporarily uninstall these external apps.\n      Why: each external app is built for a specific Debian release; leaving it installed during the upgrade can block the replacement of core system parts. Once the new release is installed, simply reinstall the version made for it.",
-  "c2.xu.orig": "ℹ️ {n} package(s) come from a source outside Debian: this is normal if you installed software downloaded from the Internet (browser, editor…). Follow the advice above to keep your system clean."
+  "c2.xu.orig": "ℹ️ {n} package(s) come from a source outside Debian: this is normal if you installed software downloaded from the Internet (browser, editor…). Follow the advice above to keep your system clean.",
+  "a4.fw.ok": "✅ Network firmware: all your network and wireless cards started with no missing files.",
+  "a4.fw.verdict": "Missing network firmware (Wi-Fi / Bluetooth)",
+  "a4.fw.nff_warn": "   ⚠️ The “non-free-firmware” catalog is not enabled in your sources: it is required on Debian to install these hardware files.",
+  "a4.fw.alerte": "🧩 Missing network firmware ({fichiers})\n   Why this matters: a “firmware” is the small internal guide a Wi-Fi or Bluetooth chip needs to work. Without it, the card stays silent or unstable.{nff}",
+  "a4.fw.xu": "🛠️ How to fix this: open a terminal (Ctrl+Alt+T) and type “sudo apt update && sudo apt install {paquets}”, then restart your computer.",
+  "a5.pilote": "⚙️ Active graphics driver: {pil}",
+  "a5.pilote_aucun": "no hardware driver detected",
+  "a5.sess.wayland": "🪟 Display mode: Wayland (Debian's modern mode, smooth and secure; if an older screen-sharing tool gets stuck, you can pick “GNOME on Xorg” via the gear icon on the login screen).",
+  "a5.sess.x11": "🪟 Display mode: X11 / Xorg (classic mode, broadly compatible with all apps and older drivers).",
+  "a5.sess.autre": "🪟 Display mode: console or non-graphical session.",
+  "a5.rend.ok": "🚀 Hardware acceleration: active ({rend}) — your graphics card draws the screen directly.",
+  "a5.rend.sw": "🐌 Hardware acceleration inactive: software fallback mode ({rend}) — the processor draws the screen, slowing down videos and warming up the computer.",
+  "a5.verdict.sw": "Graphics acceleration disabled (fallback mode)",
+  "a5.xu.sw": "⚠️ Your screen is running in software fallback mode: check that the graphics driver and firmware (“firmware-amd-graphics”, “firmware-misc-nonfree” or NVIDIA driver) are installed.",
+  "a5.verdict.fw": "Missing graphics firmware",
+  "a5.fw.alerte": "🧩 Missing graphics firmware ({det})\n   Why this matters: without this internal file, the graphics card runs slowly or without video acceleration.",
+  "a5.fw.xu": "🛠️ How to fix this: install the matching package (“sudo apt install firmware-amd-graphics” for AMD or “sudo apt install firmware-misc-nonfree” for Intel/NVIDIA), then reboot."
 }

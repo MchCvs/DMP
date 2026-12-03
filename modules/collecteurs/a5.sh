@@ -1,10 +1,10 @@
 #!/bin/bash
-source "$(dirname "$0")/lib.sh"
+source "$(dirname "$0")/lib.sh"; NL=$'\n'
 . "$(dirname "$0")/../i18n/langues.sh"
 G=$(LC_ALL=C lspci 2>/dev/null | grep -iE 'vga|3d|display' | cut -d: -f3- | xargs)
 if [ -z "$G" ]; then j "$(tr_cle a5.comp)" "$(tr_cle a5.no_o)" "$(tr_cle a5.no_r)" "lspci"; exit; fi
 case "$G" in *NVIDIA*|*Radeon\ RX*|*Radeon\ Pro*) GK=ded;; *) GK=int;; esac
-PIL=$(LC_ALL=C lspci -k 2>/dev/null | grep -iA3 -E "vga|3d|display" | grep "Kernel driver in use" | head -1)
+PIL=$(LC_ALL=C lspci -k 2>/dev/null | grep -iA3 -E "vga|3d|display" | awk -F: '/Kernel driver in use/{gsub(/^[ \t]+/,"",$2); print $2; exit}')
 Y=""
 case "$G" in
 *"HD Graphics 2500"*|*"HD Graphics 4000"*|*Ivy*) Y=2012;; *Haswell*|*"HD Graphics 4600"*) Y=2013;; *Broadwell*|*Skylake*) Y=2015;; *Kaby*|*Coffee*|*"UHD Graphics 6"*) Y=2017;; *Comet*|*"Ice Lake"*|*Tiger*|*"Iris Xe"*) Y=2020;; *Alder*|*Raptor*) Y=2022;; *Meteor*|*Arrow*|*Lunar*) Y=2024;;
@@ -25,8 +25,37 @@ if [ -n "$Y" ]; then
  case $AC in new) D=$(tr_cle a5.age.neuf);; mid) D=$(tr_cle a5.age.mid);; *) D=$(tr_cle a5.age.ancien);; esac
  AG=$(tr_cle a5.age d="$D" y="$Y" a="$A")
 fi
+
+SESS="${XDG_SESSION_TYPE:-}"
+[ -z "$SESS" ] && SESS=$(loginctl show-session "$(loginctl 2>/dev/null | awk 'NR==2{print $1}')" -p Type --value 2>/dev/null)
+case "${SESS,,}" in
+ wayland) SESS_TXT=$(tr_cle a5.sess.wayland);;
+ x11) SESS_TXT=$(tr_cle a5.sess.x11);;
+ *) SESS_TXT=$(tr_cle a5.sess.autre);;
+esac
+
+REND=$(glxinfo -B 2>/dev/null | awk -F: '/OpenGL renderer string/{gsub(/^[ \t]+/,"",$2); print $2; exit}')
+SW_REND=0; case "${REND,,}" in *llvmpipe*|*softpipe*|*swrast*) SW_REND=1;; esac
+
+GPU_FW=$(journalctl -k -b --no-pager -o cat 2>/dev/null | grep -E "firmware: failed to load|Direct firmware load for" | grep -iE "amdgpu|i915|radeon|nvidia|nouveau" | head -3 | tr '\n' ' ')
 X=$(tr_cle a5.suffit xu="$XU" ag="$AG")
 O=$(tr_cle a5.observations g="$G" k="$K")
+O="$O${NL}${NL}$(tr_cle a5.pilote pil="${PIL:-$(tr_cle a5.pilote_aucun)}")${NL}$SESS_TXT"
+
 if [ -n "$PIL" ]; then NV=0; else NV=2; fi
+if [ "$SW_REND" -eq 1 ]; then
+  [ "$NV" -lt 1 ] && NV=1
+  R=$(tr_cle a5.verdict.sw); O="$O${NL}$(tr_cle a5.rend.sw rend="$REND")"; X="$X${NL}${NL}$(tr_cle a5.xu.sw)"
+elif [ -n "$REND" ]; then
+  O="$O${NL}$(tr_cle a5.rend.ok rend="$REND")"
+fi
+
+if [ -n "$GPU_FW" ]; then
+  [ "$NV" -lt 1 ] && NV=1
+  R=$(tr_cle a5.verdict.fw)
+  O="$O${NL}${NL}$(tr_cle a5.fw.alerte det="$GPU_FW")"
+  X="$X${NL}${NL}$(tr_cle a5.fw.xu)"
+fi
+
 export NV X
-j "$(tr_cle a5.comp)" "$O" "$R" "lspci"
+j "$(tr_cle a5.comp)" "$O" "$R" "lspci, journalctl -k"
