@@ -813,7 +813,7 @@
   "c1.type.ord": "🔵 ordinaire",
   "c1.ligne": "   • {nom} : {ancien} → {nouveau} ({type})",
   "c1.ok": "✅ Aucune mise à jour en attente : tous vos logiciels sont à la dernière version connue.\n   Pourquoi : aucune faille déjà corrigée n'est laissée ouverte.",
-  "c1.liste": "📦 {n} mise(s) à jour en attente, dont {secu} de sécurité.\n\nListe (les plus importantes d'abord, 15 maximum) :\n{liste}\n\n🔴 Sécurité : corrige une faille connue, qu'un pirate peut utiliser tant qu'elle n'est pas installée.\n🔵 Ordinaire : corrige un défaut ou apporte une amélioration, moins urgent.\n   Lecture d'une ligne : nom du logiciel : version actuelle → version disponible.",
+  "c1.liste": "📦 {n} mise(s) à jour en attente, dont {secu} de sécurité.\n\nListe (les plus importantes d'abord, 15 maximum — format : logiciel, version actuelle → nouvelle version) :\n{liste}\n\n🔴 Sécurité : corrige une faille connue, qu'un pirate peut utiliser tant qu'elle n'est pas installée.\n🔵 Ordinaire : corrige un défaut ou apporte une amélioration, moins urgent.",
   "c1.verif": "🕒 Dernière vérification des nouveautés : il y a {jours} jour(s).\n   Pourquoi : cette liste n'est fiable que si elle est récente. Au-delà de 7 jours, lancez d'abord « sudo apt update ».",
   "c1.verif.alerte": "",
   "c1.mode_emploi": "🛠️ Comment installer (à taper dans un terminal)\n   1) sudo apt update : met à jour la liste des nouveautés (n'installe rien).\n   2) sudo apt upgrade : installe les mises à jour. Debian demande votre accord avant d'installer ou de supprimer quoi que ce soit.\n   Pourquoi en deux temps : on regarde d'abord ce qui existe, puis on décide d'installer.",

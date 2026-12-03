@@ -813,7 +813,7 @@
   "c1.type.ord": "🔵 ordinary",
   "c1.ligne": "   • {nom}: {ancien} → {nouveau} ({type})",
   "c1.ok": "✅ No update pending: all your software is at the latest known version.\n   Why: no already-fixed flaw is left open.",
-  "c1.liste": "📦 {n} update(s) pending, including {secu} security.\n\nList (most important first, 15 maximum):\n{liste}\n\n🔴 Security: fixes a known flaw that an attacker can use until it is installed.\n🔵 Ordinary: fixes a defect or brings an improvement, less urgent.\n   Reading a line: software name: current version → available version.",
+  "c1.liste": "📦 {n} update(s) pending, including {secu} security.\n\nList (most important first, 15 maximum — format: software, current version → new version):\n{liste}\n\n🔴 Security: fixes a known flaw that an attacker can use until it is installed.\n🔵 Ordinary: fixes a defect or brings an improvement, less urgent.",
   "c1.verif": "🕒 Last check for news: {jours} day(s) ago.\n   Why: this list is only reliable if it is recent. Beyond 7 days, run “sudo apt update” first.",
   "c1.verif.alerte": "",
   "c1.mode_emploi": "🛠️ How to install (type in a terminal)\n   1) sudo apt update: refreshes the list of news (installs nothing).\n   2) sudo apt upgrade: installs the updates. Debian asks your agreement before installing or removing anything.\n   Why in two steps: first we look at what exists, then we decide whether to install.",

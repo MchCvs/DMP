@@ -813,7 +813,7 @@
   "c1.type.ord": "🔵 gewöhnlich",
   "c1.ligne": "   • {nom}: {ancien} → {nouveau} ({type})",
   "c1.ok": "✅ Kein Update ausstehend: Alle Ihre Programme sind auf der neuesten bekannten Version.\n   Warum: Keine bereits behobene Lücke bleibt offen.",
-  "c1.liste": "📦 {n} Update(s) ausstehend, davon {secu} Sicherheitsupdate(s).\n\nListe (die wichtigsten zuerst, höchstens 15):\n{liste}\n\n🔴 Sicherheit: behebt eine bekannte Lücke, die ein Angreifer ausnutzen kann, solange sie nicht installiert ist.\n🔵 Gewöhnlich: behebt einen Fehler oder bringt eine Verbesserung, weniger dringend.\n   Lesen einer Zeile: Programmname: aktuelle Version → verfügbare Version.",
+  "c1.liste": "📦 {n} Update(s) ausstehend, davon {secu} Sicherheitsupdate(s).\n\nListe (die wichtigsten zuerst, höchstens 15 — Format: Programm, aktuelle Version → neue Version):\n{liste}\n\n🔴 Sicherheit: behebt eine bekannte Lücke, die ein Angreifer ausnutzen kann, solange sie nicht installiert ist.\n🔵 Gewöhnlich: behebt einen Fehler oder bringt eine Verbesserung, weniger dringend.",
   "c1.verif": "🕒 Letzte Prüfung der Neuigkeiten: vor {jours} Tag(en).\n   Warum: Diese Liste ist nur zuverlässig, wenn sie aktuell ist. Nach mehr als 7 Tagen führen Sie zuerst „sudo apt update“ aus.",
   "c1.verif.alerte": "",
   "c1.mode_emploi": "🛠️ So installieren Sie (im Terminal eingeben)\n   1) sudo apt update: aktualisiert die Liste der Neuigkeiten (installiert nichts).\n   2) sudo apt upgrade: installiert die Updates. Debian fragt Sie um Erlaubnis, bevor es etwas installiert oder entfernt.\n   Warum in zwei Schritten: Zuerst sehen wir nach, was es gibt, dann entscheiden wir, ob wir installieren.",
