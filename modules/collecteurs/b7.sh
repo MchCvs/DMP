@@ -49,7 +49,7 @@ for line in sys.stdin:
     u, pid, pp, cpu, rss, stat, comm = parts
     comm = comm.strip()
     if pid == "2" or pp == "2" or comm in ("ps", "python3") and pid == str(os.getpid()): continue
-    if pid in skip and pid not in dmp: continue
+    if pid in skip: continue
     c = full_name(pid, comm)
     if c not in agg:
         agg[c] = [0, 0.0, 0, u]
@@ -117,8 +117,9 @@ if ! echo "$TOP" | grep -q "^DMP (serveur)|" && echo "$AGG" | grep -q "^DMP (ser
 TC=$(awk '{printf "   • %s : %s %%\n",$2,$1}' /tmp/b7_cpunow)
 [ -z "$TC" ] && TC=$(tr_cle b7.tc.aucun)
 TM=$(echo "$TOP" | head -1 | cut -d'|' -f4); TMP=$(awk -v k=${TM:-0} -v t=$MT 'BEGIN{printf "%d",k*100/t}'); TCP=$(echo "$AGG" | sort -t'|' -k3 -nr | head -1 | cut -d'|' -f3); TCP=${TCP%.*}
+NCORES=$(nproc 2>/dev/null || echo 2); LOAD1=$(awk '{printf "%d", $1*100/'$NCORES'}' /proc/loadavg 2>/dev/null || echo 0)
 if [ "$TMP" -ge 40 ]; then RL=mem
-elif [ "${TCP:-0}" -ge 80 ]; then RL=cpu
+elif [ "${TCP:-0}" -ge 80 ] && [ "${LOAD1:-0}" -ge 70 ]; then RL=cpu
 elif [ "$ZO" -gt 5 ]; then RL=zomb
 else RL=ok; fi
 O=$(tr_cle b7.intro all="$ALL" kt="$KT" mine="$MINE" me="$ME" sys="$SYS" np="$NP" zo="$ZO" tc="$TC" liste="$LIST")
