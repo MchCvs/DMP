@@ -1339,5 +1339,11 @@
   "b8.err.xu_warn": "ℹ️ {n} petite(s) alerte(s) technique(s) notée(s) à l'allumage : vérifiez simplement que votre écran, votre son, votre internet et vos prises USB fonctionnent. Si tout marche, il n'y a rien à faire.",
   "b8.err.xu_benign": "ℹ️ {n} message(s) technique(s) bénin(s) relevé(s) au démarrage (carte mère ou ouverture du bureau) : c'est très courant sur les ordinateurs récents et sans aucun danger.",
   "b8.err.cat.gnome": "🪟 Ouverture du bureau graphique (GNOME)",
-  "b8.err.exp.gnome": "le bureau a lancé deux fois un petit utilitaire à l'ouverture de session ; le doublon s'est fermé tout seul. C'est normal et sans conséquence."
+  "b8.err.exp.gnome": "le bureau a lancé deux fois un petit utilitaire à l'ouverture de session ; le doublon s'est fermé tout seul. C'est normal et sans conséquence.",
+  "c2.orig.ok": "🛡️ Fiabilité des paquets : 100 % de vos logiciels viennent de la bibliothèque officielle de Debian. Ils sont testés ensemble et reçoivent leurs mises à jour de sécurité automatiquement.",
+  "c2.orig.intro": "🛡️ Origine et fiabilité de vos paquets\n   Pourquoi vérifier cela : Debian garantit la stabilité et la sécurité des logiciels pris dans sa bibliothèque officielle. Les logiciels ajoutés depuis l'extérieur restent souvent utiles, mais ont deux conséquences possibles :\n   • Ils ne reçoivent pas toujours leurs correctifs de sécurité automatiquement.\n   • Lors d'une future grande mise à niveau de Debian, un paquet externe peut bloquer l'installation.",
+  "c2.orig.ext": "   • 📦 {n} paquet(s) issu(s) d'un catalogue externe : {liste}",
+  "c2.orig.loc": "   • 📥 {n} paquet(s) installé(s) à la main ou ancien(s) (hors catalogue) : {liste}",
+  "c2.orig.conseil": "   🛠️ Comment rattraper cela en douceur :\n   1) Tapez « apt list '?obsolete' » dans un terminal pour voir la liste complète des paquets hors catalogue (ne modifie rien).\n   2) Gardez vos logiciels connus (navigateur, éditeur, DMP…) ; supprimez seulement les vieux restes inutiles avec « sudo apt purge NOM_DU_PAQUET ».\n   3) Avant de changer de version majeure de Debian, désactivez temporairement les catalogues externes dans /etc/apt/sources.list.d/.",
+  "c2.xu.orig": "ℹ️ {n} paquet(s) proviennent d'une source externe à Debian : c'est normal si vous avez installé un logiciel téléchargé sur Internet (navigateur, éditeur…). Suivez les conseils ci-dessus pour garder votre système propre."
 }

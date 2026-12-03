@@ -1339,5 +1339,11 @@
   "b8.err.xu_warn": "ℹ️ {n} kleiner(e) technischer Hinweis(e) beim Einschalten vermerkt: Prüfen Sie einfach, ob Bildschirm, Ton, Internet und USB funktionieren. Wenn alles läuft, müssen Sie nichts tun.",
   "b8.err.xu_benign": "ℹ️ {n} harmlose technische Meldung(en) beim Start vermerkt (Hauptplatine oder Desktop-Sitzung): Das ist auf modernen PCs sehr häufig und völlig ungefährlich.",
   "b8.err.cat.gnome": "🪟 Start der grafischen Oberfläche (GNOME)",
-  "b8.err.exp.gnome": "die Oberfläche hat beim Anmelden ein kleines Hilfsprogramm doppelt gestartet; das Duplikat hat sich selbst beendet. Das ist normal und harmlos."
+  "b8.err.exp.gnome": "die Oberfläche hat beim Anmelden ein kleines Hilfsprogramm doppelt gestartet; das Duplikat hat sich selbst beendet. Das ist normal und harmlos.",
+  "c2.orig.ok": "🛡️ Zuverlässigkeit der Pakete: 100 % Ihrer Programme stammen aus der offiziellen Debian-Bibliothek. Alle Pakete sind aufeinander abgestimmt und erhalten Sicherheitsupdates automatisch.",
+  "c2.orig.intro": "🛡️ Herkunft und Zuverlässigkeit Ihrer Pakete\n   Warum das prüfen: Debian garantiert Stabilität und Sicherheit für Programme aus seiner offiziellen Bibliothek. Von außen hinzugefügte Programme sind oft nützlich, haben aber zwei mögliche Folgen:\n   • Sie erhalten Sicherheitskorrekturen nicht immer automatisch.\n   • Bei einem künftigen großen Debian-Upgrade kann ein externes Paket die Aktualisierung blockieren.",
+  "c2.orig.ext": "   • 📦 {n} Paket(e) aus einem externen Katalog: {liste}",
+  "c2.orig.loc": "   • 📥 {n} Paket(e) manuell installiert oder veraltet (außerhalb des Katalogs): {liste}",
+  "c2.orig.conseil": "   🛠️ So beheben Sie das behutsam:\n   1) Geben Sie „apt list '?obsolete'“ im Terminal ein, um die vollständige Liste der Pakete außerhalb des Katalogs zu sehen (ändert nichts).\n   2) Behalten Sie bekannte Programme (Browser, Editor, DMP…); entfernen Sie nur unnötige Reste mit „sudo apt purge PAKETNAME“.\n   3) Deaktivieren Sie vor einem großen Debian-Versionssprung vorübergehend externe Kataloge in /etc/apt/sources.list.d/.",
+  "c2.xu.orig": "ℹ️ {n} Paket(e) stammen aus einer Quelle außerhalb von Debian: Das ist normal, wenn Sie ein Programm aus dem Internet installiert haben (Browser, Editor…). Folgen Sie den Tipps oben, um Ihr System sauber zu halten."
 }
