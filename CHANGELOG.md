@@ -4,6 +4,12 @@ Toutes les évolutions importantes de Debian Maintenance Professional.
 
 ---
 
+## Version 1.10.0 - 3 décembre 2026
+
+- Diagnostic système et sécurité : détection en lecture seule des dépôts tiers à risque (FrankenDebian) dans C1, carnet de santé du démarrage dans B8 (`journalctl -p 3 -b`) et analyse de l'origine des paquets hors catalogue dans C2
+- Aide matérielle anti-galère : détection des firmwares réseau et graphiques manquants (A4, A5), mode d'affichage Wayland/X11 et accélération matérielle (`llvmpipe`), vérification des droits `sudo` (C4) et conseil ZRAM sur les machines ayant ≤ 8 Go de mémoire (A2)
+- Confidentialité et ergonomie : mode anonymisation dans E4 Rapport (copie presse-papiers et export PDF), bouton manuel de vérification des mises à jour dans Aide et accélération globale des collecteurs (cache mémoire i18n et listes APT/dpkg)
+
 ## Version 1.9.0 - 2 décembre 2026
 
 - Sécurité (B9) : détection dynamique du Secure Boot et d'IOMMU, dédoublonnage des ports en écoute

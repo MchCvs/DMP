@@ -1,3 +1,16 @@
+dmp (1.10.0-1) unstable; urgency=medium
+
+  * Détection en lecture seule des dépôts tiers à risque (FrankenDebian) dans C1.
+  * Carnet de santé du démarrage dans B8 (analyse pédagogique de journalctl -p 3 -b).
+  * Analyse de l'origine et de la fiabilité des paquets hors catalogue dans C2.
+  * Diagnostic matériel anti-galère : firmwares réseau/graphiques manquants (A4, A5),
+    mode Wayland/X11 et accélération matérielle, droits sudo (C4) et ZRAM (A2).
+  * Mode anonymisation dans E4 Rapport (copie presse-papiers et export PDF).
+  * Accélération globale (cache mémoire i18n et listes APT/dpkg) et bouton manuel
+    de vérification des mises à jour sur la page Aide.
+
+ -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Thu, 03 Dec 2026 18:20:00 +0400
+
 dmp (1.9.0-1) unstable; urgency=medium
 
   * Détection dynamique du Secure Boot et d'IOMMU via /sys/firmware/efi/efivars.
