@@ -66,8 +66,8 @@ class DMPHandler(SimpleHTTPRequestHandler):
                 pass
             def tup(v): return tuple(int(x) for x in re.findall(r"\d+", v)[:3])
             try:
-                base_api = "https://" + "://github.com"
-                rel_page = "https://" + "://github.com"
+                base_api = "https://api.github.com/repos/MchCvs/DMP"
+                rel_page = "https://github.com/MchCvs/DMP/releases"
                 tag, html_url, deb_url = "", rel_page, ""
                 try:
                     req = urllib.request.Request(base_api + "/releases/latest", headers={"User-Agent": "DMP-UpdateCheck"})
