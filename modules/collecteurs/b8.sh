@@ -110,7 +110,6 @@ if [ "$ERR_DISK" -eq 1 ]; then
   [ "$NV" -lt 2 ] && NV=2
   R=$(tr_cle b8.verdict.err_disk); X="$X${NL}${NL}$(tr_cle b8.err.xu_disk)"
 elif [ "$ERR_NON_BENIGN" -eq 1 ]; then
-  [ "$NV" -lt 1 ] && NV=1
   X="$X${NL}${NL}$(tr_cle b8.err.xu_warn n="$ERR_CNT")"
 elif [ "$ERR_CNT" -gt 0 ]; then
   X="$X${NL}${NL}$(tr_cle b8.err.xu_benign n="$ERR_CNT")"
