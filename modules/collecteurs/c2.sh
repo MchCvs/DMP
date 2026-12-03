@@ -7,12 +7,13 @@ NI=$(echo "$TBL" | grep -c .); TOT=$(format_nombre "$(echo "$TBL" | awk -F'\t' '
 MAN=$(apt-mark showmanual | wc -l); HOLD=$(apt-mark showhold | wc -l); BRK=$(dpkg --audit 2>/dev/null | grep -c .); RC=$(dpkg -l | grep -c '^rc')
 AUTO=$((NI-MAN))
 BIG=$(echo "$TBL" | sort -t$'\t' -k2 -nr | head -10 | awk -F'\t' '{printf "%d\t%s\t%.0f\t%s\n",NR,$3,$2/1024,$4}')
+AUD_LIST=$(dpkg --audit 2>/dev/null); MAN_LIST=$(apt-mark showmanual 2>/dev/null); AUTO_LIST=$(apt-mark showauto 2>/dev/null)
 BIG2=""
 while IFS=$'\t' read -r i nom mo sum; do
   [ -z "$nom" ] && continue
   role=$(vrole "$nom" "$sum")
   U=$(tr_cle "c2.pkg.$nom"); [ "$U" = "c2.pkg.$nom" ] && U=$(tr_cle c2.conduite.inconnu) && K=c2.conduite.inconnu || K=""
-  if dpkg --audit 2>/dev/null | grep -q "$nom"; then K=c2.conduite.casse; elif apt-mark showmanual | grep -qx "$nom"; then K=c2.conduite.volontaire; elif apt-mark showauto | grep -qx "$nom"; then K=c2.conduite.auto; else K=c2.conduite.mal_installe; fi
+  if echo "$AUD_LIST" | grep -q "$nom"; then K=c2.conduite.casse; elif echo "$MAN_LIST" | grep -qx "$nom"; then K=c2.conduite.volontaire; elif echo "$AUTO_LIST" | grep -qx "$nom"; then K=c2.conduite.auto; else K=c2.conduite.mal_installe; fi
   [ "$U" = "$(tr_cle c2.conduite.inconnu)" ] && U=$(tr_cle c2.conduite.inconnu)
   VL=$(vline pkg "$nom"); [ -n "$VL" ] && VL="${NL}   $VL" || VL=""
   BIG2="$BIG2${NL}$(tr_cle c2.big.ligne i="$i" nom="$nom" mo="$mo" role="$role")${NL}   $U${NL}   $(tr_cle $K | sed "s/NOM/$nom/g")${VL}${NL}"

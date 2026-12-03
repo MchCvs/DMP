@@ -58,15 +58,16 @@ su_cle(){ case "$1" in
  systemd*|libc6*|apt|dpkg|bash|coreutils|sudo|initramfs-tools*|xserver*|network-manager*|tzdata|ca-certificates|keyboard-configuration|console-setup*|ufw) echo essentiel;;
  *) case "$2" in required|important) echo essentiel;; *) echo inconnu;; esac;;
 esac; }
+AUD_LIST=$(dpkg --audit 2>/dev/null); MAN_LIST=$(apt-mark showmanual 2>/dev/null); AUTO_LIST=$(apt-mark showauto 2>/dev/null)
 TOP=""; i=0
 while IFS=$'\t' read -r sz p sec pri; do [ -z "$p" ] && continue; i=$((i+1)); sec=${sec##*/}
  c=$(pk "$p"); [ -z "$c" ] && c=$(secteur "$sec")
  if [ "$(tr_cle "c2.pkg.$p")" != "c2.pkg.$p" ]; then R=$(tr_cle "c2.pkg.$p"); elif [ -n "$(pk "$p")" ]; then R=$(tr_cle "d2.pkg.$c"); else R=$(tr_cle "d2.sec.$c" cat="$sec"); fi
  S=$(su_cle "$p" "$pri")
- if dpkg --audit 2>/dev/null | grep -q "$p"; then K=c2.conduite.casse; elif apt-mark showmanual | grep -qx "$p"; then K=c2.conduite.volontaire; elif apt-mark showauto | grep -qx "$p"; then K=c2.conduite.auto; elif dpkg -s "$p" >/dev/null 2>&1; then K=c2.conduite.mal_installe; else K=c2.conduite.inconnu; fi
+ if echo "$AUD_LIST" | grep -q "$p"; then K=c2.conduite.casse; elif echo "$MAN_LIST" | grep -qx "$p"; then K=c2.conduite.volontaire; elif echo "$AUTO_LIST" | grep -qx "$p"; then K=c2.conduite.auto; elif dpkg -s "$p" >/dev/null 2>&1; then K=c2.conduite.mal_installe; else K=c2.conduite.inconnu; fi
   CD=$(tr_cle $K | sed "s/NOM/$p/g")
   TOP="$TOP${NL}$(tr_cle d2.top.ligne i="$i" nom="$p" mo="$((sz/1024))" role="$R" peut="$(tr_cle "d2.su.$S")")${NL}   $CD${NL}"
-done < <(dpkg-query -Wf '${Installed-Size}\t${Package}\t${Section}\t${Priority}\n' $(apt-mark showmanual) 2>/dev/null | sort -nr | head -12)
+done < <(dpkg-query -Wf '${Installed-Size}\t${Package}\t${Section}\t${Priority}\n' $MAN_LIST 2>/dev/null | sort -nr | head -12)
 O=$(tr_cle d2.observations top="$TOP")
 export X=$(tr_cle d2.x)
 export NV=3

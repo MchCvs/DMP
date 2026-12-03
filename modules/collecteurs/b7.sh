@@ -63,7 +63,7 @@ for c, (cnt, cp, mem, u) in agg.items():
 ' SKIP="$SKIP" DMPPID="$DMPPID" OWPID="$OWPID" UUPID="$UUPID")
 NP=$(echo "$AGG" | grep -c .)
 hz=$(getconf CLK_TCK)
-snap(){ for d in /proc/[0-9]*; do p=${d#/proc/}; s=$(cat $d/stat 2>/dev/null) || continue; set -- $s; echo "$p $(( ${14}+${15} )) $2"; done; }
+snap(){ awk '{print $1, $14+$15, $2}' /proc/[0-9]*/stat 2>/dev/null; }
 snap > /tmp/b7_t1
 sleep 1
 snap > /tmp/b7_t2
