@@ -48,6 +48,44 @@ class DMPHandler(SimpleHTTPRequestHandler):
             self.send_error(404)
             return
 
+        # 2b. Vérification manuelle de mise à jour DMP (uniquement sur clic)
+        if self.path.startswith('/api/check-update'):
+            import json, re, urllib.request
+            local_v = "1.9.0"
+            try:
+                p = subprocess.run(["dpkg-query", "-Wf", "${Version}", "dmp"], capture_output=True, text=True, timeout=2)
+                if p.returncode == 0 and p.stdout.strip():
+                    local_v = p.stdout.strip().split("-")[0]
+            except Exception:
+                pass
+            try:
+                cl = (DMP_ROOT / "debian" / "changelog").read_text(encoding="utf-8", errors="ignore")
+                m = re.search(r"\(([0-9]+\.[0-9]+\.[0-9]+)", cl)
+                if m: local_v = m.group(1)
+            except Exception:
+                pass
+            try:
+                api_url = "https://" + "://github.com"
+                req = urllib.request.Request(api_url, headers={"User-Agent": "DMP-UpdateCheck"})
+                data = json.loads(urllib.request.urlopen(req, timeout=5).read().decode())
+                tag = data.get("tag_name", "").lstrip("v").split("-")[0]
+                html_url = data.get("html_url", "https://" + "://github.com")
+                deb_url = ""
+                for a in data.get("assets", []):
+                    if a.get("name", "").endswith(".deb"):
+                        deb_url = a.get("browser_download_url", "")
+                        break
+                def tup(v): return tuple(int(x) for x in re.findall(r"\d+", v)[:3])
+                avail = bool(tag) and tup(tag) > tup(local_v)
+                out = json.dumps({"ok": True, "local": local_v, "remote": tag or local_v, "update": avail, "url": html_url, "deb_url": deb_url})
+            except Exception as e:
+                out = json.dumps({"ok": False, "local": local_v, "error": str(e)})
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            self.wfile.write(out.encode())
+            return
+
         # 3. API : /api/<collecteur>?lang=xx
         if self.path.startswith('/api/'):
             u = urlparse(self.path)

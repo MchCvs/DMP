@@ -19,6 +19,7 @@ nav{background:#34495e;padding:10px 20px}nav a{color:white;margin:0 10px;text-de
 <div class=block><h2 data-i18n="page.comprendre"></h2><p data-i18n="aide.comp"></p></div>
 <div class=block><h2 data-i18n="page.voit"></h2><div id=tab></div></div>
 <div class=block><h2 data-i18n="page.veut"></h2><div id=res></div></div>
+<div class=block><h2 data-i18n="aide.maj.titre"></h2><p data-i18n="aide.maj.desc"></p><button id="btn-maj" class="btn" style="border:none;cursor:pointer;font-size:15px" data-i18n="aide.maj.btn"></button><div id="maj-res" style="margin-top:12px;line-height:1.7;white-space:pre-line"></div></div>
 <div class=nav-section><a href=menu.html class=btn data-i18n="page.retour"></a></div></div>
 <script>
 const T=k=>(window.DMP_I18N&&window.DMP_I18N[k])||k;
@@ -30,7 +31,9 @@ KS.forEach(k=>{const p=document.createElement('a');p.style.color='#3498db';p.hre
 const EXTRA=[['d1.html','page.nom.d1','/api/d1'],['d2.html','page.nom.d2','/api/d2'],['d3.html','page.nom.d3','/api/d3'],['e1-analyse.html','page.nom.e1','/api/e1'],['e2-resume.html','page.nom.e2','/api/e2'],['e5-graphiques.html','page.nom.e5','/api/e5'],['f3-f4.html','page.nom.f3-f4','/api/f3'],['f3-f4.html','page.nom.f3-f4','/api/f4']];
 EXTRA.forEach(([h,nk,api])=>{const p=document.createElement('a');p.style.color='#3498db';p.href=h;p.textContent=api.replace('/api/','').toUpperCase();const a=document.createElement('a');a.style.color='#3498db';a.href=api;a.textContent=api;row([p,T(nk).replace(/^[A-Z0-9-]+\s+/,''),a])});
 document.getElementById('tab').appendChild(t);
-document.getElementById('res').textContent=T('aide.res')};
+document.getElementById('res').textContent=T('aide.res');
+const btnMaj=document.getElementById('btn-maj'),majRes=document.getElementById('maj-res');
+btnMaj.onclick=async()=>{btnMaj.disabled=true;majRes.textContent=T('aide.maj.encours');try{const r=await(await fetch('/api/check-update')).json();if(!r.ok){majRes.textContent=T('aide.maj.err').replace('{v}',r.local||'?');}else if(r.update){majRes.innerHTML='';const p=document.createElement('div');p.textContent=T('aide.maj.dispo').replace('{local}',r.local).replace('{remote}',r.remote);majRes.appendChild(p);const a=document.createElement('a');a.href=r.deb_url||r.url;a.target='_blank';a.rel='noopener';a.className='btn';a.style.cssText='display:inline-block;margin-top:10px;background:#27ae60';a.textContent=T('aide.maj.dl').replace('{remote}',r.remote);majRes.appendChild(a);}else{majRes.textContent=T('aide.maj.ok').replace('{local}',r.local);}}catch(e){majRes.textContent=T('aide.maj.err').replace('{v}','?');}btnMaj.disabled=false;};};
 const demarre=()=>{if(window.DMP_I18N&&Object.keys(window.DMP_I18N).length>1000)run();else document.addEventListener('dmp-i18n-prete',run,{once:true});};
 demarre();
 </script><script src="page-i18n.js"></script>

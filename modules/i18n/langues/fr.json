@@ -1368,5 +1368,13 @@
   "c4.sudo.xu": "🛠️ Comment activer sudo en 3 étapes simples :\n   1) Ouvrez un terminal (Ctrl+Alt+T) et tapez « su - » (entrez le mot de passe administrateur défini à l'installation).\n   2) Tapez « usermod -aG sudo {user} » puis « exit ».\n   3) Fermez votre session Debian et reconnectez-vous : la commande « sudo » fonctionnera.",
   "a2.zram.ok": "🗜️ Mémoire compressée (ZRAM) : activée — Debian compresse automatiquement les données peu utilisées pour gagner de la place en mémoire vive.",
   "a2.zram.conseil": "🗜️ Mémoire compressée (ZRAM) : non activée (votre ordinateur dispose de {t} Go de mémoire vive).\n   Astuce utile : sur un ordinateur ayant 8 Go de mémoire ou moins, activer « ZRAM » permet à Debian de compresser une partie de la mémoire à la volée, évitant que l'écran ne se fige quand vous ouvrez plusieurs onglets.\n   Pour l'activer facilement : ouvrez un terminal (Ctrl+Alt+T) et tapez « sudo apt update && sudo apt install zram-tools », puis redémarrez.",
-  "a2.zram.non_requis": "🗜️ Mémoire compressée (ZRAM) : non activée — avec {t} Go de mémoire vive, votre ordinateur dispose déjà d'une réserve confortable sans compression."
+  "a2.zram.non_requis": "🗜️ Mémoire compressée (ZRAM) : non activée — avec {t} Go de mémoire vive, votre ordinateur dispose déjà d'une réserve confortable sans compression.",
+  "aide.maj.titre": "🔄 Mises à jour de DMP",
+  "aide.maj.desc": "Par respect pour votre vie privée, DMP ne se connecte jamais tout seul à Internet. Cliquez ci-dessous pour vérifier si une nouvelle version du paquet Debian est disponible sur GitHub.",
+  "aide.maj.btn": "Vérifier si une nouvelle version est disponible",
+  "aide.maj.encours": "⏳ Vérification auprès de GitHub en cours…",
+  "aide.maj.ok": "✅ Votre version de DMP (v{local}) est à jour : aucune version plus récente n'est publiée pour le moment.",
+  "aide.maj.dispo": "🆕 Une nouvelle version de DMP est disponible : v{remote} (vous utilisez actuellement la v{local}).\n   Comment l'installer : téléchargez le nouveau fichier .deb avec le bouton ci-dessous, puis ouvrez un terminal dans le dossier Téléchargements et tapez « sudo apt install ./dmp_*.deb ».",
+  "aide.maj.dl": "Télécharger DMP v{remote} (.deb)",
+  "aide.maj.err": "⚠️ Impossible de joindre GitHub pour vérifier les mises à jour (vous utilisez la v{v}). Vérifiez votre connexion Internet."
 }

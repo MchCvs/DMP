@@ -1368,5 +1368,13 @@
   "c4.sudo.xu": "🛠️ How to enable sudo in 3 simple steps:\n   1) Open a terminal (Ctrl+Alt+T) and type “su -” (enter the administrator password set during installation).\n   2) Type “usermod -aG sudo {user}” then “exit”.\n   3) Log out of your Debian session and log back in: “sudo” will now work.",
   "a2.zram.ok": "🗜️ Compressed memory (ZRAM): active — Debian automatically compresses idle data to free up space in RAM.",
   "a2.zram.conseil": "🗜️ Compressed memory (ZRAM): not active (your computer has {t} GB of RAM).\n   Helpful tip: on a computer with 8 GB of RAM or less, enabling “ZRAM” lets Debian compress part of memory on the fly, preventing freezes when opening several browser tabs.\n   To enable it easily: open a terminal (Ctrl+Alt+T) and type “sudo apt update && sudo apt install zram-tools”, then restart.",
-  "a2.zram.non_requis": "🗜️ Compressed memory (ZRAM): not active — with {t} GB of RAM, your computer already has plenty of headroom without compression."
+  "a2.zram.non_requis": "🗜️ Compressed memory (ZRAM): not active — with {t} GB of RAM, your computer already has plenty of headroom without compression.",
+  "aide.maj.titre": "🔄 DMP updates",
+  "aide.maj.desc": "Out of respect for your privacy, DMP never connects to the Internet on its own. Click below to check whether a newer Debian package release is available on GitHub.",
+  "aide.maj.btn": "Check if a new version is available",
+  "aide.maj.encours": "⏳ Checking GitHub for updates…",
+  "aide.maj.ok": "✅ Your DMP version (v{local}) is up to date: no newer release has been published yet.",
+  "aide.maj.dispo": "🆕 A new version of DMP is available: v{remote} (you are currently running v{local}).\n   How to install it: download the new .deb file using the button below, then open a terminal in your Downloads folder and run “sudo apt install ./dmp_*.deb”.",
+  "aide.maj.dl": "Download DMP v{remote} (.deb)",
+  "aide.maj.err": "⚠️ Could not reach GitHub to check for updates (you are running v{v}). Please check your Internet connection."
 }
