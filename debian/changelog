@@ -1,10 +1,6 @@
-dmp (1.12.1-1) unstable; urgency=medium
+dmp (1.12.2-1) unstable; urgency=high
 
-  * Ergonomie : encadrement de toutes les commandes shell avec bouton Copier et rappel Ctrl+Alt+T (4 langues).
-  * C7 : verdict dynamique listant précisément les groupes matériels manquants.
-  * C8/C9 : détection des paquets Multi-Arch (:amd64 / :arm64) dans dpkg -l.
-  * C11 : explication pédagogique claire de la température du capteur interne du processeur.
-  * D1/F1-1 : ajout des libellés d1.nom.c5..c12 et suppression des doubles icônes de statut.
+  * Correctif critique : restauration du serveur web embarqué web/server/dmp_simple.py dans le paquet Debian.
 
- -- Thierry <thierry@debian-atelier>  Fri, 04 Dec 2026 09:00:00 +0100
+ -- Thierry <thierry@debian-atelier>  Fri, 04 Dec 2026 09:56:00 +0100
 
