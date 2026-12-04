@@ -3,7 +3,7 @@
 # Serveur HTTP simple pour DMP : pages, API et dictionnaires de langue.
 
 import os
-import json as _json
+import json as _json, sqlite3
 import subprocess
 import time as _time
 _CACHE={}
@@ -22,7 +22,36 @@ DMP_ROOT = Path(__file__).resolve().parents[2]
 LANGUES_OK = [l['code'] for l in _json.loads((DMP_ROOT / 'modules/i18n/langues.json').read_text(encoding='utf-8'))['langues']] if (DMP_ROOT / 'modules/i18n/langues.json').exists() else ['fr']
 
 
+
+DB_PATH = Path.home() / '.local' / 'share' / 'dmp' / 'dmp-history.db'
+def _db_get(k):
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(DB_PATH) as c:
+        c.execute('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, updated INTEGER)')
+        r = c.execute('SELECT v FROM kv WHERE k=?', (k,)).fetchone()
+        return r[0] if r else None
+
+def _db_set(k, v):
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(DB_PATH) as c:
+        c.execute('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, updated INTEGER)')
+        c.execute('REPLACE INTO kv (k, v, updated) VALUES (?, ?, ?)', (k, v, int(time.time())))
+
 class DMPHandler(SimpleHTTPRequestHandler):
+    def do_POST(self):
+        if self.path.startswith('/api/storage'):
+            ln = int(self.headers.get('Content-Length', 0))
+            body = json.loads(self.rfile.read(ln).decode() or '{}') if ln > 0 else {}
+            k, v = body.get('key', ''), body.get('value', '')
+            if k in ('dmp-ctrl', 'dmp-hist') and isinstance(v, str) and len(v) < 200000:
+                _db_set(k, v)
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            self.wfile.write(b'{"ok":true}')
+            return
+        self.send_error(404)
+
     def do_GET(self):
         # 1. Dictionnaires de langue
         if self.path.split('?')[0] == '/i18n/langues.json':
@@ -51,7 +80,7 @@ class DMPHandler(SimpleHTTPRequestHandler):
         # 2b. Vérification manuelle de mise à jour DMP (uniquement sur clic)
         if self.path.startswith('/api/check-update'):
             import json, re, urllib.request, urllib.error
-            local_v = "1.12.3"
+            local_v = "1.13.0"
             try:
                 p = subprocess.run(["dpkg-query", "-Wf", "${Version}", "dmp"], capture_output=True, text=True, timeout=2)
                 if p.returncode == 0 and p.stdout.strip():
@@ -93,6 +122,15 @@ class DMPHandler(SimpleHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json')
             self.end_headers()
             self.wfile.write(out.encode())
+            return
+
+        if self.path.startswith('/api/storage'):
+            k = parse_qs(urlparse(self.path).query).get('key', [''])[0]
+            val = _db_get(k) if k in ('dmp-ctrl', 'dmp-hist') else None
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            self.wfile.write(json.dumps({'ok': True, 'value': val}).encode())
             return
 
         # 3. API : /api/<collecteur>?lang=xx

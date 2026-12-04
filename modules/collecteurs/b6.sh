@@ -53,6 +53,17 @@ T=$((NF+NUF))
 if [ $T -eq 0 ]; then TL=0; elif [ $T -le 2 ]; then TL=1; else TL=2; fi
 O=$(tr_cle b6.intro run="$RUN" ena="$ENA" t="$T" im="$IM")
 [ $T -gt 0 ] && O="$O${NL}${NL}🚨 $(tr_cle b6.detail_titre)${NL}$FI"
+JERR_RAW=$(journalctl -p 3 -b --no-pager -o cat 2>/dev/null | grep -Ev '^Failed to start app-gnome-.*\.scope' | grep .)
+JERR_CNT=$(printf '%s
+' "$JERR_RAW" | grep -c .)
+JERR_TOP=$(printf '%s
+' "$JERR_RAW" | tail -n 5 | cut -c1-130 | sed 's/^/   • /')
+if [ "${JERR_CNT:-0}" -eq 0 ]; then
+ JBLOC=$(tr_cle b6.jerr.ok)
+else
+ JBLOC=$(tr_cle b6.jerr.ko n="$JERR_CNT" lignes="$JERR_TOP")
+fi
+O="$O${NL}${NL}$JBLOC"
 case $TL in
  0) R=$(tr_cle b6.verdict.0); X=$(tr_cle b6.xu.0);;
  1) R=$(tr_cle b6.un.titre_t t="$T"); X=$(tr_cle b6.un.texte);;

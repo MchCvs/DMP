@@ -54,5 +54,18 @@ else
   O="$O${NL}${NL}$(tr_cle a4.fw.ok)"
 fi
 
+VPNS=$(ip -o link show up 2>/dev/null | awk -F': ' '{print $2}' | cut -d@ -f1 | grep -E '^(wg|tun|tap|tailscale|nordlynx|proton|mullvad)' | tr '
+' ' ' | sed 's/ $//')
+BRS=$(ip -o link show up 2>/dev/null | awk -F': ' '{print $2}' | cut -d@ -f1 | grep -E '^(br|virbr|docker|podman|cni)' | tr '
+' ' ' | sed 's/ $//')
+NFT_OK=0; systemctl is-active --quiet nftables 2>/dev/null && NFT_OK=1
+if [ -n "$VPNS" ] || [ -n "$BRS" ] || [ "$NFT_OK" = "1" ]; then
+  NET_ADV=""
+  [ -n "$VPNS" ] && NET_ADV="$NET_ADV${NL}   • $(tr_cle a4.adv.vpn ifaces="$VPNS")"
+  [ -n "$BRS" ] && NET_ADV="$NET_ADV${NL}   • $(tr_cle a4.adv.bridge ifaces="$BRS")"
+  [ "$NFT_OK" = "1" ] && NET_ADV="$NET_ADV${NL}   • $(tr_cle a4.adv.nft)"
+  O="$O${NL}${NL}$(tr_cle a4.adv.titre)$NET_ADV"
+fi
+
 export NV X
 j "$(tr_cle a4.comprendre)" "$O" "$R" "ip route, ip addr, journalctl -k"

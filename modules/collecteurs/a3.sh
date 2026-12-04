@@ -14,6 +14,12 @@ done < <(lsblk -dnbo NAME,SIZE,ROTA,TYPE,MODEL)
 if [ $SG -ge 500 ]; then SL=3; elif [ $SG -ge 200 ]; then SL=2; else SL=1; fi
 case $SL in 3) SU=$(tr_cle a3.capacite.3);; 2) SU=$(tr_cle a3.capacite.2);; *) SU=$(tr_cle a3.capacite.0);; esac
 O=$(tr_cle a3.observations n="$N" d="$D" s="$(fmt_taille "$S")" p="$P" u="$(fmt_taille "$U")" a="$(fmt_taille "$A")")
+ADV_ST=""
+lsblk -rno TYPE,FSTYPE 2>/dev/null | grep -qiE "crypt|crypto_LUKS" && ADV_ST="${ADV_ST:+$ADV_ST, }LUKS (chiffrement)"
+lsblk -rno TYPE,FSTYPE 2>/dev/null | grep -qiE "lvm|LVM2_member" && ADV_ST="${ADV_ST:+$ADV_ST, }LVM"
+lsblk -rno TYPE,FSTYPE 2>/dev/null | grep -qiE "raid|linux_raid_member" && ADV_ST="${ADV_ST:+$ADV_ST, }RAID (mdadm)"
+lsblk -rno FSTYPE 2>/dev/null | grep -qi "btrfs" && ADV_ST="${ADV_ST:+$ADV_ST, }Btrfs"
+[ -n "$ADV_ST" ] && O="$O${NL}${NL}$(tr_cle a3.avance cfg="$ADV_ST")"
 R=$(tr_cle a3.verdict.0); [ $NP -ge 75 ] && R=$(tr_cle a3.verdict.1); [ $NP -ge 90 ] && R=$(tr_cle a3.verdict.2)
 if [ "$NP" -lt 50 ]; then DL=0; elif [ "$NP" -lt 85 ]; then DL=1; else DL=2; fi
 export NV=$DL
