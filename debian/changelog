@@ -1,3 +1,12 @@
+dmp (1.12.0-1) unstable; urgency=medium
+
+  * Nouveaux diagnostics pédagogiques Section C (C5 à C12) en 4 langues (FR/EN/DE/ES) :
+    - C5 Catalogues logiciels (APT), C6 Pilotes & Micro-logiciels, C7 Droits & Accès matériel,
+    - C8 Son & Multimédia, C9 Applications Universelles, C10 Heure/Langue/Clavier,
+    - C11 Énergie & Température, C12 Affichage & Écrans.
+
+ -- Thierry <thierry@debian-atelier>  Fri, 04 Dec 2026 07:35:00 +0100
+
 dmp (1.11.0-1) unstable; urgency=medium
 
   * Ajout complet de la langue espagnole (es) dans l'interface web, les collecteurs

@@ -51,7 +51,7 @@ class DMPHandler(SimpleHTTPRequestHandler):
         # 2b. Vérification manuelle de mise à jour DMP (uniquement sur clic)
         if self.path.startswith('/api/check-update'):
             import json, re, urllib.request, urllib.error
-            local_v = "1.11.0"
+            local_v = "1.12.0"
             try:
                 p = subprocess.run(["dpkg-query", "-Wf", "${Version}", "dmp"], capture_output=True, text=True, timeout=2)
                 if p.returncode == 0 and p.stdout.strip():

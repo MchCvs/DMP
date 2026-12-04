@@ -4,6 +4,18 @@ Toutes les évolutions importantes de Debian Maintenance Professional.
 
 ---
 
+## Version 1.12.0 - 4 décembre 2026
+
+- **8 nouveaux diagnostics pédagogiques (Section C — C5 à C12) en 4 langues (FR / EN / DE / ES) :**
+  - **C5 Catalogues logiciels (APT)** : cohérence des branches Debian, modernisation `.list` → `.sources`, clés GPG et espace `/boot`.
+  - **C6 Pilotes & Micro-logiciels** : matériel sans pilote (`lspci -k`), firmwares manquants (GPU, Wi-Fi, Bluetooth, audio), `non-free-firmware` et `dkms`.
+  - **C7 Droits & Accès matériel** : privilèges `sudo`, groupes USB/série (`dialout`, `plugdev`), imprimantes/scanners et virtualisation.
+  - **C8 Son & Multimédia** : moteur audio PipeWire/PulseAudio, sorties son, Bluetooth audio et codecs FFmpeg/GStreamer.
+  - **C9 Applications Universelles** : Flatpak, catalogue Flathub et bibliothèque FUSE (`libfuse2t64`) pour AppImage.
+  - **C10 Heure, Langue & Clavier** : synchronisation NTP, compatibilité horloge dual-boot Windows (UTC/locale), locale UTF-8 et disposition clavier.
+  - **C11 Énergie & Température** : capteurs thermiques CPU, profils d'énergie (`power-profiles-daemon` / `tlp`) et gouverneur de fréquence.
+  - **C12 Affichage & Écrans** : résolutions actives, détection fréquence bridée à 60 Hz et zoom du bureau.
+
 ## Version 1.11.0 - 4 décembre 2026
 
 - Internationalisation : ajout complet de l'espagnol (ES) comme 4e langue officielle dans l'interface web, les collecteurs et le sélecteur de langue (FR / EN / DE / ES)
