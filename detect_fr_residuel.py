@@ -11,8 +11,9 @@ def main():
     fr = json.loads((base / "fr.json").read_text(encoding="utf-8"))
     en = json.loads((base / "en.json").read_text(encoding="utf-8"))
     de = json.loads((base / "de.json").read_text(encoding="utf-8"))
+    es = json.loads((base / "es.json").read_text(encoding="utf-8"))
 
-    for loc, d in (("en", en), ("de", de)):
+    for loc, d in (("en", en), ("de", de), ("es", es)):
         print(f"\n{'='*60}")
         print(f"VALEURS NON TRADUITES DANS {loc.upper()}.JSON")
         print(f"{'='*60}")

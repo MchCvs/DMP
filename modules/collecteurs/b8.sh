@@ -49,7 +49,7 @@ if [ -n "$dev" ] && [ -r /sys/block/$dev/queue/rotational ]; then if [ "$(cat /s
 FWZ=0; [ "$firmware" = 0.0 ] && FWZ=1
 KP=$(format_nombre "$(awk -v k=$kernel -v i=$initrd 'BEGIN{printf "%.1f",k+i}')"); TT=${total%.*}
 BIGC=$(awk -v a=$firmware -v b=$loader -v c=$KP -v d=$userspace 'BEGIN{m=a;n="fw";if(b>m){m=b;n="loader"};if(c>m){m=c;n="kernel"};if(d>m){m=d;n="svc"};print n}')
-DB=$(uptime -s); if [ "${DMP_LANG:-fr}" = "fr" ] || [ "${DMP_LANG:-fr}" = "de" ]; then DB=$(echo "$DB" | sed -E "s|^([0-9]{4})-([0-9]{2})-([0-9]{2})|\3/\2/\1|"); fi
+DB=$(uptime -s); if [ "${DMP_LANG:-fr}" = "fr" ] || [ "${DMP_LANG:-fr}" = "de" ] || [ "${DMP_LANG:-fr}" = "es" ]; then DB=$(echo "$DB" | sed -E "s|^([0-9]{4})-([0-9]{2})-([0-9]{2})|\3/\2/\1|"); fi
 case "$DKC" in
  ssd) DK=$(tr_cle b8.dk.ssd);;
  hdd) DK=$(tr_cle b8.dk.hdd);;

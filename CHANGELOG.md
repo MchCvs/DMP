@@ -4,6 +4,10 @@ Toutes les évolutions importantes de Debian Maintenance Professional.
 
 ---
 
+## Version 1.11.0 - 4 décembre 2026
+
+- Internationalisation : ajout complet de l'espagnol (ES) comme 4e langue officielle dans l'interface web, les collecteurs et le sélecteur de langue (FR / EN / DE / ES)
+
 ## Version 1.10.0 - 3 décembre 2026
 
 - Diagnostic système et sécurité : détection en lecture seule des dépôts tiers à risque (FrankenDebian) dans C1, carnet de santé du démarrage dans B8 (`journalctl -p 3 -b`) et analyse de l'origine des paquets hors catalogue dans C2

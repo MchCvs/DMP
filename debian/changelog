@@ -1,3 +1,10 @@
+dmp (1.11.0-1) unstable; urgency=medium
+
+  * Ajout complet de la langue espagnole (es) dans l'interface web, les collecteurs
+    et le sélecteur de langue (1 378 clés traduites, 4 langues : FR, EN, DE, ES).
+
+ -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Fri, 04 Dec 2026 07:45:00 +0400
+
 dmp (1.10.0-1) unstable; urgency=medium
 
   * Détection en lecture seule des dépôts tiers à risque (FrankenDebian) dans C1.

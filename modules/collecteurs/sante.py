@@ -1,6 +1,6 @@
 import sys,json,subprocess,os
 d=sys.argv[1]
-lg=sys.argv[2] if len(sys.argv)>2 and sys.argv[2] in ("fr","en","de") else "fr"
+lg=sys.argv[2] if len(sys.argv)>2 and sys.argv[2] in ("fr","en","de","es") else "fr"
 base=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","i18n","langues")
 def _charge(l):
     try:
@@ -29,7 +29,7 @@ if t is not None:
     L.append(tr("sante.temp",t=t,s=s))
 h=j.get("power_on_time",{}).get("hours")
 if h is not None:
-    yr_str = ("%.1f"%(h/8760)).replace(".", ",") if lg in ("fr", "de") else "%.1f"%(h/8760)
+    yr_str = ("%.1f"%(h/8760)).replace(".", ",") if lg in ("fr", "de", "es") else "%.1f"%(h/8760)
     L.append(tr("sante.hours",h=h,days=h//24,years=yr_str))
 n=j.get("nvme_smart_health_information_log")
 if n:

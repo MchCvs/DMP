@@ -11,7 +11,7 @@ if [ -n "$XA" ]; then
  XU=$(tr_cle a6.xu.age y="$yr" an="$AN")
 else XU=$(tr_cle a6.xu.sans_age); fi
 X=$(tr_cle a6.suffit xu="$XU")
-Y_FMT="$Y"; if { [ "${DMP_LANG:-fr}" = "fr" ] || [ "${DMP_LANG:-fr}" = "de" ]; } && [[ "$Y" =~ ^[0-9]{2}/[0-9]{2}/[0-9]{4}$ ]]; then Y_FMT=$(echo "$Y" | awk -F/ '{printf "%s/%s/%s",$2,$1,$3}'); fi
+Y_FMT="$Y"; if { [ "${DMP_LANG:-fr}" = "fr" ] || [ "${DMP_LANG:-fr}" = "de" ] || [ "${DMP_LANG:-fr}" = "es" ]; } && [[ "$Y" =~ ^[0-9]{2}/[0-9]{2}/[0-9]{4}$ ]]; then Y_FMT=$(echo "$Y" | awk -F/ '{printf "%s/%s/%s",$2,$1,$3}'); fi
 O=$(tr_cle a6.observations n="$N" v="$V" b="$B" y="$Y_FMT")
 R=$(tr_cle a6.verdict)
 export NV=0

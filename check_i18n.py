@@ -31,7 +31,7 @@ def resolve_paths(args):
     else:
         sys.exit("Usage : check_i18n.py [dir] | check_i18n.py fr.json en.json de.json")
     files = []
-    for loc in ("fr", "en", "de"):
+    for loc in ("fr", "en", "de", "es"):
         for name in (f"{loc}.json", f"{loc}.JSON"):
             cand = base / name
             if cand.exists():
@@ -46,15 +46,15 @@ def main():
     print("Fichiers analysés :")
     for p in paths:
         print(f"  • {p.resolve()}")
-    data = {loc: load(p) for loc, p in zip(("fr", "en", "de"), paths)}
-    fr, en, de = data["fr"], data["en"], data["de"]
+    data = {loc: load(p) for loc, p in zip(("fr", "en", "de", "es"), paths)}
+    fr, en, de, es = data["fr"], data["en"], data["de"], data["es"]
     ref = fr
     problems = 0
 
     print("\n" + "=" * 60)
     print("1) PARITÉ DES CLÉS (référence = fr)")
     print("=" * 60)
-    for name, d in [("en", en), ("de", de)]:
+    for name, d in [("en", en), ("de", de), ("es", es)]:
         miss = sorted(set(ref) - set(d))
         extra = sorted(set(d) - set(ref))
         print(f"\n--- {name} ---")
@@ -78,12 +78,12 @@ def main():
     print("=" * 60)
     ph_problems = 0
     for k in sorted(ref):
-        if k in en and k in de:
-            p = {n: set(PH.findall(d[k])) for n, d in (("fr", fr), ("en", en), ("de", de))}
-            if not (p["fr"] == p["en"] == p["de"]):
+        if k in en and k in de and k in es:
+            p = {n: set(PH.findall(d[k])) for n, d in (("fr", fr), ("en", en), ("de", de), ("es", es))}
+            if not (p["fr"] == p["en"] == p["de"] == p["es"]):
                 ph_problems += 1
                 print(f"⚠️  {k}")
-                for n in ("fr", "en", "de"):
+                for n in ("fr", "en", "de", "es"):
                     print(f"     {n}: {sorted(p[n])}")
     if not ph_problems:
         print("✅ aucun placeholder divergent")
@@ -94,11 +94,11 @@ def main():
     print("=" * 60)
     em_problems = 0
     for k in sorted(ref):
-        if k in en and k in de:
-            e = {n: set(EMOJI.findall(d[k])) for n, d in (("fr", fr), ("en", en), ("de", de))}
-            if not (e["fr"] == e["en"] == e["de"]):
+        if k in en and k in de and k in es:
+            e = {n: set(EMOJI.findall(d[k])) for n, d in (("fr", fr), ("en", en), ("de", de), ("es", es))}
+            if not (e["fr"] == e["en"] == e["de"] == e["es"]):
                 em_problems += 1
-                print(f"⚠️  {k}  fr={e['fr']} en={e['en']} de={e['de']}")
+                print(f"⚠️  {k}  fr={e['fr']} en={e['en']} de={e['de']} es={e['es']}")
     if not em_problems:
         print("✅ aucun emoji divergent")
     problems += em_problems
@@ -106,7 +106,7 @@ def main():
     print("\n" + "=" * 60)
     print("4) DOUBLONS (même texte, clés différentes)")
     print("=" * 60)
-    for name, d in (("fr", fr), ("en", en), ("de", de)):
+    for name, d in (("fr", fr), ("en", en), ("de", de), ("es", es)):
         seen = {}
         for k, v in d.items():
             if isinstance(v, str):

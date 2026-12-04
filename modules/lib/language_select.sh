@@ -30,6 +30,7 @@ echo
 echo "              🇫🇷  1 - Français"
 echo "              🇬🇧  2 - English"
 echo "              🇩🇪  3 - Deutsch"
+echo "              🇪🇸  4 - Español"
 echo
 echo "              0 - $MENU_BACK"
 echo
@@ -51,6 +52,10 @@ LANGUAGE="en"
 
 3)
 LANGUAGE="de"
+;;
+
+4)
+LANGUAGE="es"
 ;;
 
 *)

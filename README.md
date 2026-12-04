@@ -2,7 +2,7 @@
 
 DMP aide les utilisateurs de **Debian GNU/Linux**, même débutants, à comprendre, suivre et entretenir leur machine.
 
-Chaque page suit le même cycle : **observation → compréhension → explication → décision de l'utilisateur**. DMP observe et explique en langage simple, en **3 langues (français, anglais, allemand)**. Il ne modifie jamais le système de lui-même.
+Chaque page suit le même cycle : **observation → compréhension → explication → décision de l'utilisateur**. DMP observe et explique en langage simple, en **4 langues (français, anglais, allemand, espagnol)**. Il ne modifie jamais le système de lui-même.
 
 ## Aperçu
 
@@ -62,10 +62,10 @@ Ne supprimez pas le dossier `~/DMP`. Mise à jour : `cd ~/DMP && git pull && sys
 
 ### Méthode B : paquet Debian (.deb)
 
-Téléchargez `dmp_1.10.0-1_all.deb` depuis la [page des releases](https://github.com/MchCvs/DMP/releases/latest), puis :
+Téléchargez `dmp_1.11.0-1_all.deb` depuis la [page des releases](https://github.com/MchCvs/DMP/releases/latest), puis :
 
 ```
-sudo apt install ./dmp_1.10.0-1_all.deb
+sudo apt install ./dmp_1.11.0-1_all.deb
 systemctl --user enable --now dmp.service
 ```
 
