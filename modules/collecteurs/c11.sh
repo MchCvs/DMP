@@ -11,15 +11,25 @@ def run(cmd):
     except Exception:
         return ""
 
-temps = []
-for p in glob.glob("/sys/class/thermal/thermal_zone*/temp") + glob.glob("/sys/class/hwmon/hwmon*/temp*_input"):
+cpu_temps, all_temps = [], []
+for p in glob.glob("/sys/class/hwmon/hwmon*/temp*_input") + glob.glob("/sys/class/thermal/thermal_zone*/temp"):
     try:
         v = int(open(p).read().strip()) / 1000.0
-        if 15.0 <= v <= 125.0:
-            temps.append(round(v))
+        if not (15.0 <= v <= 125.0): continue
+        d = os.path.dirname(p)
+        base = os.path.basename(p).replace("_input", "")
+        nm = open(f"{d}/type").read().strip() if os.path.isfile(f"{d}/type") else (open(f"{d}/name").read().strip() if os.path.isfile(f"{d}/name") else "")
+        lb = open(f"{d}/{base}_label").read().strip() if os.path.isfile(f"{d}/{base}_label") else ""
+        raw_tag = f"{nm} {lb}".strip() or "CPU"
+        tag = "core" if "core " in raw_tag.lower() else ("pkg" if any(x in raw_tag.lower() for x in ("package", "pkg", "tctl", "tdie")) else "cpu")
+        item = (round(v), tag)
+        all_temps.append(item)
+        if any(k in nm.lower() for k in ("coretemp", "k10temp", "zenpower", "x86_pkg_temp", "cpu")):
+            cpu_temps.append(item)
     except Exception:
         pass
-max_temp = max(temps) if temps else 0
+pool = cpu_temps or all_temps
+max_temp, sensor = max(pool, key=lambda x: x[0]) if pool else (0, "")
 
 gov = "unknown"
 gp = "/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor"
@@ -41,6 +51,7 @@ if mgr == "none" and run(["systemctl", "is-active", "tlp.service"]) == "active":
 
 print(json.dumps({
     "max_temp": max_temp,
+    "sensor": sensor,
     "gov": gov,
     "mgr": mgr,
     "profile": profile
@@ -60,11 +71,11 @@ O="$(tr_cle c11.intro)${NL}${NL}"
 if [ "$MAX_TEMP" -eq 0 ]; then
   O="$O$(tr_cle c11.temp.nd)${NL}${NL}"
 elif [ "$MAX_TEMP" -ge 85 ]; then
-  O="$O$(tr_cle c11.temp.chaud t="$MAX_TEMP")${NL}${NL}"
+  O="$O$(tr_cle c11.temp.chaud t="$MAX_TEMP" s="$SENSOR")${NL}${NL}"
 elif [ "$MAX_TEMP" -ge 68 ]; then
-  O="$O$(tr_cle c11.temp.tiede t="$MAX_TEMP")${NL}${NL}"
+  O="$O$(tr_cle c11.temp.tiede t="$MAX_TEMP" s="$SENSOR")${NL}${NL}"
 else
-  O="$O$(tr_cle c11.temp.ok t="$MAX_TEMP")${NL}${NL}"
+  O="$O$(tr_cle c11.temp.ok t="$MAX_TEMP" s="$SENSOR")${NL}${NL}"
 fi
 
 case "$MGR" in

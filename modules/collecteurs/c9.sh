@@ -21,7 +21,7 @@ if fp_inst:
     fp_apps = len([l for l in apps.splitlines() if l.strip()])
 
 dpkg_l = run(["dpkg", "-l", "libfuse2", "libfuse2t64", "gnome-software-plugin-flatpak", "plasma-discover-backend-flatpak"])
-inst = {l.split()[1] for l in dpkg_l.splitlines() if l.startswith("ii ") and len(l.split()) > 1}
+inst = {l.split()[1].split(":")[0] for l in dpkg_l.splitlines() if l.startswith("ii ") and len(l.split()) > 1}
 
 fuse_ok = ("libfuse2" in inst) or ("libfuse2t64" in inst)
 gui_ok = ("gnome-software-plugin-flatpak" in inst) or ("plasma-discover-backend-flatpak" in inst)

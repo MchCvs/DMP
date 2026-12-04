@@ -80,6 +80,12 @@ else
   O="$O$(tr_cle c7.virt.ok)"
 fi
 
-case "$NV" in 2) R=$(tr_cle c7.verdict.2); X=$(tr_cle c7.xu.2);; 1) R=$(tr_cle c7.verdict.1); X=$(tr_cle c7.xu.1);; *) R=$(tr_cle c7.verdict.0); X=$(tr_cle c7.xu.0);; esac
+MISS_GRP=""
+[ "$IN_DIALOUT" -eq 0 ] && MISS_GRP="${MISS_GRP:+$MISS_GRP, }dialout"
+[ "$IN_PLUGDEV" -eq 0 ] && MISS_GRP="${MISS_GRP:+$MISS_GRP, }plugdev"
+[ "$IN_LPADMIN" -eq 0 ] && MISS_GRP="${MISS_GRP:+$MISS_GRP, }lpadmin"
+[ "$IN_SCANNER" -eq 0 ] && MISS_GRP="${MISS_GRP:+$MISS_GRP, }scanner"
+[ -n "$VIRT_MISSING" ] && MISS_GRP="${MISS_GRP:+$MISS_GRP, }$VIRT_MISSING"
+case "$NV" in 2) R=$(tr_cle c7.verdict.2); X=$(tr_cle c7.xu.2);; 1) R=$(tr_cle c7.verdict.1 miss="$MISS_GRP"); X=$(tr_cle c7.xu.1 miss="$MISS_GRP");; *) R=$(tr_cle c7.verdict.0); X=$(tr_cle c7.xu.0);; esac
 export NV X
 j "$(tr_cle c7.comp)" "$O" "$R" "$(tr_cle c7.cmd)"

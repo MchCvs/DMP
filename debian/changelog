@@ -1,91 +1,10 @@
-dmp (1.12.0-1) unstable; urgency=medium
+dmp (1.12.1-1) unstable; urgency=medium
 
-  * Nouveaux diagnostics pédagogiques Section C (C5 à C12) en 4 langues (FR/EN/DE/ES) :
-    - C5 Catalogues logiciels (APT), C6 Pilotes & Micro-logiciels, C7 Droits & Accès matériel,
-    - C8 Son & Multimédia, C9 Applications Universelles, C10 Heure/Langue/Clavier,
-    - C11 Énergie & Température, C12 Affichage & Écrans.
+  * Ergonomie : encadrement de toutes les commandes shell avec bouton Copier et rappel Ctrl+Alt+T (4 langues).
+  * C7 : verdict dynamique listant précisément les groupes matériels manquants.
+  * C8/C9 : détection des paquets Multi-Arch (:amd64 / :arm64) dans dpkg -l.
+  * C11 : explication pédagogique claire de la température du capteur interne du processeur.
+  * D1/F1-1 : ajout des libellés d1.nom.c5..c12 et suppression des doubles icônes de statut.
 
- -- Thierry <thierry@debian-atelier>  Fri, 04 Dec 2026 07:35:00 +0100
+ -- Thierry <thierry@debian-atelier>  Fri, 04 Dec 2026 09:00:00 +0100
 
-dmp (1.11.0-1) unstable; urgency=medium
-
-  * Ajout complet de la langue espagnole (es) dans l'interface web, les collecteurs
-    et le sélecteur de langue (1 378 clés traduites, 4 langues : FR, EN, DE, ES).
-
- -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Fri, 04 Dec 2026 07:45:00 +0400
-
-dmp (1.10.0-1) unstable; urgency=medium
-
-  * Détection en lecture seule des dépôts tiers à risque (FrankenDebian) dans C1.
-  * Carnet de santé du démarrage dans B8 (analyse pédagogique de journalctl -p 3 -b).
-  * Analyse de l'origine et de la fiabilité des paquets hors catalogue dans C2.
-  * Diagnostic matériel anti-galère : firmwares réseau/graphiques manquants (A4, A5),
-    mode Wayland/X11 et accélération matérielle, droits sudo (C4) et ZRAM (A2).
-  * Mode anonymisation dans E4 Rapport (copie presse-papiers et export PDF).
-  * Accélération globale (cache mémoire i18n et listes APT/dpkg) et bouton manuel
-    de vérification des mises à jour sur la page Aide.
-
- -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Thu, 03 Dec 2026 18:20:00 +0400
-
-dmp (1.9.0-1) unstable; urgency=medium
-
-  * Détection dynamique du Secure Boot et d'IOMMU via /sys/firmware/efi/efivars.
-  * Dédoublonnage des ports en écoute par numéro dans B9 Sécurité.
-  * Correction de la détection mémoire dans a2.sh, noms complets des processus
-    dans B7 et filtrage des avertissements sur les applications utilisateur (C2).
-  * Cohérence globale des 22 sujets, titres, fils d'Ariane et typographie
-    française (virgules décimales, dates, espaces avant unités).
-
- -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Wed, 02 Dec 2026 13:55:00 +0400
-
-dmp (1.8.8-1) unstable; urgency=medium
-
-  * Allemand : corrections de Michel appliquées (six phrases :
-    GRUB, service réseau au démarrage, page de démarrage, page de
-    sécurité).
-  * Suffixe « (DMP uniquement) » ajouté une seule fois, par lib.sh
-    (plus de doublon dans les infos techniques).
-
- -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Tue, 10 Nov 2026 13:33:40 +0400
-
-dmp (1.8.7-1) unstable; urgency=medium
-
-  * Traduction complète en français, anglais et allemand :
-    - textes des collecteurs, pages, menu et dictionnaires
-      (modules/i18n/langues/fr.json, en.json, de.json) ;
-    - sélecteur de langue unique : les drapeaux du menu ;
-    - relecture de l'allemand (corrections de Michel) ; six phrases
-      restent à traduire.
-  * Pages : fil d'Ariane, titres, liens et boutons traduits ;
-    bloc « DANGER » de la page de suppression.
-  * Niveaux et textes de E5 : phrase de bilan selon les couleurs.
-  * Commandes de suppression données avec sudo.
-  * Retrait des pages orphelines (historique.html, index.html).
-  * Serveur : les liens avec ?lang= fonctionnent.
-
- -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Sun, 08 Nov 2026 20:57:05 +0400
-
-dmp (1.8.6-1) unstable; urgency=medium
-
-  * Do not enable the user service for all users (it also started at the
-    login screen).
-
- -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Sun, 25 Oct 2026 09:52:47 +0400
-
-dmp (1.8.3-1) unstable; urgency=medium
-
-  * New upstream release 1.8.3.
-
- -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Sat, 24 Oct 2026 13:14:03 +0400
-
-dmp (1.8.2-1) unstable; urgency=medium
-
-  * Align packaging with upstream version 1.8.2.
-
- -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Sat, 24 Oct 2026 13:02:33 +0400
-
-dmp (1.7.0-1) unstable; urgency=medium
-
-  * Premier paquet de test.
-
- -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Sat, 24 Oct 2026 09:42:42 +0400

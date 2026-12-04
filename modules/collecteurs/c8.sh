@@ -29,7 +29,7 @@ for l in aplay.splitlines():
             cards.append(name[:45])
 
 dpkg_l = run(["dpkg", "-l", "libspa-0.2-bluetooth", "pulseaudio-module-bluetooth", "ffmpeg", "gstreamer1.0-libav", "gstreamer1.0-plugins-ugly"])
-inst = {l.split()[1] for l in dpkg_l.splitlines() if l.startswith("ii ") and len(l.split()) > 1}
+inst = {l.split()[1].split(":")[0] for l in dpkg_l.splitlines() if l.startswith("ii ") and len(l.split()) > 1}
 
 bt_ok = ("libspa-0.2-bluetooth" in inst) if engine == "pipewire" else ("pulseaudio-module-bluetooth" in inst)
 codecs_ok = ("ffmpeg" in inst) or ("gstreamer1.0-libav" in inst)
