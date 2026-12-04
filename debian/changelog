@@ -1,10 +1,6 @@
-dmp (1.13.0-1) unstable; urgency=medium
+dmp (1.13.1-1) unstable; urgency=medium
 
-  * Persistance SQLite (~/.local/share/dmp/dmp-history.db) pour l'historique F1-2 et la courbe F4.
-  * B6 : consultation et explication pédagogique des erreurs critiques depuis le démarrage (journalctl -p 3 -b).
-  * A3 : détection des configurations de stockage avancées (LUKS, LVM, RAID mdadm, Btrfs).
-  * A4 : détection des tunnels VPN, ponts réseau (bridge/docker) et pare-feu noyau nftables.
-  * C2 : nettoyage des guillemets autour des boîtes de commandes.
+  * Audit qualité : nettoyage complet des résidus, restauration du manuel dmp.1 et protection path-traversal HTTP.
 
- -- Thierry <thierry@debian-atelier>  Fri, 04 Dec 2026 10:55:00 +0100
+ -- Thierry <thierry@users.noreply.github.com>  Fri, 04 Dec 2026 11:15:00 +0100
 

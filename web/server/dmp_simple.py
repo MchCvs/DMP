@@ -80,7 +80,7 @@ class DMPHandler(SimpleHTTPRequestHandler):
         # 2b. Vérification manuelle de mise à jour DMP (uniquement sur clic)
         if self.path.startswith('/api/check-update'):
             import json, re, urllib.request, urllib.error
-            local_v = "1.13.0"
+            local_v = "1.13.1"
             try:
                 p = subprocess.run(["dpkg-query", "-Wf", "${Version}", "dmp"], capture_output=True, text=True, timeout=2)
                 if p.returncode == 0 and p.stdout.strip():
@@ -164,7 +164,9 @@ class DMPHandler(SimpleHTTPRequestHandler):
 
         # 5. Servir depuis web/html/
         try:
-            file_path = (DMP_ROOT / 'web' / 'html') / urlparse(self.path).path.lstrip('/')
+            base_html = (DMP_ROOT / 'web' / 'html').resolve()
+            file_path = (base_html / urlparse(self.path).path.lstrip('/')).resolve()
+            if not file_path.is_relative_to(base_html): self.send_error(403); return
             if file_path.is_file():
                 content = file_path.read_bytes()
                 self.send_response(200)
