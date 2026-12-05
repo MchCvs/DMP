@@ -29,4 +29,7 @@ for l in fr en de; do
 done
 python3 -c "import json,sys; d=json.load(open('$DMP_ROOT/modules/i18n/langues/en.json',encoding='utf-8')); sys.exit(1 if [k for k,v in d.items() if '\"' in v] else 0)" || { echo "❌ guillemets droits dans en.json"; ERR=1; }
 [ "$ERR" = 0 ] && echo "✅ Tous les contrôles sont passés" || echo "⚠️ Des contrôles ont échoué"
+for f in web/server/dmp_simple.py README.md CHANGELOG.md debian/dmp.1; do
+  [ -s "$f" ] || { echo "❌ Fichier vide détecté : $f"; exit 1; }
+done
 exit $ERR
