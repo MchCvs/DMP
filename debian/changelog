@@ -1,6 +1,8 @@
-dmp (1.13.1-1) unstable; urgency=medium
+dmp (1.14.0-1) unstable; urgency=medium
 
-  * Audit qualité : nettoyage complet des résidus, restauration du manuel dmp.1 et protection path-traversal HTTP.
+  * Nouveaute D4 Mise a niveau Debian : assistant pedagogique en 4 langues pour preparer un changement de grande version Debian.
+  * Historique F3-F4 : persistance SQLite fiable et bouton manuel pour enregistrer une mesure.
+  * Coherence materielle Bluetooth (C8) : verification physique de l'adaptateur avant d'afficher l'etat audio sans fil.
 
- -- Thierry <thierry@users.noreply.github.com>  Fri, 04 Dec 2026 11:15:00 +0100
+ -- Thierry <thierry@users.noreply.github.com>  Sat, 05 Dec 2026 18:05:00 +0100
 

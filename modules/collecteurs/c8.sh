@@ -3,7 +3,7 @@ source "$(dirname "$0")/lib.sh"; NL=$'\n'; export LC_ALL=C
 . "$(dirname "$0")/../i18n/langues.sh"
 
 DATA=$(python3 - << 'PY'
-import subprocess, json
+import subprocess, json, glob
 
 def run(cmd):
     try:
@@ -31,7 +31,9 @@ for l in aplay.splitlines():
 dpkg_l = run(["dpkg", "-l", "libspa-0.2-bluetooth", "pulseaudio-module-bluetooth", "ffmpeg", "gstreamer1.0-libav", "gstreamer1.0-plugins-ugly"])
 inst = {l.split()[1].split(":")[0] for l in dpkg_l.splitlines() if l.startswith("ii ") and len(l.split()) > 1}
 
-bt_ok = ("libspa-0.2-bluetooth" in inst) if engine == "pipewire" else ("pulseaudio-module-bluetooth" in inst)
+bt_hw = bool(glob.glob("/sys/class/bluetooth/*"))
+bt_pkg = ("libspa-0.2-bluetooth" in inst) if engine == "pipewire" else ("pulseaudio-module-bluetooth" in inst)
+bt_ok = 2 if not bt_hw else (1 if bt_pkg else 0)
 codecs_ok = ("ffmpeg" in inst) or ("gstreamer1.0-libav" in inst)
 
 print(json.dumps({
@@ -66,7 +68,7 @@ else
   O="$O$(tr_cle c8.cards.none)${NL}${NL}"
 fi
 
-[ "$BT_OK" -eq 1 ] && O="$O$(tr_cle c8.bt.ok)${NL}${NL}" || O="$O$(tr_cle c8.bt.manque)${NL}${NL}"
+if [ "$BT_OK" -eq 2 ]; then O="$O$(tr_cle c8.bt.absent)${NL}${NL}"; elif [ "$BT_OK" -eq 1 ]; then O="$O$(tr_cle c8.bt.ok)${NL}${NL}"; else O="$O$(tr_cle c8.bt.manque)${NL}${NL}"; fi
 [ "$CODECS_OK" -eq 1 ] && O="$O$(tr_cle c8.codecs.ok)" || O="$O$(tr_cle c8.codecs.manque)"
 
 case "$NV" in 2) R=$(tr_cle c8.verdict.2); X=$(tr_cle c8.xu.2);; 1) R=$(tr_cle c8.verdict.1); X=$(tr_cle c8.xu.1);; *) R=$(tr_cle c8.verdict.0); X=$(tr_cle c8.xu.0);; esac
