@@ -1,3 +1,9 @@
+dmp (1.14.1-1) unstable; urgency=medium
+
+  * Correctif empaquetage : inclusion complete du serveur web embarque dmp_simple.py (9056 octets).
+
+ -- Thierry <thierry@users.noreply.github.com>  Sat, 05 Dec 2026 18:15:00 +0100
+
 dmp (1.14.0-1) unstable; urgency=medium
 
   * Nouveaute D4 Mise a niveau Debian : assistant pedagogique en 4 langues pour preparer un changement de grande version Debian.
