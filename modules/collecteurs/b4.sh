@@ -37,6 +37,17 @@ while read -r s f t u a p tg; do s=$(fmt_taille "$s"); u=$(fmt_taille "$u"); a=$
  esac
  P="$P$(tr_cle b4.partition tg="$tg" s="$s" p="$p" u="$u" a="$a" fs="$FS" ro="$RO")${NL}"
 done < <(LC_ALL=C df -h --output=source,fstype,size,used,avail,pcent,target -x tmpfs -x devtmpfs -x squashfs -x efivarfs -x overlay | tail -n +2)
+TMP_INFO=$(LC_ALL=C df -h --output=fstype,size,used,avail,pcent /tmp 2>/dev/null | tail -n 1)
+TMP_FS=$(echo "$TMP_INFO" | awk '{print $1}')
+if [ "$TMP_FS" = "tmpfs" ]; then
+  TMP_S=$(fmt_taille "$(echo "$TMP_INFO" | awk '{print $2}')")
+  TMP_U=$(fmt_taille "$(echo "$TMP_INFO" | awk '{print $3}')")
+  TMP_A=$(fmt_taille "$(echo "$TMP_INFO" | awk '{print $4}')")
+  TMP_P=$(echo "$TMP_INFO" | awk '{print $5}')
+  TMP_N=${TMP_P%\%}
+  [ "${TMP_N:-0}" -gt "$W" ] && W=$TMP_N
+  O="$O${NL}${NL}$(tr_cle b4.tmpfs s="$TMP_S" u="$TMP_U" a="$TMP_A" p="$TMP_P")"
+fi
 if [ $W -ge 90 ]; then WL=2; elif [ $W -ge 75 ]; then WL=1; else WL=0; fi
 O=$(tr_cle b4.observations nd="$ND" d="$D" sa="$SA" p="$P")
 case $WL in

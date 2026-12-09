@@ -3,9 +3,9 @@
 # Serveur HTTP simple pour DMP : pages, API et dictionnaires de langue.
 
 import os
-import json as _json, sqlite3
+import json, json as _json, sqlite3
 import subprocess
-import time as _time
+import time, time as _time
 _CACHE={}
 def _cache_run(cmd, api_key, lang, script):
     key=(api_key, lang); now=_time.time()
@@ -44,6 +44,19 @@ class DMPHandler(SimpleHTTPRequestHandler):
             body = json.loads(self.rfile.read(ln).decode() or '{}') if ln > 0 else {}
             k, v = body.get('key', ''), body.get('value', '')
             if k in ('dmp-ctrl', 'dmp-hist') and isinstance(v, str) and len(v) < 200000:
+                if k == 'dmp-hist':
+                    try:
+                        prev_raw = _db_get('dmp-hist')
+                        prev = json.loads(prev_raw) if prev_raw else []
+                        inc = json.loads(v)
+                        if isinstance(prev, list) and isinstance(inc, list):
+                            merged = {x['t']: x for x in prev if isinstance(x, dict) and 't' in x}
+                            for x in inc:
+                                if isinstance(x, dict) and 't' in x:
+                                    merged[x['t']] = x
+                            v = json.dumps(sorted(merged.values(), key=lambda x: x['t'])[-40:])
+                    except Exception:
+                        pass
                 _db_set(k, v)
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
@@ -79,8 +92,8 @@ class DMPHandler(SimpleHTTPRequestHandler):
 
         # 2b. Vérification manuelle de mise à jour DMP (uniquement sur clic)
         if self.path.startswith('/api/check-update'):
-            import json, re, urllib.request, urllib.error
-            local_v = "1.14.1"
+            import re, urllib.request, urllib.error
+            local_v = "1.14.2"
             try:
                 p = subprocess.run(["dpkg-query", "-Wf", "${Version}", "dmp"], capture_output=True, text=True, timeout=2)
                 if p.returncode == 0 and p.stdout.strip():
@@ -129,6 +142,7 @@ class DMPHandler(SimpleHTTPRequestHandler):
             val = _db_get(k) if k in ('dmp-ctrl', 'dmp-hist') else None
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
+            self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
             self.end_headers()
             self.wfile.write(json.dumps({'ok': True, 'value': val}).encode())
             return

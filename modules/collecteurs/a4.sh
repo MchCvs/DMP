@@ -2,7 +2,33 @@
 source "$(dirname "$0")/lib.sh"; NL=$'\n'
 . "$(dirname "$0")/../i18n/langues.sh"
 F=$(ip route | awk '/default/{print $5;exit}')
-if [ -z "$F" ]; then export NV=2; j "$(tr_cle a4.comprendre)" "$(tr_cle a4.no_obs)" "$(tr_cle a4.no_verdict)" "ip route"; exit; fi
+if [ -z "$F" ]; then
+  NM_UNMAN=$(python3 -c '
+import subprocess, re
+try:
+    nm = subprocess.run(["systemctl", "is-active", "NetworkManager"], capture_output=True, text=True).stdout.strip()
+    if nm != "active":
+        print("")
+    else:
+        ifaces = []
+        with open("/etc/network/interfaces", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                s = line.strip()
+                if not s or s.startswith("#"): continue
+                m = re.match(r"^iface\s+([^\s]+)", s)
+                if m and m.group(1) != "lo":
+                    ifaces.append(m.group(1))
+        print(", ".join(dict.fromkeys(ifaces)))
+except Exception:
+    print("")
+' 2>/dev/null)
+  if [ -n "$NM_UNMAN" ]; then
+    export NV=2
+    j "$(tr_cle a4.comprendre)" "$(tr_cle a4.no_obs)${NL}${NL}$(tr_cle a4.nm_unmanaged ifaces="$NM_UNMAN")" "$(tr_cle a4.nm_unmanaged.verdict)" "ip route, NetworkManager"
+    exit
+  fi
+  export NV=2; j "$(tr_cle a4.comprendre)" "$(tr_cle a4.no_obs)" "$(tr_cle a4.no_verdict)" "ip route"; exit
+fi
 A=$(ip -4 -o addr show "$F" | awk '{print $4}' | head -1)
 WL=""; [ -d /sys/class/net/$F/wireless ] && WL=1
 if [ -n "$WL" ]; then K=$(tr_cle a4.type.wifi); XU=$(tr_cle a4.conseil.wifi)
@@ -67,5 +93,28 @@ if [ -n "$VPNS" ] || [ -n "$BRS" ] || [ "$NFT_OK" = "1" ]; then
   O="$O${NL}${NL}$(tr_cle a4.adv.titre)$NET_ADV"
 fi
 
+NM_UNMAN=$(python3 -c '
+import subprocess, re
+try:
+    nm = subprocess.run(["systemctl", "is-active", "NetworkManager"], capture_output=True, text=True).stdout.strip()
+    if nm != "active":
+        print("")
+    else:
+        ifaces = []
+        with open("/etc/network/interfaces", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                s = line.strip()
+                if not s or s.startswith("#"): continue
+                m = re.match(r"^iface\s+([^\s]+)", s)
+                if m and m.group(1) != "lo":
+                    ifaces.append(m.group(1))
+        print(", ".join(dict.fromkeys(ifaces)))
+except Exception:
+    print("")
+' 2>/dev/null)
+if [ -n "$NM_UNMAN" ]; then
+  [ "$NV" -lt 1 ] && NV=1
+  O="$O${NL}${NL}$(tr_cle a4.nm_unmanaged ifaces="$NM_UNMAN")"
+fi
 export NV X
 j "$(tr_cle a4.comprendre)" "$O" "$R" "ip route, ip addr, journalctl -k"

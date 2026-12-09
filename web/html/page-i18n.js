@@ -55,7 +55,7 @@
   function embellirCommandes(root) {
     var walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null, false);
     var nodes = [], n;
-    var re = /((?:sudo[ \t]+(?!actif\b|active\b|aktiv\b|activo\b)|systemctl[ \t]+|flatpak[ \t]+|\/sbin\/usermod[ \t]+|apt[ \t]+(?:update|install|upgrade|full-upgrade|autoremove|purge|remove|modernize-sources|search|show|list)[ \t]*)(?:[^\s:.;()«»“”„]+(?:[ \t]+(?!-\s|—|–|:)[^\s:.;()«»“”„]+)*))/g;
+    var re = /((?:sudo[ \t]+(?!actif\b|active\b|aktiv\b|activo\b)|systemctl[ \t]+|flatpak[ \t]+|\/sbin\/usermod[ \t]+|apt[ \t]+(?:update|install|upgrade|full-upgrade|autoremove|purge|remove|modernize-sources|search|show|list)[ \t]*)(?:(?:\$\([^)]+\)|[^\s:.;()«»“”„]+)(?:[ \t]+(?!-\s|—|–|:)(?:\$\([^)]+\)|[^\s:.;()«»“”„]+))*))/g;
     while ((n = walker.nextNode())) {
       var p = n.parentElement;
       if (!p || p.closest('.dmp-cmd-box,script,style,textarea,input,code,pre,button,a')) continue;

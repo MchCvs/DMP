@@ -1,3 +1,19 @@
+dmp (1.15.0-1) unstable; urgency=medium
+
+  * Entretien C3 : taille des journaux systemd et composants Flatpak
+    inutilises dans les 4 langues.
+  * Diagnostics debutants (A4 et B4) : detection interface non geree
+    par NetworkManager et surveillance de /tmp en RAM (tmpfs).
+  * Ergonomie commandes : support de $(...) dans page-i18n.js et
+    suppression des doublons Ctrl+Alt+T dans C3.
+  * Base SQLite (/api/storage) : correction des imports json et time,
+    fusion serveur dmp-hist et en-tete Cache-Control no-store.
+  * Historique F3-F4 : securisation du bouton manuel et comptage
+    apt/apt-get dans f4.sh.
+  * Tests CI : ajout du controle POST/GET /api/storage, D4 et langue es.
+
+ -- Thierry <thierry@users.noreply.github.com>  Wed, 09 Dec 2026 18:38:00 +0400
+
 dmp (1.14.1-1) unstable; urgency=medium
 
   * Correctif empaquetage : inclusion complete du serveur web embarque dmp_simple.py (9056 octets).
