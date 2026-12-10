@@ -1,5 +1,9 @@
 # Journal des modifications — DMP (Debian Maintenance Professionnel)
 
+## — 2026-12-10
+### Corrigé
+- **Sauvegardes (`F2`) :** prise en compte de l'historique local de Pika Backup (Flatpak et natif) lorsque le disque ou la clé USB externe est débranché, synchronisation de la date affichée avec le calcul du nombre de jours et mise à jour du libellé dans les **4 langues** (`FR`, `EN`, `DE`, `ES`).
+
 ## — 2026-12-09
 ### Ajouté
 - **Entretien système enrichi (`C3`) :** mesure de l'espace occupé par les journaux `systemd` (`journalctl --disk-usage` avec calcul de l'excédent récupérable au-delà de 100 Mo) et des composants Flatpak inutilisés (`flatpak uninstall --unused`), avec explications claires pour débutants dans les **4 langues** (`FR`, `EN`, `DE`, `ES`).

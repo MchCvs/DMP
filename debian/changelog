@@ -1,3 +1,11 @@
+dmp (1.16.1-1) unstable; urgency=medium
+
+  * Sauvegardes F2 : lecture de l'historique local de Pika Backup
+    (Flatpak et natif) et synchronisation de la date avec le calcul
+    d'anciennete meme lorsque le support USB est debranche.
+
+ -- Thierry <thierry@https://github.com>  Thu, 10 Dec 2026 18:45:00 +0400
+
 dmp (1.16.0-1) unstable; urgency=medium
 
   * Historique logiciel F4 : affichage de la date reelle, bilan des
