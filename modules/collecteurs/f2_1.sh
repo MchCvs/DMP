@@ -72,7 +72,7 @@ if [ -n "$LAST" ] && [ "$LASTSRC" != memo ]; then
 fi
 
 # 4. Calcul unique de l'ancienneté (BAGE) et détermination de l'état (ST)
-ENCOURS=""; pgrep -af "timeshift|rsync.*timeshift|pika-backup|borg" 2>/dev/null | grep -qv pgrep && ENCOURS=1
+ENCOURS=""; pgrep -af "timeshift.*--(create|backup|restore)|rsync.*timeshift|borg[[:space:]]+(create|prune|check|compact)|restic[[:space:]]+backup" 2>/dev/null | grep -qvE "pgrep|pika-backup-monitor|--gapplication-service" && ENCOURS=1
 
 BAGE=0
 if [ -n "$LAST" ]; then
