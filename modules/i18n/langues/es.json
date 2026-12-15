@@ -1605,5 +1605,21 @@
   "f4.role.bureautique": "paquete ofimático",
   "f4.role.imprimante": "impresión o escáner",
   "f4.role.securite": "seguridad y conexiones cifradas",
-  "f4.role.gestion": "gestor de aplicaciones"
+  "f4.role.gestion": "gestor de aplicaciones",
+  "menu.optimisation": "⚡ Optimización del inicio",
+  "page.titre.optimisation": "Optimización del inicio — DMP",
+  "opt.titre": "⚡ Optimización del inicio",
+  "opt.accueil_titre": "🤝 Acompañamiento paso a paso",
+  "opt.accueil_texte": "Así es como se comporta su equipo durante el arranque; veamos juntos la mejor manera de optimizarlo. Optimizar el inicio nunca es una urgencia: su ordenador funciona perfectamente tal como está. Revisaremos paso a paso, con palabras sencillas, si algunos ajustes seguros pueden darle mayor comodidad.",
+  "opt.etape1_titre": "1️⃣ Qué hace su ordenador al encenderse",
+  "opt.etape2_titre": "2️⃣ Opciones de mejora sin riesgo",
+  "opt.aucune_donnee": "Análisis de inicio pendiente.",
+  "opt.rien_a_optimiser": "Buenas noticias: no se detectaron servicios innecesarios que ralenticen el inicio.",
+  "opt.en_preparation": "El módulo de análisis detallado está listo para conectarse.",
+  "opt.btn_desactiver": "Desactivar al inicio",
+  "opt.btn_reactiver": "Reactivar al inicio",
+  "opt.etat_actif": "Activo al inicio",
+  "opt.etat_inactif": "Desactivado al inicio (restaurable)",
+  "opt.en_cours": "Aplicando...",
+  "opt.rappel_reactiver": "Si alguna vez lo necesita más adelante, recuerde reactivar este servicio (aquí o mediante este comando para escribir en una terminal):"
 }

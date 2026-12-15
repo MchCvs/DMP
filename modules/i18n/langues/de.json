@@ -1605,5 +1605,21 @@
   "f4.role.bureautique": "Bürosoftware-Paket",
   "f4.role.imprimante": "Drucker oder Scanner",
   "f4.role.securite": "Sicherheit und verschlüsselte Verbindungen",
-  "f4.role.gestion": "Anwendungsverwaltung"
+  "f4.role.gestion": "Anwendungsverwaltung",
+  "menu.optimisation": "⚡ Systemstart-Optimierung",
+  "page.titre.optimisation": "Systemstart-Optimierung — DMP",
+  "opt.titre": "⚡ Systemstart-Optimierung",
+  "opt.accueil_titre": "🤝 Schritt-für-Schritt-Begleitung",
+  "opt.accueil_texte": "So verhält sich Ihr Computer beim Systemstart – schauen wir uns gemeinsam an, wie wir ihn optimal anpassen können. Den Systemstart zu optimieren ist niemals dringend: Ihr Rechner funktioniert so, wie er ist, einwandfrei. Wir prüfen einfach Schritt für Schritt und in einfachen Worten, ob risikofreie Anpassungen den Komfort erhöhen.",
+  "opt.etape1_titre": "1️⃣ Was Ihr Computer beim Einschalten tut",
+  "opt.etape2_titre": "2️⃣ Risikofreie Verbesserungsmöglichkeiten",
+  "opt.aucune_donnee": "Systemstart-Analyse steht aus.",
+  "opt.rien_a_optimiser": "Gute Nachricht: Es wurden keine unnötigen Dienste gefunden, die den Start verlangsamen.",
+  "opt.en_preparation": "Das detaillierte Analysemodul ist bereit zur Verbindung.",
+  "opt.btn_desactiver": "Beim Start deaktivieren",
+  "opt.btn_reactiver": "Beim Start aktivieren",
+  "opt.etat_actif": "Beim Start aktiv",
+  "opt.etat_inactif": "Beim Start deaktiviert (wiederherstellbar)",
+  "opt.en_cours": "Wird angewendet...",
+  "opt.rappel_reactiver": "Falls Sie es später wieder benötigen, denken Sie daran, diesen Dienst wieder zu aktivieren (hier oder über diesen Befehl zum Eingeben im Terminal):"
 }

@@ -63,6 +63,22 @@ class DMPHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(b'{"ok":true}')
             return
+        if self.path == '/api/boot-action':
+            ln = int(self.headers.get('Content-Length', 0))
+            b = json.loads(self.rfile.read(ln).decode() or '{}') if ln > 0 else {}
+            svc, act = b.get('service', ''), b.get('action', '')
+            OK = {'NetworkManager-wait-online.service','bluetooth.service','cups.service','ModemManager.service','avahi-daemon.service'}
+            if svc not in OK or act not in ('disable', 'enable'):
+                self.send_error(400); return
+            r = subprocess.run(['pkexec', 'systemctl', act, svc], capture_output=True, text=True)
+            if r.returncode == 0:
+                h = json.loads(_db_get('dmp-boot-hist') or '[]')
+                h = [x for x in h if x != svc] + ([svc] if act == 'disable' else [])
+                _db_set('dmp-boot-hist', json.dumps(h))
+            self.send_response(200 if r.returncode == 0 else 500)
+            self.send_header('Content-Type', 'application/json'); self.end_headers()
+            self.wfile.write(json.dumps({'ok': r.returncode == 0, 'err': r.stderr.strip()}).encode())
+            return
         self.send_error(404)
 
     def do_GET(self):

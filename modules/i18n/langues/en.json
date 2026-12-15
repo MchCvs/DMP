@@ -1605,5 +1605,21 @@
   "f4.role.bureautique": "office suite",
   "f4.role.imprimante": "printing or scanner",
   "f4.role.securite": "security and encrypted connections",
-  "f4.role.gestion": "application manager"
+  "f4.role.gestion": "application manager",
+  "menu.optimisation": "⚡ Startup Optimization",
+  "page.titre.optimisation": "Startup Optimization — DMP",
+  "opt.titre": "⚡ Startup Optimization",
+  "opt.accueil_titre": "🤝 Step-by-step guidance",
+  "opt.accueil_texte": "Here is how your machine behaves during startup, let's look together at the best way to optimize it. Optimizing startup is never an emergency: your computer works fine as it is. We will simply check step by step, in plain words, if a few safe adjustments can improve your daily comfort.",
+  "opt.etape1_titre": "1️⃣ What your computer does when turned on",
+  "opt.etape2_titre": "2️⃣ Safe improvement suggestions",
+  "opt.aucune_donnee": "Startup analysis pending.",
+  "opt.rien_a_optimiser": "Good news: no unnecessary service slowing down startup was detected.",
+  "opt.en_preparation": "The detailed analysis module is ready to be connected.",
+  "opt.btn_desactiver": "Disable at startup",
+  "opt.btn_reactiver": "Re-enable at startup",
+  "opt.etat_actif": "Enabled at startup",
+  "opt.etat_inactif": "Disabled at startup (restorable)",
+  "opt.en_cours": "Applying...",
+  "opt.rappel_reactiver": "If you ever need it later, remember to re-enable this service (here or via this command to type in a terminal):"
 }

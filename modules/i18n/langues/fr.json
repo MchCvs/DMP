@@ -1605,5 +1605,21 @@
   "f4.role.bureautique": "suite bureautique",
   "f4.role.imprimante": "impression ou scanner",
   "f4.role.securite": "sécurité et connexions chiffrées",
-  "f4.role.gestion": "gestionnaire d'applications"
+  "f4.role.gestion": "gestionnaire d'applications",
+  "menu.optimisation": "⚡ Optimisation du démarrage",
+  "page.titre.optimisation": "Optimisation du démarrage — DMP",
+  "opt.titre": "⚡ Optimisation du démarrage",
+  "opt.accueil_titre": "🤝 Accompagnement pas à pas",
+  "opt.accueil_texte": "Voici comment votre machine se comporte lors du démarrage, nous allons regarder ensemble la meilleure façon de l'optimiser. Optimiser le démarrage n'est jamais une urgence : votre ordinateur fonctionne très bien tel quel. Nous allons simplement voir pas à pas, en mots simples, si quelques réglages sans risque peuvent vous faire gagner en confort.",
+  "opt.etape1_titre": "1️⃣ Ce que fait votre ordinateur à l'allumage",
+  "opt.etape2_titre": "2️⃣ Pistes d'amélioration sans risque",
+  "opt.aucune_donnee": "Analyse du démarrage en attente.",
+  "opt.rien_a_optimiser": "Bonne nouvelle : aucun service superflu ralentissant le démarrage n'a été détecté.",
+  "opt.en_preparation": "Le module d'analyse détaillée est prêt à être connecté.",
+  "opt.btn_desactiver": "Désactiver au démarrage",
+  "opt.btn_reactiver": "Réactiver au démarrage",
+  "opt.etat_actif": "Actif au démarrage",
+  "opt.etat_inactif": "Désactivé au démarrage (restaurable)",
+  "opt.en_cours": "Application en cours...",
+  "opt.rappel_reactiver": "Si jamais vous en avez besoin plus tard, pensez à réactiver ce service (ici ou via cette commande à taper dans un terminal) :"
 }
