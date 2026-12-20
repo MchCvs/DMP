@@ -1,3 +1,16 @@
+dmp (1.17.0-1) unstable; urgency=medium
+
+  * Nouvel onglet « Optimisation du démarrage » avec actions guidées sur les
+    services lents et enchaînement depuis Vérification santé.
+  * Compatibilité Ubuntu / Linux Mint : suppression des faux positifs sur
+    le système (A7), les dépôts officiels (C1/C2), le format DEB822 (C5) et
+    la section non-free-firmware (A4/C6).
+  * Disponibilité (B1) et Services (B6) : cohérence du verdict lorsqu'un
+    redémarrage est requis, ajout de sudo sur systemctl restart et prise en
+    compte des vestiges Live (casper-md5check.service).
+
+ -- Thierry CHEVASSUS <thierry.chevassus@laposte.net>  Sun, 20 Dec 2026 08:45:00 +0400
+
 dmp (1.16.2-1) unstable; urgency=medium
 
   * Sauvegardes (F2) : correction du faux positif « Sauvegarde en cours » provoqué
