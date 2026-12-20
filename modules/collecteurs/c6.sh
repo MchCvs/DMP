@@ -5,12 +5,18 @@ source "$(dirname "$0")/lib.sh"; NL=$'\n'; export LC_ALL=C
 DATA=$(python3 - << 'PY'
 import subprocess, re, glob, json
 
-nff = False
-for sf in glob.glob("/etc/apt/sources.list*") + glob.glob("/etc/apt/sources.list.d/*"):
-    try:
-        if "non-free-firmware" in open(sf, encoding="utf-8", errors="ignore").read():
-            nff = True; break
-    except Exception: pass
+import os
+is_derive = False
+if os.path.exists("/etc/os-release"):
+    osr = open("/etc/os-release", encoding="utf-8", errors="ignore").read().lower()
+    is_derive = ("id=linuxmint" in osr or "ubuntu" in osr)
+nff = is_derive
+if not nff:
+    for sf in glob.glob("/etc/apt/sources.list*") + glob.glob("/etc/apt/sources.list.d/*"):
+        try:
+            if "non-free-firmware" in open(sf, encoding="utf-8", errors="ignore").read():
+                nff = True; break
+        except Exception: pass
 
 lspci = subprocess.run(["lspci", "-k"], capture_output=True, text=True).stdout
 no_drv = []
@@ -54,7 +60,7 @@ try:
     for l in dk.splitlines():
         if l.strip() and "installed" not in l.lower(): dkms_bad.append(l.strip()[:50])
 except FileNotFoundError: pass
-print(json.dumps({"nff":nff,"no_drv":no_drv[:5],"fw_miss":fw_miss[:5],"fw_pkgs":fw_pkgs,"dkms_bad":dkms_bad[:4]}))
+print(json.dumps({"nff":nff,"is_derive":is_derive,"no_drv":no_drv[:5],"fw_miss":fw_miss[:5],"fw_pkgs":fw_pkgs,"dkms_bad":dkms_bad[:4]}))
 PY
 )
 eval "$(python3 -c 'import json,sys,shlex
@@ -66,7 +72,13 @@ NV=0; { [ "$NFF" -eq 0 ] || [ -n "$NO_DRV" ]; } && NV=1
 O="$(tr_cle c6.intro)${NL}${NL}"
 [ -n "$NO_DRV" ] && O="$O$(tr_cle c6.drv.alerte list="$NO_DRV")${NL}${NL}" || O="$O$(tr_cle c6.drv.ok)${NL}${NL}"
 [ -n "$FW_MISS" ] && O="$O$(tr_cle c6.fw.alerte files="$FW_MISS" pkgs="${FW_PKGS:-firmware-misc-nonfree}")${NL}${NL}" || O="$O$(tr_cle c6.fw.ok)${NL}${NL}"
-[ "$NFF" -eq 1 ] && O="$O$(tr_cle c6.nff.ok)${NL}${NL}" || O="$O$(tr_cle c6.nff.non)${NL}${NL}"
+if [ "$IS_DERIVE" -eq 1 ]; then
+  O="$O$(tr_cle c6.nff.derive)${NL}${NL}"
+elif [ "$NFF" -eq 1 ]; then
+  O="$O$(tr_cle c6.nff.ok)${NL}${NL}"
+else
+  O="$O$(tr_cle c6.nff.non)${NL}${NL}"
+fi
 [ -n "$DKMS_BAD" ] && O="$O$(tr_cle c6.dkms.alerte list="$DKMS_BAD")" || O="$O$(tr_cle c6.dkms.ok)"
 case "$NV" in 2) R=$(tr_cle c6.verdict.2); X=$(tr_cle c6.xu.2);; 1) R=$(tr_cle c6.verdict.1); X=$(tr_cle c6.xu.1);; *) R=$(tr_cle c6.verdict.0); X=$(tr_cle c6.xu.0);; esac
 export NV X

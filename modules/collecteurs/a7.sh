@@ -11,10 +11,14 @@ none) XU=$(tr_cle a7.xu.none);;
 derive) XU=$(tr_cle a7.xu.derive);;
 *) XU=$(tr_cle a7.xu.old);;
 esac
-if [ "$VC" = derive ]; then US=""; else US=$(tr_cle a7.usage); fi
-X=$(tr_cle a7.suffit xu="$XU" usage="$US")
+if [ "$VC" = derive ]; then
+  X="$XU"
+else
+  US=$(tr_cle a7.usage)
+  X=$(tr_cle a7.suffit xu="$XU" usage="$US")
+fi
 O=$(tr_cle a7.observations p="$PRETTY_NAME" k="$(uname -r)" m="$(uname -m)")
 R=$(tr_cle a7.verdict.$VC)
-case "$VC" in 13) NV=0;; 12) NV=1;; none) NV=3;; *) NV=2;; esac
+case "$VC" in 13|derive) NV=0;; 12) NV=1;; none) NV=3;; *) NV=2;; esac
 export NV X
 j "$(tr_cle a7.comp)" "$O" "$R" "/etc/os-release, uname"

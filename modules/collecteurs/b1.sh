@@ -7,9 +7,14 @@ if [ $J -ge 30 ]; then UL=long; elif [ $J -ge 7 ]; then UL=mid; else UL=new; fi
 RB=""; [ -f /var/run/reboot-required ] && RB=1
 if [ $J -gt 0 ]; then T=$(tr_cle b1.duree.jours j="$J" h="$H" m="$M"); else T=$(tr_cle b1.duree.heures h="$H" m="$M"); fi
 O=$(tr_cle b1.observations t="$T" dep="$DEP" l="$L" c="$C")
-R=$(tr_cle b1.verdict.$UL)
-X=$(tr_cle b1.xu.$UL)
-[ -n "$RB" ] && X="$X $(tr_cle b1.xu.reboot)"
-if [ -n "$RB" ]; then NV=2; else NV=0; fi
+if [ -n "$RB" ]; then
+  NV=2
+  R=$(tr_cle b1.verdict.reboot)
+  X=$(tr_cle b1.xu.reboot)
+else
+  NV=0
+  R=$(tr_cle b1.verdict.$UL)
+  X=$(tr_cle b1.xu.$UL)
+fi
 export NV X
 j "$(tr_cle b1.comp)" "$O" "$R" "uptime, /proc/uptime, /proc/loadavg"

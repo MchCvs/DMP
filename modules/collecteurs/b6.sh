@@ -27,10 +27,12 @@ fiche(){ local u=$1 sc=$2 D RS EX SI CA RO LOG
   apache2*|nginx*) RO=$(tr_cle b6.role.web);;
   smartmontools*|smartd*) RO=$(tr_cle b6.role.disques);;
   cron*) RO=$(tr_cle b6.role.cron);;
+  casper-md5check*) RO=$(tr_cle b6.role.casper);;
   *) RO=$(tr_cle b6.role.autre d="${D:-?}");;
  esac
+ local PRE="sudo "; [ -n "$sc" ] && PRE=""
  [ -z "$LOG" ] && LOG=$(tr_cle b6.journal.illisible u="$u")
- tr_cle b6.fiche u="$u" role="$RO" cause="$CA" depuis="${SI:-?}" journal="$LOG" sc="$sc"
+ tr_cle b6.fiche u="$u" role="$RO" cause="$CA" depuis="${SI:-?}" journal="$LOG" sc="$sc" pre="$PRE"
 }
 NF=$(echo "$FL" | grep -c .); NUF=$(echo "$UFL" | grep -c .); FI=""
 for u in $FL; do FI="$FI$(fiche $u)${NL}"; done

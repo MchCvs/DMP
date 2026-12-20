@@ -61,10 +61,14 @@ for line in txt.splitlines():
             if fw not in missing: missing.append(fw)
             if pkg not in pkgs: pkgs.append(pkg)
 has_nff = False
-for sf in glob.glob("/etc/apt/sources.list*") + glob.glob("/etc/apt/sources.list.d/*"):
-    try:
-        if "non-free-firmware" in open(sf, errors="ignore").read(): has_nff = True; break
-    except Exception: pass
+if os.path.exists("/etc/os-release"):
+    osr = open("/etc/os-release", errors="ignore").read().lower()
+    if "id=linuxmint" in osr or "ubuntu" in osr: has_nff = True
+if not has_nff:
+    for sf in glob.glob("/etc/apt/sources.list*") + glob.glob("/etc/apt/sources.list.d/*"):
+        try:
+            if "non-free-firmware" in open(sf, errors="ignore").read(): has_nff = True; break
+        except Exception: pass
 if missing:
     print("MISS|" + ", ".join(missing[:4]) + "|" + " ".join(pkgs) + "|" + ("1" if has_nff else "0"))
 ' 2>/dev/null)

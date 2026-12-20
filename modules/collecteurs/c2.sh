@@ -22,10 +22,14 @@ BIG2="${NL}$(tr_cle c2.lourds.pourquoi)${NL}   $V_LEG${NL}${BIG2%$NL}"
 O=$(tr_cle c2.observations ni="$NI" tot="$TOT" man="$MAN" auto="$AUTO" hold="$HOLD" brk="$BRK" rc="$RC" big="$BIG2")
 ORIG_OUT=$(python3 -c '
 import glob, os, subprocess, sys
+is_derive = False
+if os.path.exists("/etc/os-release"):
+    osr = open("/etc/os-release", encoding="utf-8", errors="ignore").read().lower()
+    is_derive = ("id=linuxmint" in osr or "ubuntu" in osr)
 deb_pkgs = set(); ext_pkgs = {}
 for p in glob.glob("/var/lib/apt/lists/*_Packages"):
     bn = os.path.basename(p).lower()
-    is_deb = ("debian.org" in bn or "debian-security" in bn or "deb.debian" in bn)
+    is_deb = ("debian.org" in bn or "debian-security" in bn or "deb.debian" in bn or (is_derive and ("ubuntu.com" in bn or "linuxmint.com" in bn)))
     src = bn.split("_")[0]
     try:
         with open(p, encoding="utf-8", errors="replace") as f:

@@ -15,14 +15,17 @@ fi
 
 # Analyse des depots APT (detection FrankenDebian en lecture seule)
 CODENAME=$(. /etc/os-release 2>/dev/null && echo "$VERSION_CODENAME")
+IS_DERIVE=0
+(. /etc/os-release 2>/dev/null && { [ "$ID" = linuxmint ] || [[ " $ID_LIKE " == *" ubuntu "* ]]; }) && IS_DERIVE=1
 PINNING=0
 ls /etc/apt/preferences /etc/apt/preferences.d/* >/dev/null 2>&1 && PINNING=1
 
-FRANKEN_OUT=$(CODENAME="$CODENAME" PINNING="$PINNING" python3 -c '
+FRANKEN_OUT=$(CODENAME="$CODENAME" PINNING="$PINNING" IS_DERIVE="$IS_DERIVE" python3 -c '
 import os, glob, re
 
 codename = os.environ.get("CODENAME", "").strip().lower()
 has_pinning = os.environ.get("PINNING", "0") == "1"
+is_derive = os.environ.get("IS_DERIVE", "0") == "1"
 
 files = []
 if os.path.isfile("/etc/apt/sources.list"):
@@ -83,11 +86,13 @@ for path in files:
         u_low = uri.lower()
         s_low = suite.lower()
         if "ppa.launchpad" in u_low or "launchpad.net" in u_low or "ubuntu.com" in u_low:
-            add_risk("ubuntu", f"{fname} ({uri})")
+            if not is_derive:
+                add_risk("ubuntu", f"{fname} ({uri})")
         elif "kali.org" in u_low:
             add_risk("kali", f"{fname} ({uri})")
         elif "linuxmint.com" in u_low:
-            add_risk("mint", f"{fname} ({uri})")
+            if not is_derive:
+                add_risk("mint", f"{fname} ({uri})")
         elif "debian.org" in u_low or "deb.debian.org" in u_low:
             base_suite = s_low.split("-")[0].split("/")[0]
             if base_suite in ("sid", "unstable", "testing", "experimental") and codename not in ("sid", "unstable", "testing"):
@@ -99,6 +104,8 @@ for k, d in risks:
 ' 2>/dev/null)
 
 FRANKEN_CNT=0
+FRANKEN_FILES=""
+FRANKEN_CMD=""
 if [ -n "$FRANKEN_OUT" ]; then
   FRANKEN_LST=""
   while IFS='|' read -r rtype rdetail; do
@@ -106,8 +113,16 @@ if [ -n "$FRANKEN_OUT" ]; then
     FRANKEN_CNT=$((FRANKEN_CNT + 1))
     RLABEL=$(tr_cle "c1.franken.type.$rtype")
     FRANKEN_LST="${FRANKEN_LST}${NL}$(tr_cle c1.franken.ligne type="$RLABEL" detail="$rdetail")"
+    FNAME="${rdetail%% (*}"
+    case ",$FRANKEN_FILES," in *",$FNAME,"*) ;; *) FRANKEN_FILES="${FRANKEN_FILES:+$FRANKEN_FILES, }$FNAME" ;; esac
+    if [ "$FNAME" != "sources.list" ] && [[ "$FRANKEN_CMD" != *"$FNAME.disabled"* ]]; then
+      FRANKEN_CMD="${FRANKEN_CMD:+$FRANKEN_CMD && }sudo mv /etc/apt/sources.list.d/$FNAME /etc/apt/sources.list.d/$FNAME.disabled"
+    fi
   done <<< "$FRANKEN_OUT"
+  [ -z "$FRANKEN_CMD" ] && FRANKEN_CMD="sudo nano /etc/apt/sources.list"
   O="$O${NL}${NL}$(tr_cle c1.franken.alerte n="$FRANKEN_CNT" liste="$FRANKEN_LST")"
+elif [ "$IS_DERIVE" -eq 1 ]; then
+  O="$O${NL}${NL}$(tr_cle c1.franken.ok.derive)"
 else
   O="$O${NL}${NL}$(tr_cle c1.franken.ok)"
 fi
@@ -120,9 +135,9 @@ if [ "$FRANKEN_CNT" -gt 0 ]; then
   NV=2
   R=$(tr_cle c1.verdict.franken)
   if [ "$SU" -gt 0 ]; then
-    X="$(tr_cle c1.xu.franken n="$FRANKEN_CNT")${NL}${NL}$(tr_cle c1.xu.secu u="$SU")"
+    X="$(tr_cle c1.xu.franken n="$FRANKEN_CNT" fichiers="$FRANKEN_FILES" cmd="$FRANKEN_CMD")${NL}${NL}$(tr_cle c1.xu.secu u="$SU")"
   else
-    X=$(tr_cle c1.xu.franken n="$FRANKEN_CNT")
+    X=$(tr_cle c1.xu.franken n="$FRANKEN_CNT" fichiers="$FRANKEN_FILES" cmd="$FRANKEN_CMD")
   fi
 elif [ "$SU" -gt 0 ]; then
   NV=2; R=$(tr_cle c1.verdict.secu); X=$(tr_cle c1.xu.secu u="$SU")
